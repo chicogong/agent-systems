@@ -38,6 +38,9 @@ python3 -m unittest discover -s examples/eval-pass-k -p 'test_*.py'
 
 ## 第二步：为什么单步 `91.5%` 看起来很高，连跑 5 次却只剩 `17%`？
 
+> [!NOTE] 真实行业基准对照
+> 在 Sierra 提出的 **τ-bench**（零售与航空多轮工具+政策评测）中，GPT-4o 的单次成功率（`pass^1`）不足 `50%`，但到 `pass^8`（连续 8 次全稳）直接暴跌至 **`25%` 以下**；Anthropic 在《Demystifying evals for AI agents》中也指出，即便单次成功率高达 `90%`，`pass@8` 高达 `99.99%`，而 **`pass^8` 仅剩 `43%`**——连续服务 8 位客户有 `57%` 概率至少搞砸一位。
+
 打开 [`demo.py`](../../examples/eval-pass-k/demo.py) 看 `simulate_trials()` 的两层乘积效应：
 
 1. **第一层串联衰减（步骤数乘积）**：一个 4 步任务，每步都有 `91.5%` 成功率，四步全对的概率是 `0.92 × 0.91 × 0.92 × 0.91 ≈ 70.16%`。
