@@ -36,43 +36,43 @@
 ## 第二部分 · 行动、工具与执行
 
 23. [Pi：为什么它是极佳的第一套源码读本](../docs/systems/pi/README.md)
-24. [跟着 Pi 代码走一轮：从 `prompt()` 到会话树投影](../docs/systems/pi/code-walkthrough.md)
+24. [Pi 代码导读：从 `prompt()` 到会话树投影](../docs/systems/pi/code-walkthrough.md)
 25. [Pi 的 Extension、Skill 与 Package：把「做事手册」与「代码插件」彻底分开](../docs/systems/pi/extensions-and-skills.md)
 26. [DSH：基于插件注入的并发工具池与按序提交关口](../docs/systems/dsh/README.md)
 27. [DSH 代码导读：深挖工具批次的并发池、顺序提交与缺省拒绝](../docs/systems/dsh/code-walkthrough.md)
 28. [Codex：把「批不批」与「关在哪个笼子里跑」彻底拆开](../docs/systems/codex/README.md)
-29. [跟着 Codex 代码走一次 `exec_command`：从策略判准到沙箱升权重试](../docs/systems/codex/code-walkthrough.md)
+29. [Codex 代码导读：跟踪 `exec_command` 从策略判准到沙箱升权重试](../docs/systems/codex/code-walkthrough.md)
 30. [代码执行沙箱：算清文件、网络与生命周期三笔账](../docs/concepts/sandbox-execution.md)
 31. [OpenCode：把「工具零件状态」与「外层会话状态」拆成两层](../docs/systems/opencode/README.md)
-32. [跟着 OpenCode 代码走一轮：流式占位、死循环熔断与中断兜底](../docs/systems/opencode/code-walkthrough.md)
+32. [OpenCode 代码导读：流式占位、死循环熔断与中断兜底](../docs/systems/opencode/code-walkthrough.md)
 33. [mini-SWE-agent：砍掉一切花哨框架后，Agent 最本质的骨架是什么](../docs/systems/mini-swe-agent/README.md)
 34. [mini-SWE-agent 代码导读：读懂 `DefaultAgent`，不到两百行代码如何把消息列表变成状态机](../docs/systems/mini-swe-agent/code-walkthrough.md)
 35. [OpenHands：先记账再动手，用事件流解耦意图与执行](../docs/systems/openhands/README.md)
-36. [跟着 OpenHands SDK 走完一条事件闭环](../docs/systems/openhands/code-walkthrough.md)
+36. [OpenHands 代码导读：跟着 SDK 走完一条事件闭环](../docs/systems/openhands/code-walkthrough.md)
 37. [Computer Use 与 Browser Use：在异步变化的屏幕上闭环操作](../docs/concepts/computer-and-browser-use.md)
 38. [browser-use：把杂乱动态网页压成可索引的单步闭环](../docs/systems/browser-use/README.md)
-39. [跟着 browser-use 的 `Agent.step()` 走一轮](../docs/systems/browser-use/code-walkthrough.md)
+39. [browser-use 代码导读：跟着 `Agent.step()` 走一轮](../docs/systems/browser-use/code-walkthrough.md)
 40. [Qwen Code：连接上百个工具时，用延迟加载守住上下文窗口](../docs/systems/qwen-code/README.md)
-41. [跟着 Qwen Code 看延迟工具怎样检索与脱壳执行](../docs/systems/qwen-code/code-walkthrough.md)
+41. [Qwen Code 代码导读：延迟工具怎样检索与脱壳执行](../docs/systems/qwen-code/code-walkthrough.md)
 42. [Kimi Code：Agent 正忙时，用 steerBuffer 在 step 边界安全转向](../docs/systems/kimi-code/README.md)
 43. [Kimi Code 代码导读：`steer` 何时真正进入模型上下文](../docs/systems/kimi-code/code-walkthrough.md)
 44. [MiMo Code：用异步检查点与水位线接力跑完超长任务](../docs/systems/mimo-code/README.md)
-45. [沿一次 checkpoint 与 rebuild 走读 MiMo Code 源码](../docs/systems/mimo-code/code-walkthrough.md)
+45. [MiMo Code 代码导读：沿一次 checkpoint 与 rebuild 追踪源码](../docs/systems/mimo-code/code-walkthrough.md)
 
 ## 第三部分 · 状态、记忆与任务上下文
 
 46. [Letta Code：分层记忆文件系统与提示重编译时序](../docs/systems/letta/README.md)
-47. [代码导读：追踪 Letta Code local MemFS v1 的记忆生效链路](../docs/systems/letta/code-walkthrough.md)
+47. [Letta Code 代码导读：追踪 local MemFS v1 的记忆生效链路](../docs/systems/letta/code-walkthrough.md)
 48. [Hermes：把排障经验沉淀成受控的跨会话资产](../docs/systems/hermes/README.md)
 49. [Hermes 代码导读：追踪经验的读取、暂存、后台复盘与快照刷新](../docs/systems/hermes/code-walkthrough.md)
 50. [Mem0：外挂记忆层的事实提炼、混合打分与调用方边界](../docs/systems/mem0/README.md)
-51. [代码导读：追踪 Mem0 的事实提炼落库与混合检索漏斗](../docs/systems/mem0/code-walkthrough.md)
+51. [Mem0 代码导读：追踪事实提炼落库与混合检索漏斗](../docs/systems/mem0/code-walkthrough.md)
 52. [LangGraph：给长流程拍下状态快照，随时从任意节点分叉重走](../docs/systems/langgraph/README.md)
 53. [LangGraph 代码导读：Checkpoint 如何落盘并派生新分支](../docs/systems/langgraph/code-walkthrough.md)
 54. [OpenClaw：常驻多助手网关怎样守住会话归属与授权关口](../docs/systems/openclaw/README.md)
 55. [OpenClaw 代码导读：跟着 Gateway 追踪一次显式 `sessionKey` 请求](../docs/systems/openclaw/code-walkthrough.md)
 56. [GPT Researcher：本地文档与公开网页怎样双路汇合成研究报告](../docs/systems/gpt-researcher/README.md)
-57. [代码导读：九步追踪 GPT Researcher 的 Hybrid 上下文流水线](../docs/systems/gpt-researcher/code-walkthrough.md)
+57. [GPT Researcher 代码导读：九步追踪 Hybrid 上下文流水线](../docs/systems/gpt-researcher/code-walkthrough.md)
 
 ## 第四部分 · 横向对照
 
@@ -85,16 +85,17 @@
 64. [动手：用本地 HTTP 观察回执与查询](../docs/labs/http-receipt.md)
 65. [Agent 说“完成”时，哪些证据够用？](../docs/comparisons/completion-and-evidence.md)
 
-## 附录 · 术语与延伸阅读
+## 附录 · 术语、核验方法与延伸阅读
 
 66. [术语表：把名字放回具体任务里](../docs/glossary.md)
-67. [业界前沿名著与开源读物全景导读：在整个生态里，如何根据你的需求选书？](../docs/comparisons/recommended-reading-and-ecosystem.md)
+67. [来源与版本规则](../sources/README.md)
+68. [业界前沿名著与开源读物全景导读：在整个生态里，如何根据你的需求选书？](../docs/comparisons/recommended-reading-and-ecosystem.md)
 
 ## 卷末
 
-68. [结语：把一项理解带回自己的生活](../book/backmatter/afterword.md)
-69. [致谢与贡献](../book/backmatter/acknowledgments.md)
-70. [作者简介](../book/backmatter/about-author.md)
+69. [结语：把一项理解带回自己的生活](../book/backmatter/afterword.md)
+70. [致谢与贡献](../book/backmatter/acknowledgments.md)
+71. [作者简介](../book/backmatter/about-author.md)
 
 ---
 
