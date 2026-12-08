@@ -15,7 +15,7 @@
        ├─ 模型推理 & 工具执行（忙时新到的 steer() 一律暂存进 steerBuffer 并返回 null）
        └─ 本步无 tool_use 时：shouldContinueAfterStop()
             ├─ 1. flushSteerBuffer() 有新消息？ → 返回继续，跑下一步 Step！
-            ├─ 2. 持续 goal 未完结 / Stop hook 要求补做？ → 返回继续
+            ├─ 2. 刚写入终态 goal outcome 提醒（可补收束）/ 一次性 Stop hook 要求补做？ → 返回继续
             └─ 3. 全部满足结束条件 → 退出循环，记录 completed / cancelled / failed
 ```
 
@@ -33,7 +33,7 @@
 ## 3. 停机三道门与取消收尾
 
 6. **压哨防漏检查**（`shouldContinueAfterStop`）：当某一步模型输出以 `tool_use` 结尾时，`runTurn()` 自然推进到下一步；若模型没调工具、打算收尾，循环不会立刻退出，而是调用 `shouldContinueAfterStop()`。Kimi Code 在这个回调里**第一顺位再次刷新缓冲区**（`flushSteerBuffer()`）——只要在最后关头捞出了新到的补充消息，立刻返回继续信号，让当前回合无缝多跑一步。[`runTurn`](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/loop/run-turn.ts#L82-L117) · [停止回调](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L611-L657)
-7. **继续工作的优先级链与硬上限**：只有确认 `steerBuffer` 为空后，`shouldContinueAfterStop()` 才会往下检查活动目标（goal）状态以及一次性的 `Stop` hook 是否要求补做收尾工作。与此同时，`runTurn()` 每步开头都会硬性检查取消信号与 `maxSteps` 步数上限——所以排查日志时要分清：「消息已被 `steer()` 收进缓冲」不等于「下一步一定来得及在触达 `maxSteps` 或取消前跑出来」。[停止优先序](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L618-L657) · [loop 上限与异常](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/loop/run-turn.ts#L74-L128)
+7. **继续工作的优先级链与硬上限**：只有确认 `steerBuffer` 为空后，`shouldContinueAfterStop()` 才会先检查最后一条消息是否属于终态目标提醒（`goal_completion` / `goal_blocked`，未用过收束续跑且仍有预算时再跑一步给用户收尾），再检查一次性的 `Stop` hook 是否要求补做；源码明确注释未完结的活动 goal 不再在这里续跑本回合，而是等本回合结束后交由外层 `driveGoal` 决定是否另开新回合。与此同时，`runTurn()` 每步开头都会硬性检查取消信号与 `maxSteps` 步数上限——所以排查日志时要分清：「消息已被 `steer()` 收进缓冲」不等于「下一步一定来得及在触达 `maxSteps` 或取消前跑出来」。[停止优先序](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L618-L657) · [loop 上限与异常](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/loop/run-turn.ts#L74-L128)
 8. **取消信号映射与外层目标循环**：用户主动取消时，`cancel()` 触发当前活动回合的 `AbortController`；`runOneTurn()` 捕获中止后将其归类为 `cancelled`（未捕获运行异常则归为 `failed`），最后发出 `turn.ended` 事件。如果外层还挂着未完结的持续 `goal`，外层驱动器会在回合结束后按策略拉起后续回合。[取消](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L205-L216) · [结束映射](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L441-L510) · [goal 外层驱动](https://github.com/MoonshotAI/kimi-code/blob/75a894e9ad5e8d49509664b3daaa1bbc9bb39432/packages/agent-core/src/agent/turn/index.ts#L282-L393)
 
 ## 来源与边界

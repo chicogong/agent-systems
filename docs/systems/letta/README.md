@@ -40,21 +40,23 @@ memory_dir/                       # local MemFS v1 根目录
 
 1. **识别目录契约**（`detectMemoryFormat` / `isCoreMemoryPath`）：本地 MemFS 固定识别为 `v1`；只有非本地模式且根目录存在 `MEMORY.md` 时才识别为 `v2`。基于这个判定，`isCoreMemoryPath` 在 `v1` 下只认 `system/` 目录下的 Markdown，在 `v2` 下则认根目录 Markdown。[源码](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/memory-format.ts#L6-L29)
 2. **核算常驻预算**（`estimateSystemPromptSize`）：为了防止 `system/` 被无节制塞满，预算统计函数复用同一套格式规则——`v1` 递归扫描 `system/`，`v2` 扫描根目录 Markdown，并按**每 4 字节折算约 1 个 token** 做快速容量估算，给上下文水位提供轻量预警（精确 token 数仍取决于具体模型的分词器）。[源码](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/system-prompt-size.ts#L1-L106)
-3. **受控编辑与 Git 留痕**（`memory()` → `commitMemoryWrite`）：Agent 调用 `memory()` 工具时，代码先解析并校验目标路径仍在合法记忆目录内、核对工作树状态、落盘修改，随后调用 `commitMemoryWrite` 把受影响路径提交成一个新的 Git revision。这一步解决的是**可审计与可回滚**——哪怕模型写坏了某条核心记忆，历史版本也不会被静默覆盖；但此时改变的仅仅是本地工作树与 Git 历史。[工具实现](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/tools/impl/memory.ts#L99-L157) · [Git 提交实现](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/memory-git.ts#L1319-L1358)
-4. **同步与提示重编译**（memory worker → `recompileAgentSystemPrompt`）：当后台整理记忆的 memory worker 合并改动时，它必须先完成文件同步，随后在当前环境支持时显式请求 `recompileAgentSystemPrompt` 重新编译系统提示。之所以不在每次磁盘改动瞬间强行改写当前回合的系统提示，一方面是为了保持单轮推理内部的指令一致性与前缀缓存稳定，另一方面也是因为远端或跨组件状态需要先对齐再重编提示。[worker 路径](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/subagents/memory-worker.ts#L95-L139) · [重编译入口](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/modify.ts#L683-L729)
+3. **受控编辑与 Git 留痕**（`memory()` → `commitMemoryWrite`）：Agent 调用 `memory()` 工具时，代码先解析并校验目标路径仍在合法记忆目录内、核对工作树状态、落盘修改，随后调用 `commitMemoryWrite` 把受影响路径提交成一个新的 Git revision 并发出 UI 刷新事件。注意 `memory()` **既不启动 memory worker，也不调用 `recompileAgentSystemPrompt`**——它只更新本地工作树与 Git 历史。[工具实现](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/tools/impl/memory.ts#L99-L157) · [Git 提交实现](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/memory-git.ts#L1319-L1358)
+4. **两条独立的生效路径**：写盘提交后，新记忆并非只有一条重编译路径，而是按入口拆成两条：
+   - **路径 A（本地 `memory()` 跨回合增量注入）**：下一回合开始时，本地后端走 `resolveSystemPromptForTurn` → `getOrCompileSystemPrompt`（`src/backend/local/local-backend.ts`）。若原始系统提示哈希未变、只是 `getCommittedMemfsRevision` 变了，宿主会**保留原系统提示正文以守住前缀缓存**，另用 `formatMidConversationMemoryUpdate` 生成一条 mid-conversation 系统消息把新 revision 注入对话——无需调用 `recompileAgentSystemPrompt` 即可在下一回合生效；
+   - **路径 B（memory worker 合并或显式 `/recompile` 整份重编译）**：后台整理记忆的 memory worker（由 `task` 工具在 `subagentType === "memory"` 时拉起）完成合并与同步后，或用户显式触发 `/recompile` 时，才会调用 `recompileAgentSystemPrompt` 整份替换已编译系统提示（显式 `/recompile` 甚至会提示可能逐出缓存、增加费用）。[worker 路径](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/subagents/memory-worker.ts#L95-L139) · [重编译入口](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/modify.ts#L683-L729)
 
 ```text
 当前回合开始（沿用已编译的旧系统提示）
   │
-  ├─► memory() 写入 system/project-rules.md
-  ├─► commitMemoryWrite() 生成 Git commit（磁盘与版本库已更新，当前回合系统提示未变）
+  ├─► 路径 A：memory() 写入 system/project-rules.md → commitMemoryWrite() 生成新 revision
+  │           └─► 下一回合 getOrCompileSystemPrompt 检测到 revision 变化
+  │               → 保留旧系统提示前缀 + formatMidConversationMemoryUpdate() 注入更新
   │
-后台合并 / 跨轮次衔接
-  ├─► memory worker 同步记忆文件
-  └─► recompileAgentSystemPrompt() 重编系统提示 ──► 后续模型请求才看见新版核心记忆块
+  └─► 路径 B：task(memory) 拉起 memory worker 合并同步 / 用户显式执行 /recompile
+              └─► recompileAgentSystemPrompt() 整份重编译并替换系统提示
 ```
 
-排查“为什么写了记忆却没生效”时，顺着「**磁盘文件内容 → Git revision → 同步事件 → 提示重编译请求**」这四个路标逐段核对，就能精确定位卡在哪一环。
+排查“为什么写了记忆却没生效”时，先分清改动来自 `memory()` 还是 memory worker，再顺着「**磁盘文件内容 → Git revision → 下一回合 mid-conversation 更新或重编译事件**」逐段核对，就能精确定位卡在哪一环。
 
 ## 切到 API-backed v2 时，目录契约如何变化
 

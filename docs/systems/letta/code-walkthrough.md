@@ -2,9 +2,9 @@
 
 [返回 Letta Code 首页](README.md) · 固定源码 [`1f55d3dc`](https://github.com/letta-ai/letta-code/tree/1f55d3dc66e238d203757fae288bb53f3adc7cd3)
 
-你在对话里嘱咐编码助手：“以后汇报排查结果时，先给三行结论，再贴文件路径。”助手调用记忆工具把这条规则写进了 `system/style.md`，但在当前回合接下来的几步工具调用里，它的系统提示并没有立刻刷新——直到同步与提示重编译完成，后续请求才真正带上这条新规矩。
+你在对话里嘱咐编码助手：“以后汇报排查结果时，先给三行结论，再贴文件路径。”助手调用 `memory()` 把这条规则写进了 `system/style.md`，但在当前回合接下来的几步工具调用里，系统提示并不会立刻改写——在 local MemFS v1 中，这条写入提交成新的 Git revision 后，下一回合即可凭 revision 变化以 mid-conversation 更新生效，不必等待整份重编译；而后台 memory worker 合并或显式 `/recompile` 才走整份重编译系统提示的另一条路。
 
-为什么一条新记忆从“写进磁盘”到“出现在系统提示”要跨越多步？下面沿着 `letta-code` 的源码调用链，按**目录契约判定 → 容量预算 → 落盘与 Git 留痕 → 同步与重编译**的顺序走一遍。
+下面沿着 `letta-code` 的源码调用链，按**目录契约判定 → 容量预算 → 落盘与 Git 留痕 → 两条独立生效路径**的顺序走一遍。
 
 ## 1. 目录位置如何决定上下文命运
 
@@ -51,11 +51,14 @@ system/repo-index.md    (2,400 bytes)
 
 文件落盘与 Git 留痕已经完成，但当前正在运行的对话回合并没有在半途抽换系统提示。
 
-## 5. 同步合并与系统提示重编译
+## 5. 两条独立生效路径：revision 增量注入 vs. 重编译系统提示
 
-新写入的核心记忆真正进入系统提示，要看后续的同步与重编译链路。以 [memory worker 合并路径](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/subagents/memory-worker.ts#L95-L139) 为例：worker 完成记忆整理与文件同步之后，才会在条件允许时调用 [`recompileAgentSystemPrompt`](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/modify.ts#L683-L729)，触发 Agent 系统提示的重新组装。
+文件落盘并生成 Git revision 后，local MemFS v1 按入口拆出两条彼此独立的生效链路（内置提示 `letta_local_memfs.md` 也明确列出了新对话、显式重编译与已提交 revision 变化三种触发）：
 
-把第 4 步和第 5 步连起来看，就能理解 Letta Code 的时序取舍：**写文件负责持久化与版本留痕，重编译负责切换模型视角**。正在执行中的回合继续使用启动时锁定的旧提示，既避免了同一回合内前后指令自相矛盾，又保住了上下文前缀的稳定性；等 `recompileAgentSystemPrompt` 完成后，下一次模型请求就会读到包含新版 `system/style.md` 的系统提示。
+- **路径 A（`memory()` 后的下一回合增量生效）**：`memory()` 本身不拉起 memory worker，也不调用 `recompileAgentSystemPrompt`。下一回合启动时，本地后端在 `resolveSystemPromptForTurn` → `getOrCompileSystemPrompt`（`src/backend/local/local-backend.ts`）里对比 `getCommittedMemfsRevision`；若原始系统提示哈希不变、仅 revision 推进，它会保留已编译的系统提示正文以保住前缀缓存，再调用 `formatMidConversationMemoryUpdate` 拼出一条 mid-conversation 系统消息注入对话，使新版 `system/style.md` 在下一回合直接生效。
+- **路径 B（memory worker 合并或显式 `/recompile` 整份重编译）**：当 `task` 工具以 `subagentType === "memory"` 拉起 [memory worker 合并路径](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/subagents/memory-worker.ts#L95-L139) 完成整理与同步后，或用户显式执行 `/recompile` 时，才按条件调用 [`recompileAgentSystemPrompt`](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/modify.ts#L683-L729) 整份替换已编译系统提示。
+
+把第 4 步和第 5 步连起来看，就能理解 Letta Code 的时序取舍：**写文件负责持久化与版本留痕，跨回合按 revision 增量注入负责保缓存生效，整份重编译则留给后台整理同步或显式 `/recompile` 边界**。
 
 ## 来源与边界
 
