@@ -431,7 +431,7 @@ const llmsSections = ordered.map((part) => {
 const llmsTxt = [
   '# 图解 Agent 系统',
   '',
-  `> 《图解 Agent 系统》是一本免费中文开源图解技术书（${chapterCount} 篇书稿单元、${figures.size} 组原生矢量架构图、16 套固定 commit 开源系统源码解剖、6 组零依赖交互实验），系统拆解 AI Agent 的运行循环、上下文与前缀缓存经济学、工具权限与沙箱边界、持久化与异常恢复。正文与图稿采用 CC BY 4.0，代码采用 MIT。`,
+  `> 《图解 Agent 系统》是一本免费中文开源图解技术书（${chapterCount} 篇书稿单元、${figures.size} 组原生矢量架构图、16 套固定 commit 开源系统源码解剖、7 组零依赖交互实验），系统拆解 AI Agent 的运行循环、上下文与前缀缓存经济学、分层护栏与沙箱边界、持久化与异常恢复。正文与图稿采用 CC BY 4.0，代码采用 MIT。`,
   '',
   `版本：${sourceVersion}（详见 ${origin}/version.json）`,
   '',

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -2 1148 580" width="1148" height="580">
+  <rect x="4" y="-2" width="1148" height="580" fill="#ffffff"/>
+  <text x="28" y="50.5" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="31px" font-weight="bold" fill="#202735" text-anchor="start">pass@1 与 pass^k：为什么“跑通一次”不等于“上线可用”</text>
+  <text x="28" y="82.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">同样一个 4 步任务，单步偶发抖动在多次连续运行后会被指数放大；护栏与回执校验决定曲线能稳在哪里</text>
+  <rect x="28" y="114" width="534" height="224" rx="12" ry="12" fill="#fff8eb" fill-opacity="1" stroke="#d97706" stroke-opacity="1" stroke-width="2"/>
+  <text x="48" y="151.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#d97706" text-anchor="start">指标 A：pass@k（只要 k 次里成功 1 次就算过）</text>
+  <text x="48" y="184.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">适合做能力上限摸底，却会掩盖真实稳定性</text>
+  <text x="48" y="220.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">• 定义：1 - (1 - p)^k</text>
+  <text x="48" y="245.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">• 若单轮完整任务成功率 p = 70%：</text>
+  <text x="48" y="270.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">  - pass@1 = 70%（演示时十次能成七次）</text>
+  <text x="48" y="295.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">  - pass@3 = 97.3%（多试三次几乎必过）</text>
+  <text x="48" y="320.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">• 盲区：用户真实使用时只给一次机会，不会重抽三次</text>
+  <rect x="594" y="114" width="534" height="224" rx="12" ry="12" fill="#fdf2f0" fill-opacity="1" stroke="#c0563b" stroke-opacity="1" stroke-width="2"/>
+  <text x="614" y="151.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#c0563b" text-anchor="start">指标 B：pass^k（连续 k 次全部稳定通过才算过）</text>
+  <text x="614" y="184.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">决定真实用户体感与生产 SLA 的一致性尺子</text>
+  <text x="614" y="220.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">• 定义：p^k（4 步串联时先受每步准确率乘积约束）</text>
+  <text x="614" y="245.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">• 若单轮完整任务成功率 p = 70%：</text>
+  <text x="614" y="270.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">  - pass^1 = 70.0%</text>
+  <text x="614" y="295.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">  - pass^3 = 34.3%（连续跑三遍只剩三分之一稳）</text>
+  <text x="614" y="320.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#526071" text-anchor="start">  - pass^5 = 16.8%（长链几乎必然翻车）</text>
+  <rect x="28" y="376" width="1100" height="178" rx="12" ry="12" fill="#ebfaf2" fill-opacity="1" stroke="#289e62" stroke-opacity="1" stroke-width="2"/>
+  <text x="48" y="413.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#289e62" text-anchor="start">工程解药：怎样把 pass^5 从 16.8% 拉升到 85%+？</text>
+  <text x="48" y="450.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">① 缩小单步自由度</text>
+  <text x="48" y="475.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">用确定性工作流锁死固定步骤</text>
+  <text x="48" y="500.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">减少模型每步自由发挥的分支</text>
+  <text x="412" y="450.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">② 加上 Schema 与护栏拦截</text>
+  <text x="412" y="475.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">格式或参数越界在工具前当场纠错</text>
+  <text x="412" y="500.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">不把脏状态带进后续步骤</text>
+  <text x="780" y="450.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">③ 终态断言回归测试</text>
+  <text x="780" y="475.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">每次改提示词或换模型跑同一套夹具</text>
+  <text x="780" y="500.4" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="20px" font-weight="normal" fill="#202735" text-anchor="start">用 pass^k 下限守住发布门槛</text>
+  <path d="M 295.0 338.0 L 295.0 368.0" fill="none" stroke="#d97706" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="295.0,376.0 289.6,364.0 300.4,364.0" fill="#d97706"/>
+  <path d="M 861.0 338.0 L 861.0 368.0" fill="none" stroke="#c0563b" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="861.0,376.0 855.6,364.0 866.4,364.0" fill="#c0563b"/>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -2 1220 532" width="1220" height="532">
+  <rect x="4" y="-2" width="1220" height="532" fill="#ffffff"/>
+  <text x="28" y="50.5" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="31px" font-weight="bold" fill="#202735" text-anchor="start">分层护栏（Guardrails）：在模型推理前后与工具边界设防</text>
+  <text x="28" y="83.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#526071" text-anchor="start">只靠系统提示叮嘱“不要泄露数据”随时会被绕过；可靠系统用四道独立闸门拦截越界</text>
+  <rect x="28" y="122" width="236" height="150" rx="12" ry="12" fill="#eef5ff" fill-opacity="1" stroke="#3478e5" stroke-opacity="1" stroke-width="2"/>
+  <text x="44" y="157.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#3478e5" text-anchor="start">用户输入与外部材料</text>
+  <text x="44" y="193.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 对话请求</text>
+  <text x="44" y="219.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 检索网页 / 邮件</text>
+  <text x="44" y="245.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 历史会话记忆</text>
+  <rect x="322" y="112" width="260" height="170" rx="12" ry="12" fill="#fff8eb" fill-opacity="1" stroke="#d97706" stroke-opacity="1" stroke-width="2"/>
+  <text x="340" y="147.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#d97706" text-anchor="start">① 输入安全护栏</text>
+  <text x="340" y="183.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 主题与越界分类器</text>
+  <text x="340" y="209.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 提示注入特征检测</text>
+  <text x="340" y="235.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 正则 / 长度确定性拦截</text>
+  <rect x="640" y="122" width="220" height="150" rx="12" ry="12" fill="#f5f0ff" fill-opacity="1" stroke="#7c52e0" stroke-opacity="1" stroke-width="2"/>
+  <text x="658" y="157.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#7c52e0" text-anchor="start">② 模型推理提案</text>
+  <text x="658" y="193.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 仅生成文本提案</text>
+  <text x="658" y="219.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 提议工具调用</text>
+  <text x="658" y="245.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 不直接碰外部世界</text>
+  <rect x="918" y="112" width="260" height="170" rx="12" ry="12" fill="#fdf2f0" fill-opacity="1" stroke="#c0563b" stroke-opacity="1" stroke-width="2"/>
+  <text x="936" y="147.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#c0563b" text-anchor="start">③ 工具风险分级闸口</text>
+  <text x="936" y="183.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 低风险（只读）：直通</text>
+  <text x="936" y="209.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 中高风险（写入/外发）：</text>
+  <text x="936" y="235.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">  强制人工确认或沙箱隔离</text>
+  <path d="M 264.0 196.0 L 314.0 196.0" fill="none" stroke="#3478e5" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="322.0,196.0 310.0,201.4 310.0,190.6" fill="#3478e5"/>
+  <path d="M 582.0 196.0 L 632.0 196.0" fill="none" stroke="#d97706" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="640.0,196.0 628.0,201.4 628.0,190.6" fill="#d97706"/>
+  <path d="M 860.0 196.0 L 910.0 196.0" fill="none" stroke="#7c52e0" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="918.0,196.0 906.0,201.4 906.0,190.6" fill="#7c52e0"/>
+  <rect x="640" y="354" width="538" height="152" rx="12" ry="12" fill="#ebfaf2" fill-opacity="1" stroke="#289e62" stroke-opacity="1" stroke-width="2"/>
+  <text x="660" y="391.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#289e62" text-anchor="start">④ 输出结构与合规校验（Schema + PII + 引用核对）</text>
+  <text x="660" y="427.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• JSON Schema 校验：缺字段立即退回重生成</text>
+  <text x="660" y="453.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• PII 与凭据脱敏：拦截身份证、密钥与内部路径外泄</text>
+  <text x="660" y="479.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 证据出处核对：未命中工具回执一律标待查</text>
+  <path d="M 1048.0 282.0 L 1048.0 346.0" fill="none" stroke="#c0563b" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1048.0,354.0 1042.6,342.0 1053.4,342.0" fill="#c0563b"/>
+  <text x="1060" y="327.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#c0563b" text-anchor="start">工具回执与草稿</text>
+  <path d="M 750.0 272.0 L 750.0 346.0" fill="none" stroke="#7c52e0" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="750.0,354.0 744.6,342.0 755.4,342.0" fill="#7c52e0"/>
+  <text x="762" y="327.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#7c52e0" text-anchor="start">直接回复草稿</text>
+  <rect x="28" y="354" width="520" height="152" rx="12" ry="12" fill="#eef5ff" fill-opacity="1" stroke="#3478e5" stroke-opacity="1" stroke-width="2"/>
+  <text x="48" y="391.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#3478e5" text-anchor="start">安全交付或确定性拒止</text>
+  <text x="48" y="427.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 校验全绿 → 向用户交付结构化结果</text>
+  <text x="48" y="453.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 输入/工具/输出任一闸门拦截 → 拒绝执行或转人工接管</text>
+  <text x="48" y="479.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 全程记录触发规则与命中原因，供回归评测复盘</text>
+  <path d="M 640.0 430.0 L 556.0 430.0" fill="none" stroke="#289e62" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="548.0,430.0 560.0,424.6 560.0,435.4" fill="#289e62"/>
+  <text x="554" y="415.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#289e62" text-anchor="start">通过校验</text>
+  <path d="M 452.0 282.0 L 452.0 346.0" fill="none" stroke="#c0563b" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+  <polygon points="452.0,354.0 446.6,342.0 457.4,342.0" fill="#c0563b"/>
+  <text x="232" y="327.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#c0563b" text-anchor="start">越界直接拦截（不进模型）</text>
+</svg>

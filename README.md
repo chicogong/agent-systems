@@ -26,10 +26,10 @@
 
 | 对比维度 | 传统教材 / 其他开源书 | 《图解 Agent 系统》独家定位 |
 | --- | --- | --- |
-| **阅读体验** | 30~50 万字长篇大论，通篇代码与文字，容易望而生畏 | **对标《算法图解》**：40 组独创 Excalidraw 原生矢量图，“一图解一问”，初学者看图秒懂 |
+| **阅读体验** | 30~50 万字长篇大论，通篇代码与文字，容易望而生畏 | **对标《算法图解》**：42 组独创 Excalidraw 原生矢量图，“一图解一问”，初学者看图秒懂 |
 | **真实性与源码** | 偏向教学玩具代码（Toy Example）或抽象概念伪代码 | **全书 109 处源码**全部锁定在 16 个知名开源项目的**固定 40 位 Commit** 上，拒绝空中楼阁 |
-| **动手成本** | 需要配置复杂 GPU、装庞大环境、消耗高昂 API Key | **6 组零外部依赖实验台**：网页端点按单步回放状态机，本地纯 Python 标准库几毫秒跑完账单对比 |
-| **开放可编辑性** | 静态图片、不可二次修改或排版重用 | **40 组 Excalidraw 原生矢量图稿完全开源**，在网页端一键点击即可跳转画板在线自由二次创作 |
+| **动手成本** | 需要配置复杂 GPU、装庞大环境、消耗高昂 API Key | **7 组零外部依赖实验台**：网页端点按单步回放状态机，本地纯 Python 标准库几毫秒跑完账单与一致性对比 |
+| **开放可编辑性** | 静态图片、不可二次修改或排版重用 | **42 组 Excalidraw 原生矢量图稿完全开源**，在网页端一键点击即可跳转画板在线自由二次创作 |
 
 ## 翻几张图，看看书里怎么讲
 
@@ -49,7 +49,7 @@
 | [![前缀缓存命中与雪崩失效对比](figures/prefix-cache-mechanics/preview.png)](figures/prefix-cache-mechanics/diagram.svg) | [![仓库约定、纵向工具协议与横向代理委托三层标准](figures/open-agent-protocols/preview.png)](figures/open-agent-protocols/diagram.svg) |
 | [读前缀缓存与上下文经济学](docs/concepts/cache-and-cost-economics.md) | [读开放协作协议栈](docs/concepts/open-agent-protocols.md) |
 
-全部 **40 组**插图目录与无障碍文字说明见[图稿索引](figures/README.md)。
+全部 **42 组**插图目录与无障碍文字说明见[图稿索引](figures/README.md)。
 
 ## 你可以怎样读
 
@@ -66,10 +66,10 @@
 | 章节类型 | 解决什么问题 | 推荐试看 |
 | --- | --- | --- |
 | **学习与应用** | 把“明确约束、锚定出处、单列待查”落回学习、备课与日常工作交接 | [把所学用起来](docs/learning-and-practice.md) · [阅读路线](docs/learning-path.md) · [AI 陪读](book/frontmatter/reading-guide.md#和-ai-一起读) |
-| **机制图解（16 篇）** | 拆清循环、上下文、前缀缓存、开放协议（AGENTS.md / MCP / A2A）、沙箱与 `pass^k` 评测各自守哪道边界 | [Agent loop](docs/concepts/agent-loop.md) · [前缀缓存经济学](docs/concepts/cache-and-cost-economics.md) · [开放协作协议栈](docs/concepts/open-agent-protocols.md) · [观察与评测](docs/concepts/observation-evaluation.md) |
+| **机制图解（17 篇）** | 拆清循环、上下文、前缀缓存、分层护栏、开放协议（AGENTS.md / MCP / A2A）、沙箱与 `pass^k` 评测各自守哪道边界 | [Agent loop](docs/concepts/agent-loop.md) · [分层护栏](docs/concepts/guardrails-and-validation.md) · [前缀缓存经济学](docs/concepts/cache-and-cost-economics.md) · [开放协作协议栈](docs/concepts/open-agent-protocols.md) · [观察与评测](docs/concepts/observation-evaluation.md) |
 | **开源项目讲解（16 套）** | 追踪固定 commit 里的真实调用链，看一线项目如何把概念写成可维护代码 | [Pi](docs/systems/pi/README.md) · [OpenCode](docs/systems/opencode/README.md) · [LangGraph](docs/systems/langgraph/README.md) |
-| **横向对照（7 篇）** | 同一工程难题放在一起比，看清不同架构方案的收益与代价（含生态书单地图） | [循环与停止](docs/comparisons/loop-and-stop.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) · [四种状态](docs/comparisons/four-kinds-of-state.md) · [权限与恢复](docs/comparisons/permission-and-recovery.md) · [生态著作与阅读地图](docs/comparisons/recommended-reading-and-ecosystem.md) |
-| **交互实验（6 组）** | 网页端直接单步回放状态机，或用零依赖 Python 标准库脚本在本地复现裁剪、越权、幂等查账与前缀缓存击穿 | [第一轮 Agent](docs/labs/first-agent-loop.md) · [上下文预算](docs/labs/context-budget.md) · [证据契约](docs/labs/evidence-contract.md) · [远端副作用](docs/labs/remote-effect.md) · [本地 HTTP 回执](docs/labs/http-receipt.md) · [前缀缓存击穿对比](docs/labs/prefix-cache.md) |
+| **横向对照（6 篇）与书目** | 同一工程难题放在一起比，看清不同架构方案的收益与代价（生态书单收于附录） | [循环与停止](docs/comparisons/loop-and-stop.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) · [四种状态](docs/comparisons/four-kinds-of-state.md) · [权限与恢复](docs/comparisons/permission-and-recovery.md) · [生态著作与阅读地图](docs/comparisons/recommended-reading-and-ecosystem.md) |
+| **交互实验（7 组）** | 网页端直接单步回放状态机，或用零依赖 Python 标准库脚本在本地复现裁剪、越权、幂等查账、缓存击穿与 `pass^k` 一致性 | [第一轮 Agent](docs/labs/first-agent-loop.md) · [上下文预算](docs/labs/context-budget.md) · [证据契约](docs/labs/evidence-contract.md) · [回归评测](docs/labs/eval-pass-k.md) · [远端副作用](docs/labs/remote-effect.md) · [本地 HTTP 回执](docs/labs/http-receipt.md) · [前缀缓存击穿对比](docs/labs/prefix-cache.md) |
 | **工程脚手架与周边** | 零外部依赖 Python 生产脚手架参考实现与社区高频 Q&A 问答物料 | [生产级最小脚手架](examples/production-starter/README.md) · [社区精选问答物料](docs/promotions/community-qa-seeds.md) · [全渠道宣发包](docs/promotions/launch-pack.md) |
 
 开源系统篇覆盖 Pi、DSH（DeepSeek Harness）、Codex、OpenCode、mini-SWE-agent、OpenHands、Browser Use、Qwen Code、Kimi Code、MiMo Code、Letta Code、Hermes Agent、Mem0、LangGraph、OpenClaw 与 GPT Researcher，横跨编码助手、编排运行时与记忆组件。每篇聚焦项目最具代表性的一条实现主干，完整清单见[系统索引](docs/systems/README.md)，整体规划见[选题地图](docs/program.md)与[扩写计划](docs/curriculum-expansion.md)。
@@ -82,7 +82,7 @@
 | --- | --- |
 | [在线阅读站](https://books.aimake.cc/) | 手机与桌面端沉浸阅读、毫秒级分词检索、**零安装状态机单步回放器**、大图读图步进指南与一键复制 AI 苏格拉底陪读包（同时提供 `/llms.txt` 全书索引供 Cursor / Claude / AI 搜索直读）。 |
 | [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、可编辑 `.excalidraw` 图源与修订记录（CC BY 4.0，署名即可免费改图用于技术分享与 PPT）。 |
-| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附全量图稿、6 组实验与生产脚手架，也支持[自行构建](book/README.md#markdown-阅读包)。 |
+| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附全量图稿、7 组实验与生产脚手架，也支持[自行构建](book/README.md#markdown-阅读包)。 |
 | [EPUB 3 电子书](book/README.md#epub-3-电子书移动端与墨水屏) | 零依赖构建，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
 | [PDF 电子校样](https://books.aimake.cc/pdf) | 适合平板连续翻阅与划线批注的电子校样版。 |
 

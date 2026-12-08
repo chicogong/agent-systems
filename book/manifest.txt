@@ -14,6 +14,7 @@ docs/concepts/session-compaction-and-memory.md
 docs/concepts/cache-and-cost-economics.md
 docs/labs/prefix-cache.md
 docs/concepts/approval-vs-sandbox.md
+docs/concepts/guardrails-and-validation.md
 docs/concepts/extensibility-layers.md
 docs/concepts/mcp-skill-tool-lifecycle.md
 docs/concepts/open-agent-protocols.md
@@ -22,6 +23,7 @@ docs/concepts/delegation-and-handoff.md
 docs/concepts/interruption-recovery.md
 docs/concepts/observation-evaluation.md
 docs/labs/evidence-contract.md
+docs/labs/eval-pass-k.md
 @part 第二部分 · 行动、工具与执行
 docs/systems/pi/README.md
 docs/systems/pi/code-walkthrough.md

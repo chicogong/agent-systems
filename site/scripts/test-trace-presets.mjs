@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TRACE_LABS, resolveTraceLab } from './trace-presets.mjs'
 
-test('all 6 labs define deterministic modes, CLI commands, and non-empty trace steps', () => {
-  const expectedIds = ['first-agent-loop', 'context-budget', 'evidence-contract', 'remote-effect', 'http-receipt', 'prefix-cache']
+test('all 7 labs define deterministic modes, CLI commands, and non-empty trace steps', () => {
+  const expectedIds = ['first-agent-loop', 'context-budget', 'evidence-contract', 'remote-effect', 'http-receipt', 'prefix-cache', 'eval-pass-k']
   assert.deepEqual(Object.keys(TRACE_LABS), expectedIds)
 
   for (const lab of Object.values(TRACE_LABS)) {

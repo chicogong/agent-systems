@@ -1000,9 +1000,104 @@ export const TRACE_LABS = {
         ]
       }
     ]
+  },
+  'eval-pass-k': {
+    id: 'eval-pass-k',
+    title: 'pass@1 与 pass^k：为什么“跑通一次”不等于“上线可用”',
+    route: '/labs/eval-pass-k',
+    companionRoutes: ['/concepts/observation-evaluation', '/concepts/guardrails-and-validation'],
+    question: '为什么单步准确率 91.5% 看起来不低，但 4 步串联再连续跑 5 次后 pass^5 会跌到 16.9%？',
+    modes: [
+      {
+        id: 'prompt_only',
+        label: '纯提示词 (prompt_only, pass^5 = 16.9%)',
+        cli: 'python3 examples/eval-pass-k/demo.py --mode prompt_only',
+        verdict: {
+          status: 'release_blocked',
+          badge: 'release_blocked · pass^5 = 16.9%',
+          tone: 'danger',
+          summary: '演示时 5 次里能成 3 次（pass@5 = 99.8%），但连续 5 次全部稳过的 pass^5 仅 16.9%，远低于 80% 发布门禁。'
+        },
+        steps: [
+          {
+            title: '计算 4 步串联的单轮端到端成功率',
+            actor: 'eval_harness',
+            event: 'multiply_steps([0.92, 0.91, 0.92, 0.91])',
+            explanation: '每步各约 91.5% 的成功率连乘 4 步后，单轮完整跑通的概率降到 p = 0.7009。',
+            payload: { step_success_rates: [0.92, 0.91, 0.92, 0.91] },
+            state: { end_to_end_single_run_p: 0.7009, theoretical_pass_at_k: 0.9976, theoretical_pass_power_k: 0.1692 }
+          },
+          {
+            title: '运行 5 轮确定性回归试次',
+            actor: 'runner',
+            event: 'trials([T, F, T, T, F])',
+            explanation: '5 次试次里第 2、5 轮发生格式或参数漂移；pass@5 为 1.0，但 pass^5 为 0.0，拦截发布。',
+            payload: { observed_trials: [true, false, true, true, false] },
+            state: { observed_pass_at_k: 1.0, observed_pass_power_k: 0.0, release_gate_passed: false }
+          }
+        ]
+      },
+      {
+        id: 'with_guardrails',
+        label: '加分层护栏与 Schema 重试 (with_guardrails, pass^5 = 57.2%)',
+        cli: 'python3 examples/eval-pass-k/demo.py --mode with_guardrails',
+        verdict: {
+          status: 'release_blocked',
+          badge: 'release_blocked · pass^5 = 57.2%',
+          tone: 'warn',
+          summary: '输入护栏与 Schema 重试把单步推高到 ~97.25%，pass^5 跃升至 57.2%，但仍未达到 80% 生产门禁。'
+        },
+        steps: [
+          {
+            title: '护栏拦截与重生成拉高单步准确率',
+            actor: 'guardrail_gate',
+            event: 'multiply_steps([0.98, 0.97, 0.97, 0.97])',
+            explanation: 'Schema 校验与自动纠偏后单轮 p 升至 0.8944，5 次全稳概率升至 0.5723。',
+            payload: { step_success_rates: [0.98, 0.97, 0.97, 0.97] },
+            state: { end_to_end_single_run_p: 0.8944, theoretical_pass_power_k: 0.5723 }
+          },
+          {
+            title: '5 轮回归中第 4 轮仍出现偶发分支偏移',
+            actor: 'runner',
+            event: 'trials([T, T, T, F, T])',
+            explanation: '偶发 1 次失败仍会导致 pass^5 门禁失败，需要进一步压缩不必要的自由度。',
+            payload: { observed_trials: [true, true, true, false, true] },
+            state: { observed_pass_power_k: 0.0, release_gate_passed: false }
+          }
+        ]
+      },
+      {
+        id: 'workflow_plus_contract',
+        label: '确定性工作流 + 严格契约 (workflow_plus_contract, pass^5 = 83.9%)',
+        cli: 'python3 examples/eval-pass-k/demo.py --mode workflow_plus_contract',
+        verdict: {
+          status: 'release_gate_passed',
+          badge: 'release_gate_passed · pass^5 = 83.9%',
+          tone: 'ok',
+          summary: '用确定性流转锁死固定步骤并配合终态契约校验，5 轮回归全部稳定通过，pass^5 = 83.86% 越过发布红线。'
+        },
+        steps: [
+          {
+            title: '锁死确定性流程，单步稳在 99%+',
+            actor: 'workflow_harness',
+            event: 'multiply_steps([0.995, 0.99, 0.99, 0.99])',
+            explanation: '将固定校验交给确定性代码，单轮端到端成功率提升至 0.9654，pass^5 理论值为 0.8386。',
+            payload: { step_success_rates: [0.995, 0.99, 0.99, 0.99] },
+            state: { end_to_end_single_run_p: 0.9654, theoretical_pass_power_k: 0.8386 }
+          },
+          {
+            title: '连续 5 次回归试次全绿放行',
+            actor: 'release_gate',
+            event: 'trials([T, T, T, T, T]) -> pass',
+            explanation: 'observed_pass_power_k = 1.0 且理论 pass^5 >= 0.80，满足上线一致性门禁。',
+            payload: { observed_trials: [true, true, true, true, true] },
+            state: { observed_pass_power_k: 1.0, release_gate_passed: true }
+          }
+        ]
+      }
+    ]
   }
 }
-
 export function resolveTraceLab(pathname) {
   if (typeof pathname !== 'string' || !pathname) return null
   let clean = pathname.split(/[?#]/)[0].replace(/\.html$/i, '')
