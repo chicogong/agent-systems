@@ -168,5 +168,19 @@ for (const file of expected) {
 }
 const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8')
 if (!robots.includes(`Sitemap: ${origin}/sitemap.xml`)) throw new Error('robots.txt sitemap does not match canonical origin')
-if (!robots.includes('User-agent: GPTBot\nDisallow: /')) throw new Error('Expected training crawler rule is missing')
-console.log(`Verified ${expected.length} public pages, local links, sitemap, canonical, robots, and artifact whitelist for ${origin}.`)
+for (const rule of [
+  'User-agent: OAI-SearchBot\nAllow: /',
+  'User-agent: Claude-SearchBot\nAllow: /',
+  'User-agent: PerplexityBot\nAllow: /',
+  'User-agent: GPTBot\nDisallow: /',
+  'User-agent: ClaudeBot\nDisallow: /',
+  'User-agent: CCBot\nDisallow: /'
+]) {
+  if (!robots.includes(rule)) throw new Error(`Expected crawler rule is missing from robots.txt: ${rule}`)
+}
+const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8')
+if (!llms.startsWith('# 图解 Agent 系统\n')) throw new Error('llms.txt missing canonical book header')
+for (const item of bookItems) {
+  if (!llms.includes(`${origin}${item.link}`)) throw new Error(`llms.txt missing book chapter ${item.link}`)
+}
+console.log(`Verified ${expected.length} public pages, local links, sitemap, canonical, robots, llms.txt, and artifact whitelist for ${origin}.`)

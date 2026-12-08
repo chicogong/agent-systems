@@ -176,14 +176,18 @@ function feedbackMailto(subject, body) {
 function chapterNavigation(source) {
   return renderChapterNavigation({ source, bookPaths, bookPosition, bookTitles, route })
 }
+const pageDescriptions = new Map()
 await rm(output, { recursive: true, force: true })
 await mkdir(path.join(output, 'public', 'assets', 'figures'), { recursive: true })
 for (const { source, group } of paths) {
   const original = await readFile(path.join(repo, source), 'utf8')
   const title = plainLabel(original.match(/^#\s+(.+)$/m)?.[1])
   if (!title) throw new Error(source + ': missing H1')
-  const destination = path.join(output, route(source).slice(1) + '.md')
-  group.items.push({ text: sidebarLabel(source, title), link: route(source) })
+  const link = route(source)
+  const destination = path.join(output, link.slice(1) + '.md')
+  const description = pageDescription(original, title)
+  pageDescriptions.set(link, description)
+  group.items.push({ text: sidebarLabel(source, title), link })
   const usedFigures = [...original.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)]
     .map((match) => resolve(source, match[1]).resolved)
     .filter((name) => /^figures\/[^/]+\/diagram\.svg$/.test(name))
@@ -195,7 +199,7 @@ for (const { source, group } of paths) {
     const rewrittenExplanation = rewrite(explanation(readme), 'figures/' + slug + '/README.md')
     transformed += '\n\n' + renderFigureDetails({ slug, title: figTitle, explanation: rewrittenExplanation })
   }
-  const frontmatter = '---\ndescription: ' + JSON.stringify(pageDescription(original, title)) + '\n---\n\n'
+  const frontmatter = '---\ndescription: ' + JSON.stringify(description) + '\n---\n\n'
   const feedback = feedbackMailto('《图解 Agent 系统》阅读反馈：' + title, '章节：' + title + '\n页面：' + origin + route(source) + '\n阅读版本：' + sourceVersion + '\n问题或建议：\n相关证据/链接（如有）：\n')
   await mkdir(path.dirname(destination), { recursive: true })
   await writeFile(destination, frontmatter + chapterNavigation(source) + transformed + '\n\n---\n\n在线预览稿：书稿仍在校稿，系统篇以文内固定源码版本为准；静态阅读不等于运行验收。发现错误或有改进建议？[按本章填写邮件](' + feedback + ')，或查看[反馈说明](/feedback)。\n\n' + sourceVersionMarkdown + '\n')
@@ -401,7 +405,59 @@ await writeFile(path.join(output, 'public', 'version.json'), JSON.stringify({
   analytics: analyticsEnabled ? 'vercel-aggregate-pageviews' : 'disabled'
 }, null, 2) + '\n')
 await writeFile(path.join(site, '.vitepress', 'generated-sidebar.json'), JSON.stringify(ordered, null, 2) + '\n')
-await writeFile(path.join(output, 'public', 'robots.txt'), 'User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')
+const llmsSections = ordered.map((part) => {
+  const items = part.items.map((item) => {
+    const desc = pageDescriptions.get(item.link)
+    return desc && desc !== item.text
+      ? `- [${item.text}](${origin}${item.link}): ${desc}`
+      : `- [${item.text}](${origin}${item.link})`
+  })
+  return `## ${part.text}\n\n${items.join('\n')}`
+}).join('\n\n')
+const llmsTxt = [
+  '# 图解 Agent 系统',
+  '',
+  `> 《图解 Agent 系统》是一本免费中文开源图解技术书（${chapterCount} 篇书稿单元、${figures.size} 组原生矢量架构图、16 套固定 commit 开源系统源码解剖、6 组零依赖交互实验），系统拆解 AI Agent 的运行循环、上下文与前缀缓存经济学、工具权限与沙箱边界、持久化与异常恢复。正文与图稿采用 CC BY 4.0，代码采用 MIT。`,
+  '',
+  `版本：${sourceVersion}（详见 ${origin}/version.json）`,
+  '',
+  '## 核心入口',
+  '',
+  `- [在线阅读首页](${origin}/): 全书导读、学习入口与按书序排列的完整目录`,
+  `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
+  `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,
+  `- [版本与校验清单](${origin}/version.json): 当前站点提交号与下载文件 SHA-256`,
+  '- [公开源码仓](https://github.com/chicogong/agent-systems): 正文、可编辑 Excalidraw 图源、6 组实验与生产参考脚手架',
+  '',
+  llmsSections,
+  ''
+].join('\n')
+await writeFile(path.join(output, 'public', 'llms.txt'), llmsTxt)
+await writeFile(path.join(output, 'public', 'robots.txt'), [
+  'User-agent: *',
+  'Allow: /',
+  '',
+  'User-agent: OAI-SearchBot',
+  'Allow: /',
+  '',
+  'User-agent: Claude-SearchBot',
+  'Allow: /',
+  '',
+  'User-agent: PerplexityBot',
+  'Allow: /',
+  '',
+  'User-agent: GPTBot',
+  'Disallow: /',
+  '',
+  'User-agent: ClaudeBot',
+  'Disallow: /',
+  '',
+  'User-agent: CCBot',
+  'Disallow: /',
+  '',
+  'Sitemap: ' + origin + '/sitemap.xml',
+  ''
+].join('\n'))
 await writeFile(path.join(output, 'public', 'THIRD-PARTY-NOTICES.txt'), 'Reader and diagram notices\n\nNunito: Copyright 2014 The Nunito Project Authors. SIL Open Font License 1.1.\nhttps://github.com/google/fonts/blob/main/ofl/nunito/OFL.txt\n\nComic Shanns: Copyright 2018 Shannon Miwa. MIT License.\nhttps://github.com/shannpersand/comic-shanns/blob/master/LICENSE\n\n@vercel/analytics 2.0.1: Copyright (c) 2026 Vercel, Inc. MIT License.\nFull license: /licenses/Vercel-Analytics-MIT.txt\n')
 await mkdir(path.join(output, 'public', 'licenses'), { recursive: true })
 await cp(path.join(site, 'third-party', 'Nunito-OFL.txt'), path.join(output, 'public', 'licenses', 'Nunito-OFL.txt'))

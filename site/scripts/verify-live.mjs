@@ -72,6 +72,7 @@ const files = [
   ...figures.map((file) => [`/${file}`, file]),
   ['/sitemap.xml', 'sitemap.xml'],
   ['/robots.txt', 'robots.txt'],
+  ['/llms.txt', 'llms.txt'],
   ['/THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.txt'],
   ['/version.json', 'version.json'],
   ['/licenses/Nunito-OFL.txt', 'licenses/Nunito-OFL.txt'],
