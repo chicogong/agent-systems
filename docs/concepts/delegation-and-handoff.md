@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：委派不是“拉微信大群”，而是“派发工单”。子智能体在自己独立的房间查阅海量资料，出屋时只带回一张薄薄的结构化核验结论表。
-> - **核心守则**：$\text{Collaboration Health} = \text{Context Isolation} \times \text{Schema Contract}$。入参最小化、窗口隔离化、交付结构化，拒绝共享大泥球。
+> - **核心守则**：`Collaboration Health = Context Isolation × Schema Contract`。入参最小化、窗口隔离化、交付结构化，拒绝共享大泥球。
 > - **致命反模式**：把主会话全量历史原封不动广播给所有子 Agent，导致中间噪声几何级数放大、并发脏写覆写彼此代码。
 
 ![从分派任务到检查合并的协作过程](../../figures/delegation-and-handoff/diagram.svg)

@@ -9,8 +9,8 @@
 围绕从“看懂机制”到“动手落地与生态互鉴”，对全书 **70 个书稿单元**、工程脚手架及周边资产完成系统性收拢：
 
 1. **生产级参考脚手架交付（`examples/production-starter/`）**：兑现此前缺口，实现一套零外部依赖（纯 Python 3.10+ 标准库）的生产级 Agent 调度骨架。涵盖：五层稳定度递减排版（`ContextAssembler`，保障 90%+ 前缀缓存命中）、宿主执行门禁（`HostApprovalGate`，提议与执行分离）、防注意力腐化的日志源头截断（`truncate_output`）、以及水位线分段压缩。配套 5 轮交互对账演示与自动化单测（并纳入 CI 自动化门禁）。
-2. **机制篇心智模型卡与上下文腐化量化**：全量 16 篇核心机制专题均配备「10 秒心智模型（Mental Model）」速查卡（直觉比喻 + 核心守则 + 致命反模式）；并在上下文经济学中补齐有效信号密度公式（$\text{Signal Density} = \frac{\text{Relevant Tokens}}{\text{Total Tokens}}$）与长任务注意力衰退工程应对。
-3. **横向对照拓展与书单地图（7 篇对照全贯通）**：新增第 7 篇横向对照[业界前沿名著与开源读物全景导读](comparisons/recommended-reading-and-ecosystem.md)，系统剖析李博杰、清华《御舆》、Jay Alammar 等名著与官方手册的取舍与阅读路径；将其收录至 `book/manifest.txt` 与全站阅读导航中（全书扩展至 70 篇公开章节）。
+2. **机制篇心智模型卡与上下文腐化量化**：全量 16 篇核心机制专题均配备「10 秒心智模型（Mental Model）」速查卡（直觉比喻 + 核心守则 + 致命反模式）；并在上下文经济学中补齐有效信号密度公式（`Signal Density = Relevant Tokens / Total Tokens`）与长任务注意力衰退工程应对。
+3. **横向对照拓展与书单地图（7 篇对照全贯通）**：新增第 7 篇横向对照[业界前沿名著与开源读物全景导读](comparisons/recommended-reading-and-ecosystem.md)，系统剖析李博杰、《御舆》、Jay Alammar 等代表读物与官方指南的取舍与阅读路径；将其收录至 `book/manifest.txt` 与全站阅读导航中（全书扩展至 70 篇公开章节）。
 4. **社区高曝光 Q&A 物料与 v1.0.0 正式发布日志**：起草[v1.0.0 官方发布说明](promotions/release-v1.0.0.md)与 5 大技术社区高频 Q&A 问答种子（`community-qa-seeds.md`），覆盖学习资料推荐、5 层外壳架构、自研 Coding Agent 机制、上下文腐化物理诱因、以及纯标准库脚手架搭建。
 5. **SEO 结构化数据与验证门禁增强**：Schema.org 升级（`Book` 与 `TechArticle` 实体类型）、IndexNow 提交链路集成；修复 GitHub Alert 标题渲染与 SEO 契约断言，全站 82 个公开页面、本地链接与严格门禁全面通过。
 
@@ -18,7 +18,7 @@
 
 围绕真实冷读体验与 2025–2026 前沿生态演进，对全书 **68 个书稿单元**与支撑文档完成系统性升级：
 
-1. **文稿重构与前沿周边技术补齐**：清除早期草稿在正文中间反复插入的防御性套话与机械报菜名，统一以真实痛点开场并将版本边界收束至章末。新增两篇核心机制章——[前缀缓存（KV Cache）与上下文经济学](concepts/cache-and-cost-economics.md)（剖析多步 Agent 循环 `100:1` 输入输出比下的四大缓存雪崩反模式与纯追加水位线压缩）与[开放协作协议栈：AGENTS.md、MCP 演进与 A2A 跨代理委托](concepts/open-agent-protocols.md)（串讲分层仓库施工守则、MCP `2025-11-25` 的 Streamable HTTP / OAuth 2.1 / Tool Annotations / Elicitation，以及 A2A 的 `Agent Card` 与异步 `Task` 状态机）；并在[观察、测试与评测](concepts/observation-evaluation.md)与[术语表](glossary.md)补齐 OpenTelemetry GenAI 语义约定、SWE-bench 环境终态断言及 $\tau$-bench 的 `pass^k` 多轮一致性指标。
+1. **文稿重构与前沿周边技术补齐**：清除早期草稿在正文中间反复插入的防御性套话与机械报菜名，统一以真实痛点开场并将版本边界收束至章末。新增两篇核心机制章——[前缀缓存（KV Cache）与上下文经济学](concepts/cache-and-cost-economics.md)（剖析多步 Agent 循环 `100:1` 输入输出比下的四大缓存雪崩反模式与纯追加水位线压缩）与[开放协作协议栈：AGENTS.md、MCP 演进与 A2A 跨代理委托](concepts/open-agent-protocols.md)（串讲分层仓库施工守则、MCP `2025-11-25` 的 Streamable HTTP / OAuth 2.1 / Tool Annotations / Elicitation，以及 A2A 的 `Agent Card` 与异步 `Task` 状态机）；并在[观察、测试与评测](concepts/observation-evaluation.md)与[术语表](glossary.md)补齐 OpenTelemetry GenAI 语义约定、SWE-bench 环境终态断言及 τ-bench 的 `pass^k` 多轮一致性指标。
 2. **图解矩阵全面补齐（全库 40 组原生 Excalidraw 图稿）**：累计新增 **9 组原生图稿**（`from-materials-to-answer`、`compaction-and-memory`、`prefix-cache-mechanics`、`open-agent-protocols`、`system-one-routing`、`persisted-vs-visible`、`four-kinds-of-state`、`completion-and-evidence`、`systems-landscape`）并精修 5 张既有高密度图稿，使主干概念篇、开源系统篇与横向对照篇实现核心图解全覆盖，成书全部 **40 幅图**通过 A4 `8pt` 严格几何预检（0 告警）。
 3. **交互式在线阅读器与自动化门禁升级**：`site/` 升级为书卷蓝图主题，支持：① 双轨章节导航（可选跳过源码导读与实验）；② **零依赖交互式确定性状态机回放器（Trace Player）**，覆盖全部 5 组实验主页面与概念伴随抽屉；③ 大图细读对话框内嵌 `← / →` 读图步进指南与跨路由焦点保护；④ `Intl.Segmenter` 中文全文检索瘦身（索引分片由 `3.2 MB` 压至约 `900 KB`）与四步苏格拉底「AI 陪读包」；⑤ 新增 `scripts/check_upstream_drift.py` 对 16 个开源系统共 109 条源码深链执行 40 位固定 commit 审计与远端偏移巡检。真人非作者试读、印前母版与跨环境辅助技术验收仍按独立门槛推进。
 

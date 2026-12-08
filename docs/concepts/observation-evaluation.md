@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：别听 Agent 嘴上夸自己考了 100 分，它可能偷偷把试卷上的及格线改成了 0 分。验收必须由考官（外部测试框架与 Diff 审查）亲自阅卷。
-> - **核心守则**：$\text{Verification} = \text{Diff Scope Lock} \land \text{Immutable Test Assertions} \land \text{State Invariant Check}$。口头汇报不可信，全链路差分与断言才算数。
+> - **核心守则**：`Verification = Diff Scope Lock ∧ Immutable Test Assertions ∧ State Invariant Check`。口头汇报不可信，全链路差分与断言才算数。
 > - **致命反模式**：仅凭大模型吐出“已成功解决”的自然语言总结就自动合并代码，完全不校验 Git Diff 与外部自动化测试。
 
 ![单次运行、跨任务评测与人工复核的证据汇聚](../../figures/observation-evaluation/diagram.svg)
@@ -61,7 +61,7 @@
 设计团队自己的离线评测集时，非常值得借鉴近年两个代表性公开基准的判分思路：
 
 1. **看真实环境终态，不听口头自评**（如 [SWE-bench](https://www.swebench.com/)）：评测编码 Agent 修没修好真实开源仓库 Issue，不是让裁判模型给回复文字打印象分，而是把 Agent 产出的补丁打进隔离容器，同时跑通**问题复现测试**（Fail-to-Pass，证明真修好了目标缺陷）与**原有回归测试集**（Pass-to-Pass，证明没顺手改坏老功能）。
-2. **用 `pass^k` 衡量生产稳定性，而非只看 `pass@k` 撞大运**（如 Sierra 提出的 [$\tau$-bench](https://github.com/sierra-research/tau-bench)）：传统竞赛习惯看 `pass@k`（同一题连抽 $k$ 次，只要蒙对 1 次就算成功）；但在客服退改签、工单变更等真实业务里，用户没有机会替你抽五次奖。$\tau$-bench 引入 **`pass^k`**——要求同一个多轮工具交互任务**连续独立运行 $k$ 次全部遵守业务规则并使底层数据库达到正确终态**才算过关。一道单次成功率看似有 $80\%$ 的流程，连跑 5 次全部稳住的概率其实只有 $0.8^5 \approx 32.8\%$；把核心高频场景拿去测 `pass^k`，往往最能暴露提示词歧义与工具边界漏洞。
+2. **用 `pass^k` 衡量生产稳定性，而非只看 `pass@k` 撞大运**（如 Sierra 提出的 [τ-bench](https://github.com/sierra-research/tau-bench)）：传统竞赛习惯看 `pass@k`（同一题连抽 `k` 次，只要蒙对 1 次就算成功）；但在客服退改签、工单变更等真实业务里，用户没有机会替你抽五次奖。τ-bench 引入 **`pass^k`**——要求同一个多轮工具交互任务**连续独立运行 `k` 次全部遵守业务规则并使底层数据库达到正确终态**才算过关。一道单次成功率看似有 `80%` 的流程，连跑 5 次全部稳住的概率其实只有 `0.8^5 ≈ 32.8%`；把核心高频场景拿去测 `pass^k`，往往最能暴露提示词歧义与工具边界漏洞。
 
 ## mini-swe-agent 源码拆解：一份运行轨迹怎样落盘
 
@@ -85,12 +85,12 @@
     { "role": "system", "content": "..." },
     { "role": "user", "content": "将请求超时改为 5 秒，保留重试次数 3..." },
     { "role": "assistant", "content": "THOUGHT: 先查看当前配置文件并执行 cat config/http.yaml" },
-    { "role": "user", "content": "returncode: 0\noutput:\ntimeout: 30s\nmax_retries: 3" }
+    { "role": "tool", "content": "<returncode>0</returncode>\n<output>\ntimeout: 30s\nmax_retries: 3\n</output>" }
   ]
 }
 ```
 
-复盘这份轨迹文件时，最先看的是 `info.exit_status`（停止原因）：在 `DefaultAgent` 的异常分支设计里，正常完成提交（`Submitted`）、触发步数或成本上限熔断（`LimitsExceeded`）、以及连续命令格式解析失败（`FormatError`）都会走非阻塞退出路径并把原因写进退出消息落盘；而未预期的底层异常在写入记录后仍会继续向上抛出。单机复盘看这份轨迹文件就能完整重放推理现场；若涉及多服务协同，再将其挂载到分布式 Trace 上即可贯通全局。此外，默认 CLI 入口使用的 `InteractiveAgent` 在此基类之上扩展了人工交互分支，可结合[mini-swe-agent 项目导读](../systems/mini-swe-agent/README.md)对照阅读。
+上面示例采用 `LitellmModel` 默认的 XML 观察模板（`mini` CLI 的默认 `mini.yaml` 会将其覆写为 JSON 字符串 `{"returncode": ..., "output": ...}`，且工具调用路径下观察消息角色为 `tool`）。复盘这份轨迹文件时，最先看的是 `info.exit_status`（停止原因）：在 `DefaultAgent` 的异常分支设计里，正常完成提交（`Submitted`）、触发步数或成本上限熔断（`LimitsExceeded`）、以及连续命令格式解析失败达到阈值（`RepeatedFormatError`）都会走非阻塞退出路径并把原因写进退出消息落盘；而未预期的底层异常在写入记录后仍会继续向上抛出。单机复盘看这份轨迹文件就能完整重放推理现场；若涉及多服务协同，再将其挂载到分布式 Trace 上即可贯通全局。此外，默认 CLI 入口使用的 `InteractiveAgent` 在此基类之上扩展了人工交互分支，可结合[mini-swe-agent 项目导读](../systems/mini-swe-agent/README.md)对照阅读。
 
 源码参考：
 - [循环与消息源码](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L88-L157) · [整理与保存源码](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L159-L190)

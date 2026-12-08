@@ -8,7 +8,7 @@ Agent 调用外部接口创建故障工单或发起客户退款时，第 10 秒�
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：网络超时就像寄挂号信丢了回执——信可能早送到了，只是邮递员没回来说。绝不能以为信没送到就立刻重寄三封，而是先去收件人信箱查证（对账）。
-> - **核心守则**：$\text{Timeout} \ne \text{Failure}$。$\text{Safe Recovery} = \text{Idempotency Key} \to \text{Remote Status Query} \to \text{Branch Decision}$。
+> - **核心守则**：`Timeout ≠ Failure`；`Safe Recovery = Idempotency Key → Remote Status Query → Branch Decision`。
 > - **致命反模式**：对包含外部副作用（发钱、发帖、落库）的写接口配置盲目重试（retry），造成灾难性重复执行。
 
 ![工具调用中断后的结果对账与恢复决策](../../figures/interruption-recovery/diagram.svg)

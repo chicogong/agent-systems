@@ -30,7 +30,7 @@
 | [Mem0](mem0/README.md) | 外部记忆层：OSS 同步记忆写入流水线与多信号重排（rerank）如何划定召回候选边界 |
 | [LangGraph](langgraph/README.md) | 图编排状态持久化：同一 `thread` 下每次状态推进如何生成不可变 checkpoint 版本并支持时间旅行分支 |
 | [Browser Use](browser-use/README.md) | 视觉与 DOM 闭环：单次 `step` 内如何串联页面状态采样、模型动作生成、浏览器执行与历史压缩 |
-| [OpenClaw](openclaw/README.md) | 多租户网关路由：Gateway 收到显式 `sessionKey` 时，如何完成会话所有者解析与工具授权目标绑定 |
+| [OpenClaw](openclaw/README.md) | 多租户网关路由：Gateway 收到显式 `sessionKey` 时，如何完成会话所有者解析、规范化会话坐标并对最终会话目标验创建/修改权 |
 | [GPT Researcher](gpt-researcher/README.md) | 混合检索汇流：Hybrid 模式下本地文档与网页搜索材料如何汇合，以及遇到空材料时的降级边界 |
 | [Qwen Code](qwen-code/README.md) | 工具规模膨胀治理：面对海量 MCP 与内置工具时，延迟工具（deferred tools）如何拆开 schema 按需发现与执行双路径 |
 | [Kimi Code](kimi-code/README.md) | 运行时方向盘：Agent 正忙于多步工具调用时，用户发来的 `steer` 缓冲如何在 `step` 边界安全注入当前 `turn` |
@@ -38,4 +38,4 @@
 
 ## 阅读约定与扩展边界
 
-每一章都在章末公开固定仓库提交（40 位 commit SHA）、核对日期与静态源码阅读范围；后续新增系统剖析统一按[模板](TEMPLATE.md)起稿。Aider、Cline、Goose、Gemini CLI 等项目暂列为扩展对照候选，只有当它们能揭示上表尚未覆盖的架构取舍时再立专章深读；闭源商业产品仅依据官方公开工程文档做边界清晰的对照，绝不包装成源码级剖析。
+每一章都在章末公开固定仓库提交（40 位 commit SHA）与静态源码阅读范围（核对日期见各章末或[来源台账](../../sources/README.md)）；后续新增系统剖析统一按[模板](TEMPLATE.md)起稿。Aider、Cline、Goose、Gemini CLI 等项目暂列为扩展对照候选，只有当它们能揭示上表尚未覆盖的架构取舍时再立专章深读；闭源商业产品仅依据官方公开工程文档做边界清晰的对照，绝不包装成源码级剖析。

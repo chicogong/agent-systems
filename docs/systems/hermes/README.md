@@ -23,7 +23,7 @@ Hermes Agent 在宿主层搭了一套严密的**跨会话经验治理管线**（
 2. **组装轻量提示**：系统提示拼接“短记忆快照 + Skill 目录索引”，让模型既握有全局红线，又知道手头有哪些现成手册可查。
 3. **按需展开手册**：遇到测试失败时，模型调用 `skill_view` 加载对应的 `SKILL.md` 正文，必要时再继续按路径读取 Skill 附带的脚本或参考文档。
 4. **盘中主动记录**：排障途中如果用户明确交代了新规矩，或模型修正了旧流程，模型可直接发起 `memory` 或 `skill_manage` 调用，经宿主门禁与审批检查后处理写入。
-5. **盘后后台复盘**（review fork）：一轮对话收尾时，只要已有最终答复、任务未被中断且未禁用复查，宿主就会派生一个独立的后台复查分支，带着会话记录与受限工具白名单，专门审视“刚才这轮有哪些经验值得留存”。
+5. **盘后按条件后台复盘**（review fork）：一轮对话收尾时，在满足已有最终答复、未被中断且未禁用复查的前提下，宿主还会核对记忆／技能的间隔计数（默认约每 10 个用户回合触发记忆复查或每 10 次迭代触发技能复查，设为 0 则关闭）及对应工具是否可用；达标后才派生独立的后台复查分支，带着会话记录与受限工具白名单，专门审视“刚才这轮有哪些经验值得留存”。
 6. **正式落盘或暂存待批**：提炼出的改动要么原子写入正式文件，要么生成 `staged: true` 的待批准提议；等后续触发提示重建或再次调用 `skill_view` 时，新资产才会真正进入下一轮推理。
 
 具体函数级跳转可对照[代码导读](code-walkthrough.md)。下图聚焦“磁盘正式文件、系统提示快照、当轮输入与待批准队列”四者之间的状态隔离：
@@ -71,7 +71,7 @@ Hermes Agent 在宿主层搭了一套严密的**跨会话经验治理管线**（
 如果只看 `success: true`，很容易误以为新经验已经写进磁盘；实际上 `staged: true` 代表它只是一份躺在待批列表里的候选提议，用户拒绝后正式存储分毫未动。[审批决策](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/write_approval.py#L169-L193) · [Skill 暂存结果](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/skill_manager_tool.py#L618-L648)
 
 - **原子替换与写后扫描回滚**：记忆落盘走“写临时文件 + 原子 rename”，杜绝进程崩溃留下半截损坏文件；而 Skill 写入的一条路径会在写盘后执行内容安全扫描，一旦扫描拦截便尝试用旧内容回滚（若异常中断则需读回磁盘文件核对真实状态）。[记忆修改顺序](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/memory_tool_store.py#L245-L274) · [原子文件写入](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/utils.py#L264-L326) · [Skill 写后扫描与恢复](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/skill_manager_tool.py#L350-L369)
-- **后台 `review fork` 权限收窄**：盘后自动拉起的后台复查工作在无人值守状态，因此默认工具白名单直接剔除了普通 terminal 命令执行与任意文件写入工具（除非配置显式追加 `extra_tools`）。更关键的是，哪怕全局关闭了通用写入审批，无人值守 review 一旦试图 `replace` 或 `remove` 既有记忆，依然会被强制拦截进待批准队列（若暂存失败则直接拒绝），防止后台任务静默删改老规矩。[无人值守删除门禁](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/memory_tool.py#L167-L204) · [review 白名单](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/agent/background_review.py#L1083-L1124)
+- **后台 `review fork` 权限收窄**：按间隔条件拉起的后台复查工作在无人值守状态，因此默认工具白名单直接剔除了普通 terminal 命令执行与任意文件写入工具（除非配置显式追加 `extra_tools`）。更关键的是，哪怕全局关闭了通用写入审批，无人值守 review 一旦试图 `replace` 或 `remove` 既有记忆，依然会被强制拦截进待批准队列（若暂存失败则直接拒绝），防止后台任务静默删改老规矩。[无人值守删除门禁](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/memory_tool.py#L167-L204) · [review 白名单](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/agent/background_review.py#L1083-L1124)
 - **加载 Skill 时的预处理与依赖激活边界**：`skill_view` 并非单纯的 `cat SKILL.md`，默认路径还会对正文做预处理并尝试激活该 Skill 声明的工具依赖，这也是为什么引入外部 Skill 时需要把正文指令与依赖声明一并纳入安全边界考量。[预处理与依赖分支](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/tools/skills_tool.py#L573-L664)
 
 ## 与 Pi 的架构取舍对照
@@ -79,7 +79,7 @@ Hermes Agent 在宿主层搭了一套严密的**跨会话经验治理管线**（
 把 Hermes 与[Pi 的极简底座剖面](../pi/README.md)及[扩展与 Skill 机制](../pi/extensions-and-skills.md)放在一起对比，能看清两种截然不同的宿主哲学：
 
 - **Pi 选择做薄内核**：把核心循环压到最简，按需指令走静态 Skill，复杂工作流留给用户通过 Extension 自行挂载；
-- **Hermes 选择在宿主内置知识生命周期**：直接把容量受限的短记忆、可增删改的 Skill 管理、盘后自动复盘（review fork）以及 `staged` 审批队列做成了宿主的一等公民。
+- **Hermes 选择在宿主内置知识生命周期**：直接把容量受限的短记忆、可增删改的 Skill 管理、盘后按条件触发的后台复盘（review fork）以及 `staged` 审批队列做成了宿主的一等公民。
 
 内聚的好处是开箱即具备“越用越熟”的自维护闭环；代价则是宿主必须自己扛起提示快照一致性、脏知识审批拦截、并发文件锁与后台分支权限隔离等一整套状态机复杂度。排查这类系统时，永远要沿着「**工具回包（是否 `staged`）→ 磁盘正式文件 → 提示重建边界 → 下次任务实际输入**」四步核对，而不能只看模型嘴上说了一句“我已经记住了”。
 

@@ -25,7 +25,7 @@
 ```
 
 1. **五层稳定度递减排版（5-Layer Prefix Caching Layout）**：
-   从最左侧全局不变项到最右侧瞬态队尾严格单向排布，保障主流大模型服务端（如 vLLM、Anthropic、OpenAI）的 KV Cache 命中率持续稳定在 **90% 以上**。
+   从最左侧全局不变项到最右侧瞬态队尾严格单向排布，有利于在主流大模型服务端（如 vLLM、Anthropic、OpenAI）持续复用前缀 KV Cache（下附 5 步本地 Mock 账本总体命中率为 70.2%，第 5 步单步命中 93.47%）。
 2. **宿主执行门禁与提案解耦（Host Approval Gate）**：
    模型吐出的工具调用只是“提案（Proposal）”；修改状态的写操作（如写文件、执行 Shell、调用远程 API）必须经过宿主安全策略的独立校验与放行。
 3. **源头首尾截断（Anti Context-Rot Truncation）**：

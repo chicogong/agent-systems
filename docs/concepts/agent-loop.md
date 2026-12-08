@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：模型就像坐在无菌室里的军师，只能写纸条提议“派谁去侦察”；外壳（Harness）是传令兵，负责真正跑腿探路，并决定什么时候该鸣金收兵。
-> - **核心守则**：$\text{Agent Loop} = \text{Proposal (LLM)} \to \text{Execution (Harness)} \to \text{Observation} \to \text{Termination Check}$。提议权在模型，决策与刹车权在宿主。
+> - **核心守则**：`Agent Loop = Proposal (LLM) → Execution (Harness) → Observation → Termination Check`。提议权在模型，决策与刹车权在宿主。
 > - **致命反模式**：把模型当成全能神，不设最大步数或没有结果验收断言，导致死循环烧穿 Token。
 
 ![从任务目标到行动、观察与验证的概念循环](../../figures/agent-loop/diagram.svg)

@@ -52,7 +52,7 @@
 | **Tool Annotations** | MCP 工具声明自身“是否只读、是否破坏性、是否幂等”的行为特征元数据（如 `readOnlyHint`） | **提示（Hint）不是安全保证**：面对不可信第三方 Server 时，绝不能单凭它自称只读就跳过宿主审批 | [开放协作协议栈](concepts/open-agent-protocols.md) |
 | **Elicitation** | MCP Server 在工具执行中途发现缺参数或需外部敏感确认时，向客户端发起结构化表单或带外 URL 追问的机制 | **不同于连接级鉴权**：URL 模式追问用于第三方授权或敏感输入，不取代客户端访问 MCP Server 本身的 OAuth 2.1 令牌 | [开放协作协议栈](concepts/open-agent-protocols.md) |
 | **A2A**（Agent2Agent） | 让不同团队或框架构建的独立黑盒 Agent 通过 `Agent Card` 发现彼此、围绕异步 `Task` 状态机协作的开放协议 | **横向委托而非纵向调工具**：MCP 调确定性工具，A2A 委托不公开内部提示词与私有工具的对等自主 Agent | [开放协作协议栈](concepts/open-agent-protocols.md) |
-| **`pass^k`** | 同一多轮交互任务连续独立运行 $k$ 次**全部**遵守规则并达成正确环境终态的可靠性指标（源于 $\tau$-bench） | **与 `pass@k` 恰恰相反**：`pass@k` 试 $k$ 次蒙对 1 次即算过，而生产业务看重次次稳住的 `pass^k` | [观察与评测](concepts/observation-evaluation.md) |
+| **`pass^k`** | 同一多轮交互任务连续独立运行 `k` 次**全部**遵守规则并达成正确环境终态的可靠性指标（源于 τ-bench） | **与 `pass@k` 恰恰相反**：`pass@k` 试 $k$ 次蒙对 1 次即算过，而生产业务看重次次稳住的 `pass^k` | [观察与评测](concepts/observation-evaluation.md) |
 | **源码事实** | 在本书登记的固定仓库提交与具体文件行号中，能够逐行核对到实现代码的结论 | **仅对该提交与所读路径负责**：上游仓库后续升级或其他未展开分支（如特定平台插件）可能存在差异 | [来源规则](../sources/README.md) |
 | **工程推断** | 基于多套源码机制与分布式系统常识提炼出的架构权衡建议或排查方法 | **不是某一个项目的专有 API**：正文中会明确区分“源码里写了什么”与“你在设计系统时该补哪道防线” | [来源规则](../sources/README.md) |
 

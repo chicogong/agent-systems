@@ -235,7 +235,7 @@ await cp(path.join(repo, 'book', 'assets', 'cover-preview.png'), path.join(outpu
 const indexNowKey = '8d470adea45f876b543ff67d291aa27f'
 await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
 const home = `---
-title: "AI Agent 入门教程｜图解 Agent 系统：从使用到开源实现"
+title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
 socialTitle: "《图解 Agent 系统》｜从入门到应用的免费中文图解书"
 description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使用者的免费中文图解书。跟着图与例子学懂 Agent，把方法用到学习和工作；想深入还能对照 Pi、Codex 等开源实现。"
@@ -341,7 +341,7 @@ description: "《图解 Agent 系统》PDF 电子校样的在线预览、下载�
 
 **在线预览稿。** 这是与本网站正文同源构建的电子阅读版，仍在校稿，并非 300 PPI 印刷母版。需要检索和引用单篇内容时，建议优先使用[在线章节目录](/)；PDF 适合离线通读。图像可放大查看，但 PDF 尚未制作语义标签，使用辅助技术阅读时请用 HTML 正文。
 
-PDF 书稿版本：[${pdfSourceCommit.slice(0, 12)}](https://github.com/chicogong/agent-systems/commit/${pdfSourceCommit})。站点 ${sourceVersionMarkdown} 两者可以独立更新；PDF 的“关于本版”页和下方 SHA-256 是文件版本依据。
+PDF 书稿版本：[${pdfSourceCommit.slice(0, 12)}](https://github.com/chicogong/agent-systems/commit/${pdfSourceCommit})。站点 ${sourceVersionMarkdown} 两者可以独立更新；PDF 的“关于本版”页、下方 SHA-256 与[发布版本清单（\`version.json\`）](/version.json)是文件版本依据。
 
 [打开或下载 PDF 电子校样](/book/${pdfName}) · [返回在线目录](/) · [提交阅读反馈](/feedback)
 
@@ -374,7 +374,7 @@ ${sourceVersionMarkdown}
 
 ## PDF：离线通读
 
-${pdfFile ? '[打开 PDF 阅读页](/pdf)，或[直接下载电子校样](/book/' + pdfName + ')。PDF 版本：[' + pdfSourceCommit.slice(0, 12) + '](https://github.com/chicogong/agent-systems/commit/' + pdfSourceCommit + ')。' : '本站暂未附带 PDF 文件。可直接阅读[网页章节](/#全书目录)。'}
+${pdfFile ? '[打开 PDF 阅读页](/pdf)，或[直接下载电子校样](/book/' + pdfName + ')。PDF 版本：[' + pdfSourceCommit.slice(0, 12) + '](https://github.com/chicogong/agent-systems/commit/' + pdfSourceCommit + ')。\n\nSHA-256：\`' + process.env.PUBLIC_PDF_SHA256 + '\`；完整发布版本清单见 [\`/version.json\`](/version.json)。' : '本站暂未附带 PDF 文件。可直接阅读[网页章节](/#全书目录)；当前站点版本清单见 [\`/version.json\`](/version.json)。'}
 
 ## Markdown：在 Obsidian 中做笔记
 

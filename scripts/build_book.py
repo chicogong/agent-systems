@@ -95,11 +95,19 @@ def styles(font_path: Path) -> dict[str, ParagraphStyle]:
     }
 
 
-TOKEN = re.compile(r"(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*))")
+TOKEN = re.compile(r"(\[[^\]]+\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|<br\s*/?>)", re.IGNORECASE)
 LINK = re.compile(r"^\[([^\]]+)\]\(([^)]+)\)$")
 IMAGE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)$")
 HEADING = re.compile(r"^(#{1,3})\s+(.+)$")
 LIST = re.compile(r"^\s*(?:(?P<bullet>[-*])|(?P<number>\d+)\.)\s+(?P<content>.+)$")
+ALERT_HEADER = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", re.IGNORECASE)
+ALERT_LABELS = {
+    "NOTE": ("提示", "#2563a6", "#f0f6fc"),
+    "TIP": ("心智模型", "#1e7a57", "#eef9f4"),
+    "IMPORTANT": ("重点", "#6b40a0", "#f6f2fc"),
+    "WARNING": ("注意", "#b45309", "#fffbeb"),
+    "CAUTION": ("警示", "#b91c1c", "#fef2f2"),
+}
 CHAPTER_KEYS: dict[Path, str] = {}
 PUBLIC_LINKS = False
 PUBLIC_ROUTES: dict[Path, str] = {}
@@ -222,6 +230,8 @@ def inline(source: str, current_path: Path | None = None) -> str:
             result.append(f"<b>{inline(part[2:-2], current_path)}</b>")
         elif part.startswith("*") and part.endswith("*"):
             result.append(f"<i>{inline(part[1:-1], current_path)}</i>")
+        elif re.fullmatch(r"<br\s*/?>", part, re.IGNORECASE):
+            result.append("<br/>")
         else:
             result.append(html.escape(part))
     return "".join(result)
@@ -501,7 +511,46 @@ def chapter_flowables(path: Path, index: int, style: dict[str, ParagraphStyle], 
                 result.extend([block, Spacer(1, 6)])
         elif line.startswith(">"):
             flush()
-            result.append(Paragraph(inline(line.lstrip("> "), path), style["quote"]))
+            quote_lines: list[str] = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                qline = lines[i].strip()[1:]
+                if qline.startswith(" "):
+                    qline = qline[1:]
+                quote_lines.append(qline)
+                i += 1
+            alert_match = ALERT_HEADER.match(quote_lines[0].strip()) if quote_lines else None
+            if alert_match:
+                kind, custom_title = alert_match.groups()
+                default_label, accent, bg = ALERT_LABELS[kind.upper()]
+                title_text = custom_title.strip() or default_label
+                card_items: list[Flowable] = [
+                    Paragraph(f'<b><font color="{accent}">{inline(title_text, path)}</font></b>', style["small"])
+                ]
+                for qline in quote_lines[1:]:
+                    qstripped = qline.strip()
+                    if not qstripped:
+                        continue
+                    qlist = LIST.match(qstripped)
+                    if qlist:
+                        qmarker = f"{qlist.group('number')}." if qlist.group("number") else "•"
+                        card_items.append(Paragraph(qmarker + " " + inline(qlist.group("content"), path), style["small"]))
+                    else:
+                        card_items.append(Paragraph(inline(qstripped, path), style["small"]))
+                card = Table([[card_items]], colWidths=[CONTENT_W], hAlign="LEFT")
+                card.setStyle(TableStyle([
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(bg)),
+                    ("LINEBEFORE", (0, 0), (0, -1), 2.5, colors.HexColor(accent)),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+                    ("TOPPADDING", (0, 0), (-1, -1), 7),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]))
+                result.extend([card, Spacer(1, 7)])
+            else:
+                for qline in quote_lines:
+                    if qline.strip():
+                        result.append(Paragraph(inline(qline.strip(), path), style["quote"]))
+            continue
         elif listing:
             flush()
             kind = "ordered" if listing.group("number") else "bullet"

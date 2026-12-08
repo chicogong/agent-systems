@@ -12,7 +12,7 @@
 >   - **Extension（扩展钩子）**：**进程内拦截（In-Process Interception）**，直接运行在宿主（Harness）同一运行时内，通过生命周期钩子（Hooks）硬性拦截、改写工具参数或动态注册新能力，拥有与宿主相同的最高系统权限（详见[扩展能力的四个层次](extensibility-layers.md)）；
 >   - **MCP（模型上下文协议）**：**进程外套接字（Out-of-Process Socket）**，通过 `stdio` 管道或 Streamable HTTP 套接字与独立的本地子进程或远端服务通信，基于标准协议实现工具与数据源的进程隔离；
 >   - **Skill（技能包）**：**任务作业规程（Procedural Guidance / SOP）**，以结构化 Markdown（`SKILL.md`）存放特定任务的操作步骤、约束模板与验收标准，按需载入模型上下文，纯文本指导本身不具备任何直接执行或越权能力。
-> - **核心守则**：$\text{Executable Action} = \text{Tool Exposure (MCP)} \land \text{Procedural Guidance (Skill)} \land \text{Security Gate (Harness)}$。声明 $\ne$ 授权。
+> - **核心守则**：`Executable Action = Tool Exposure (MCP) ∧ Security Gate (Harness)`；`Procedural Guidance (Skill)` 是按需装载的作业指导，不是执行前提。声明 ≠ 授权。
 > - **致命反模式**：把工具的权限直接写在 Skill 的提示词文本里，以为“大模型看了提示词就会自觉守规矩”，忽略了宿主硬性参数拦截与鉴权。
 
 ![指导、工具发现、实际执行与结果检查的分工](../../figures/mcp-skill-permission/diagram.svg)

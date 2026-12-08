@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：会话树是“行车记录仪”（全量记录），滚动摘要是“工作简报”（有损脱水），长期记忆是“员工手册”（跨天复用），检查点是“游戏存盘点”（断点续跑）。
-> - **核心守则**：四轨分离。$\text{Memory Architecture} = \text{Branch Tree} \oplus \text{Lossy Compaction} \oplus \text{Fact Retrieval} \oplus \text{Graph Checkpoint}$。千万不要用一个 messages 数组揉成一团。
+> - **核心守则**：四轨分离。`Memory Architecture = Branch Tree ⊕ Lossy Compaction ⊕ Fact Retrieval ⊕ Graph Checkpoint`。千万不要用一个 messages 数组揉成一团。
 > - **致命反模式**：把带有精确代码行号和报错堆栈的现场，直接压成一段模糊的纯文字摘要，导致下一轮模型因为缺乏精确证据而胡乱猜测。
 
 ![长会话不迷路：四种状态各管一事，按需装入下一轮窗口](../../figures/compaction-and-memory/diagram.svg)

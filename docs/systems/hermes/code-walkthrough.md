@@ -50,7 +50,7 @@ Agent 启动阶段，[`_init_memory()`](https://github.com/NousResearch/hermes-a
 
 ### 7. 盘后后台 `review fork`：戴着镣铐提炼知识
 
-主对话一轮结束时，[`finalize_turn()` 的触发段](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/agent/turn_finalizer.py#L734-L763)逐项核对轮次计数、知识工具可用性、是否已产出最终答复、是否被中断以及后台复查开关。全部放行后，宿主才会拉起独立的后台 review fork。
+主对话一轮结束时，宿主结合回合开始处的记忆计次 `_tick_memory_nudge()`（`agent/turn_context.py`）与 [`finalize_turn()` 的触发段](https://github.com/NousResearch/hermes-agent/blob/a9109b07f42685f88397008d0d5a6c3d481b3b28/agent/turn_finalizer.py#L734-L763)，逐项核对记忆／技能间隔计数（默认约 10 轮／10 次迭代）、知识工具可用性、是否已产出最终答复、是否被中断以及后台复查开关。全部放行后，宿主才会拉起独立的后台 review fork。
 
 为了让这个无人值守的后台分支“只整理笔记、不乱动系统”，代码给它套上了两重紧箍咒：
 

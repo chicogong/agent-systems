@@ -37,7 +37,7 @@
 3. **单 Agent 循环**：任务充满未知分支（如探索式排障），必须由模型根据工具的真实观察反馈动态试错选路；
 4. **多执行者协作（Multi-Agent）**：单窗口已被海量中间搜索碎屑撑爆，或具备天然解耦且可并行的子切片，以独立子窗口隔离噪音并按交接契约协作。
 
-**动手自检**：在纸上画出上面这四步，标出哪一步由宿主发起网络调用；接着把工具换成“向全群发送通知”，思考宿主必须在哪个箭头之间插入人工确认门禁。想直接看代码跑通这一轮，可打开基于 Python 标准库、无需 API 账号的[本地循环小实验](labs/first-agent-loop.md)。
+**动手自检**：在纸上画出前面查天气那一轮的四步消息接力，标出哪一步由宿主发起网络调用；接着把工具换成“向全群发送通知”，思考宿主必须在哪个箭头之间插入人工确认门禁。想直接看代码跑通这一轮，可打开基于 Python 标准库、无需 API 账号的[本地循环小实验](labs/first-agent-loop.md)。
 
 延伸阅读：[Hugging Face Agents Course 第一单元](https://huggingface.co/learn/agents-course/unit1/introduction) · [Anthropic 的工作流与 Agent 模式](https://www.anthropic.com/engineering/building-effective-agents)。
 
@@ -45,7 +45,7 @@
 
 **核心矛盾**：当助手需要接入几十种外部工具与操作规范时，全塞进提示词会撑爆窗口，全放开执行又可能删库改配置——能力扩展与安全收敛怎样兼顾？
 
-精读 [Skill、MCP 与工具权限](concepts/mcp-skill-tool-lifecycle.md)与 [Codex 的命令执行](systems/codex/README.md)，看清现代 Agent 为什么要把能力拆成三层：
+精读 [Skill、MCP 与工具生命周期](concepts/mcp-skill-tool-lifecycle.md)与 [Codex 的命令执行](systems/codex/README.md)，看清现代 Agent 为什么要把能力拆成三层：
 
 - **Skill 按需装载经验**：用结构化的 `SKILL.md` 存放特定任务的作业步骤与验收标准，命中场景时才读入上下文，避免常驻提示词臃肿。
 - **MCP 统一连接协议**：把外部数据源与工具封装成标准接口，让宿主无需为每个服务重写适配层。

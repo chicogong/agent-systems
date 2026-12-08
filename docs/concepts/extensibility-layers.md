@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：扩展能力就像装备外挂：Prompt 是贴在显示器旁的便签，Skill 是按需翻阅的操作手册，MCP 是外接拓展坞，Extension 是直接插进主板的芯片。越深入底层，威力越大，爆炸风险越高。
-> - **核心守则**：按最小特权阶梯提升：$\text{Prompt} \to \text{Skill (On-Demand SOP)} \to \text{MCP (Isolated Protocol)} \to \text{Extension (In-Process Hook)}$。
+> - **核心守则**：按最小特权阶梯提升：`Prompt → Skill (On-Demand SOP) → MCP (Isolated Protocol) → Extension (In-Process Hook)`。
 > - **致命反模式**：把可以用 Skill 说明书解决的活，随便写成 Extension 加载进宿主进程，造成内存脏写与密钥被窃。
 
 ![Pi 的 Skill、Extension 与 Package 分工](../../figures/pi-extensions/diagram.svg)

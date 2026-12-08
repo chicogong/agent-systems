@@ -12,7 +12,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：持久化记忆是“档案馆地下室”，上下文是“课桌桌面”。无论地下室藏了多少书，只有搬到桌面上的那两页，考试时模型才看得见。
-> - **核心守则**：$\text{Attention Density} = \frac{\text{Task-Critical Tokens}}{\text{Total Window Tokens}}$。高模型智商靠的是注意力密度，而不是无脑塞满无界大窗口。
+> - **核心守则**：`Attention Density = Task-Critical Tokens / Total Window Tokens`。高模型智商靠的是注意力密度，而不是无脑塞满无界大窗口。
 > - **致命反模式**：以为“把对话历史从头到尾一股脑发给模型”就是记忆，结果导致上下文腐化（Context Rot），越聊越容易顾此失彼。
 
 ![存储状态与本轮模型上下文的关系](../../figures/context-vs-memory/diagram.svg)

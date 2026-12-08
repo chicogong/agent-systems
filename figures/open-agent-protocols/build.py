@@ -55,10 +55,10 @@ def main() -> None:
 
     # Horizontal arrows between Host and A2A
     d.arrow("arr-a2a-req", [(452, 344), (596, 344)], PURPLE)
-    d.text("lbl-a2a-req", "派发异步 Task", 464, 316, 128, 19, PURPLE)
+    d.text("lbl-a2a-req", "派发异步 Task", 458, 306, 134, 19, PURPLE)
     d.arrow("arr-a2a-res", [(596, 404), (452, 404)], PURPLE)
     d.elements[-1]["strokeStyle"] = "dashed"
-    d.text("lbl-a2a-res", "状态流与回执", 466, 414, 128, 19, PURPLE)
+    d.text("lbl-a2a-res", "状态流与回执", 464, 416, 128, 19, PURPLE)
 
     # Bottom Layer (Vertical): MCP 2025-11-25 Tool & Resource Layer
     d.box("mcp-box", 28, 516, 1088, 132, GREEN, "#ebfaf2")
@@ -69,10 +69,10 @@ def main() -> None:
 
     # Vertical arrows between Host and MCP
     d.arrow("arr-mcp-down", [(176, 464), (176, 516)], GREEN)
-    d.text("lbl-mcp-down", "tools/call", 64, 478, 106, 19, GREEN)
+    d.text("lbl-mcp-down", "tools/call", 50, 478, 114, 19, GREEN)
     d.arrow("arr-mcp-up", [(298, 516), (298, 464)], GREEN)
     d.elements[-1]["strokeStyle"] = "dashed"
-    d.text("lbl-mcp-up", "结果或追问请求", 312, 478, 160, 19, GREEN)
+    d.text("lbl-mcp-up", "结果或追问请求", 316, 478, 160, 19, GREEN)
 
     for element in d.elements:
         if element["type"] in {"rectangle", "arrow"}:

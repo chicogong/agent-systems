@@ -103,6 +103,28 @@ class BookListTests(unittest.TestCase):
         self.assertGreater(build_book.chapter_opening_height(opening), 105 * build_book.mm)
         self.assertEqual(build_book.chapter_opening_height(opening[:2]), 105 * build_book.mm)
 
+    def test_github_alert_card_strips_marker_and_renders_bullets(self) -> None:
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "alert.md"
+            source.write_text(
+                "> [!TIP] 10 秒心智模型\n> - **一句话直觉**：核心边界。\n> - **核心守则**：`A → B`。\n",
+                encoding="utf-8",
+            )
+            style = ParagraphStyle("test-small")
+            with patch.object(build_book, "CODE_NAME", "Courier"):
+                flowables = build_book.chapter_flowables(source, 0, {"small": style, "quote": style, "body": style})
+        card = flowables[0]
+        items = card._cellvalues[0][0]
+        texts = [item.getPlainText() for item in items]
+        self.assertEqual(texts[0], "10 秒心智模型")
+        self.assertNotIn("[!TIP]", " ".join(texts))
+        self.assertTrue(texts[1].startswith("• 一句话直觉："))
+        self.assertIn("A → B", texts[2])
+
+    def test_inline_br_tag_becomes_reportlab_line_break(self) -> None:
+        rendered = build_book.inline("第一行<br>第二行<br/>第三行")
+        self.assertEqual(rendered, "第一行<br/>第二行<br/>第三行")
+
 
 class BookProvenanceTests(unittest.TestCase):
     def test_public_pdf_requires_matching_clean_source(self) -> None:

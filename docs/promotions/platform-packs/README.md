@@ -36,7 +36,7 @@
 2. **Show HN**：
    - 访问 [Hacker News Submit](https://news.ycombinator.com/submit)；
    - URL 填写 `https://books.aimake.cc/` 或 GitHub 仓库地址；
-   - Title 采用 `Show HN: Illustrated Agent Systems – Visual architecture guide with 40 interactive traces`；
+   - Title 采用 `Show HN: Illustrated Agent Systems – Visual architecture guide with 40 diagrams and in-browser lab traces`；
    - 提交后立即发布第一条作者自评（采用文中的 Show HN Text）；
    - 根据预备的 Q&A Playbook 针对性回复 HN 读者的技术探讨。
 3. **Reddit**：

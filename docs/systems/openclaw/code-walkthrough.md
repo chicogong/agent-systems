@@ -16,16 +16,16 @@
 
 这是防“串台”的核心函数。它综合三方面线索裁定这段会话归哪个 Agent 管：`sessionKey` 自带的前缀、请求显式传入的 `agentId`、以及磁盘上已有会话记录的 owner：
 
-- 若 key 前缀与显式 `agentId` 互相打架，或者存储里记录的原 owner 已退役且与当前请求冲突，立即报错拒绝；
+- 若 key 前缀与显式 `agentId` 互相打架，或者裸 key 查出的已存原 owner 已退役，立即报错拒绝（退役分支直接返回 `INVALID_REQUEST`：`belongs to retired agent`）；
 - 若传入的是不带前缀的裸 key，则依次尝试按已存归属、兼容映射或“全场唯一助手”规则推导；依然无法唯一确定时，明确要求调用方补齐 `agentId`（[归属裁决逻辑](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/session-request-agent.ts#L112-L207)）。
 
 ## 4. 会话可用性与期望绑定校验
 
-确定 `requestedSessionKey` 与归属助手后，路由后半段继续核查：`expectedExistingSessionId`（调用方期望续接的会话 ID）是否与实际一致、目标会话当前是否处于可用状态、以及特定命令审批续接请求是否满足绑定约束。通过后保留请求去重标识（dedupe key），读取已有会话元数据并关联 `sessionId`（[路由后半段校验](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/agent-turn/agent-request-routing.ts#L167-L244) · [`expectedExistingSessionId` 约束](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/server-methods/agent-expected-session.ts#L43-L67)）。
+确定 `requestedSessionKey` 与归属助手后，路由后半段先对 `expectedExistingSessionId` 做参数约束自检（有约束时必须带 session key，且不与 `requestedSessionId` 冲突，此时尚未比对落盘会话），同时核查目标会话可用性与命令审批续接的绑定约束；通过后保留请求去重标识（`reserveDedupe`），读取已有会话元数据并绑定去重目标（[路由后半段校验](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/agent-turn/agent-request-routing.ts#L167-L244) · [`expectedExistingSessionId` 约束](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/server-methods/agent-expected-session.ts#L43-L67)）。
 
 ## 5. 坐标归一化与目标级验权：`prepareAgentSession`
 
-回到 `startTurn()` 处理输入准备与可选的会话重置（reset）后，`prepareAgentSession()` 产出最终落库的 `canonicalSessionKey` 与 `sessionAgentId`。紧接着，网关拿着这组最终坐标执行目标级权限核查——判断该客户端身份是否有权创建或修改这段具体会话，未获准则立即终止并返回错误响应（[规范化与目标授权](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/agent-turn/agent-turn-service.ts#L279-L334)）。
+回到 `startTurn()` 处理输入准备与可选的会话重置（reset）后，`prepareAgentSession()` 产出最终落库的 `canonicalSessionKey` 与 `sessionAgentId`，并在此时把 `expectedExistingSessionId` 与已落盘的 `entry?.sessionId` 做实际比对，若不一致则返回 `UNAVAILABLE`。紧接着，网关拿着这组最终坐标执行目标级权限核查——判断该客户端身份是否有权创建或修改这段具体会话，未获准则立即终止并返回错误响应（[规范化与目标授权](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/agent-turn/agent-turn-service.ts#L279-L334)）。
 
 ## 6. 运行接纳与派发：`prepareAgentRunDispatch`
 

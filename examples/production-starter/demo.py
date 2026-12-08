@@ -107,7 +107,7 @@ def run_demo(
     prompt1 = assembler.assemble_prompt(transient_tail="[Step 1/5] Pending initial inspection.")
     usage1 = engine.query(prompt1, json_mode=json_mode) if live else engine.query(prompt1)
     if verbose:
-        print(f"\n[Turn 1] Input Tokens: {usage1['total_tokens']} | Cache Read: {usage1['cached_tokens']} | Hit Rate: {usage1['hit_rate_percent']}%")
+        print(f"\n[Turn 1] Input Tokens: {usage1.get('prompt_tokens', usage1['total_tokens'])} | Cache Read: {usage1['cached_tokens']} | Hit Rate: {usage1['hit_rate_percent']}%")
         if live and usage1.get("content"):
             preview = usage1["content"].strip().replace("\n", " ")[:90]
             print(f"         Live Model Output: {preview}...")
@@ -132,7 +132,7 @@ def run_demo(
     prompt2 = assembler.assemble_prompt(transient_tail="[Step 2/5] Inspection complete. Preparing fix.")
     usage2 = engine.query(prompt2, json_mode=json_mode) if live else engine.query(prompt2)
     if verbose:
-        print(f"[Turn 2] Input Tokens: {usage2['total_tokens']} | Cache Read: {usage2['cached_tokens']} | Hit Rate: {usage2['hit_rate_percent']}%")
+        print(f"[Turn 2] Input Tokens: {usage2.get('prompt_tokens', usage2['total_tokens'])} | Cache Read: {usage2['cached_tokens']} | Hit Rate: {usage2['hit_rate_percent']}%")
         if live and usage2.get("content"):
             preview = usage2["content"].strip().replace("\n", " ")[:90]
             print(f"         Live Model Output: {preview}...")
@@ -153,7 +153,7 @@ def run_demo(
     prompt3 = assembler.assemble_prompt(transient_tail="[Step 3/5] Test failure confirmed. Applying edit.")
     usage3 = engine.query(prompt3, json_mode=json_mode) if live else engine.query(prompt3)
     if verbose:
-        print(f"[Turn 3] Input Tokens: {usage3['total_tokens']} | Cache Read: {usage3['cached_tokens']} | Hit Rate: {usage3['hit_rate_percent']}%")
+        print(f"[Turn 3] Input Tokens: {usage3.get('prompt_tokens', usage3['total_tokens'])} | Cache Read: {usage3['cached_tokens']} | Hit Rate: {usage3['hit_rate_percent']}%")
         print(f"         (Tool output truncated from 81 lines to {len(truncated_log.splitlines())} lines to prevent Context Rot)")
         if live and usage3.get("content"):
             preview = usage3["content"].strip().replace("\n", " ")[:90]
@@ -179,7 +179,7 @@ def run_demo(
     prompt4 = assembler.assemble_prompt(transient_tail="[Step 4/5] Edit landed. Finishing task.")
     usage4 = engine.query(prompt4, json_mode=json_mode) if live else engine.query(prompt4)
     if verbose:
-        print(f"[Turn 4] Input Tokens: {usage4['total_tokens']} | Cache Read: {usage4['cached_tokens']} | Hit Rate: {usage4['hit_rate_percent']}%")
+        print(f"[Turn 4] Input Tokens: {usage4.get('prompt_tokens', usage4['total_tokens'])} | Cache Read: {usage4['cached_tokens']} | Hit Rate: {usage4['hit_rate_percent']}%")
         if live and usage4.get("content"):
             preview = usage4["content"].strip().replace("\n", " ")[:90]
             print(f"         Live Model Output: {preview}...")
@@ -190,7 +190,7 @@ def run_demo(
     prompt5 = assembler.assemble_prompt(transient_tail="[Step 5/5] Task Completed.")
     usage5 = engine.query(prompt5, json_mode=json_mode) if live else engine.query(prompt5)
     if verbose:
-        print(f"[Turn 5] Input Tokens: {usage5['total_tokens']} | Cache Read: {usage5['cached_tokens']} | Hit Rate: {usage5['hit_rate_percent']}%")
+        print(f"[Turn 5] Input Tokens: {usage5.get('prompt_tokens', usage5['total_tokens'])} | Cache Read: {usage5['cached_tokens']} | Hit Rate: {usage5['hit_rate_percent']}%")
         if live and usage5.get("content"):
             preview = usage5["content"].strip().replace("\n", " ")[:90]
             print(f"         Live Model Output: {preview}...")

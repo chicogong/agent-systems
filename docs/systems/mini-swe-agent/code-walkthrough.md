@@ -19,7 +19,7 @@ while True:
         未达连续错误阈值 ──► 追加格式纠错反馈消息（下一轮给模型自纠机会）
         达到连续错误阈值 ──► 追加 role="exit" (RepeatedFormatError)
     except InterruptAgentFlow as e:
-        直接追加异常自带的控制消息（如 Submitted 或 LimitsExceeded 的 role="exit" 消息）
+        直接追加异常自带的控制消息（如 Submitted、LimitsExceeded 或 TimeExceeded 的 role="exit" 消息）
     except Exception as e:
         追加 role="exit" 崩溃记录，随后 raise 原样重抛
     finally:
@@ -34,7 +34,7 @@ while True:
 顺着正常干活的主干往下摸，四个核心函数各司其职、毫无赘肉：
 
 - **外层驱动**（`run`）：初始化放入系统提示与用户任务后，循环调用 `step()`，每轮只在末尾盯住一件事——`self.messages[-1]` 的角色是不是 `"exit"`（见[启动循环](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L88-L124)）。
-- **预算卡口与模型请求**（`query`）：`step()` 先调 `query()`。注意限额检查（总步数、累计 API 花费、已运行秒数）严格卡在**发起网络请求之前**，超标当场抛 `LimitsExceeded`，绝不多花一分冤枉钱；通过后才调用模型并把回复追加进列表（见[请求模型](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L126-L152)）。
+- **预算卡口与模型请求**（`query`）：`step()` 先调 `query()`。注意限额检查（总步数、累计 API 花费、已运行墙钟秒数）严格卡在**发起网络请求之前**——步数或花费超标抛 `LimitsExceeded`，墙钟超时抛子类 `TimeExceeded`，绝不多花一分冤枉钱；通过后才调用模型并把回复追加进列表（见[请求模型](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L126-L152)）。
 - **单一工具约束与动作解析**（`LitellmModel`）：在常用实现 `LitellmModel` 中，系统只向大模型暴露一个 `bash` 工具，并把模型返回的工具调用解析成挂在助手消息 `extra.actions` 下的命令字典；只要模型没调工具、调了不存在的工具名或参数缺斤少两，解析器立即抛出 `FormatError`（见[模型接口](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L64-L105)与[解析动作](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/utils/actions_toolcall.py#L30-L76)）。
 - **子进程执行与观察回填**（`execute_actions`）：拿到动作列表后，`execute_actions()` 逐条交给 `env.execute` 在子进程中运行，收集输出与返回码（或超时异常），再由模型适配器的 `format_observation_messages()` 套上模板格式化成标准工具结果消息塞回 `self.messages`，供下一轮 `query()` 连同历史一并发给模型（见[执行动作](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L154-L157)、[整理结果消息](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py#L140-L151)与[本地执行命令](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/environments/local.py#L24-L56)）。
 
@@ -49,7 +49,7 @@ while True:
     "content": "Let's run pytest first.",
     "extra": { "actions": [{ "command": "pytest -q", "tool_call_id": "call_1" }] }
   },
-  { "role": "tool", "tool_call_id": "call_1", "content": "returncode: 1\noutput: 1 failed, 12 passed in 0.14s" },
+  { "role": "tool", "tool_call_id": "call_1", "content": "<returncode>1</returncode>\n<output>\n1 failed, 12 passed in 0.14s\n</output>" },
   {
     "role": "exit",
     "content": "patch内容...",

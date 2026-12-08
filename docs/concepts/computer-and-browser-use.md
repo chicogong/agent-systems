@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：界面操作不是“看静止相片按图索骥”，而是“在颠簸车厢里穿针引线”。页面随时在异步重绘，落子前必须核验目标控件的新鲜度与坐标有效性。
-> - **核心守则**：$\text{UI Interaction} = \text{Perception (Screenshot/AX)} \to \text{Freshness Check} \to \text{Action} \to \text{Observation Re-check}$。严禁将多步操作盲目打包下发。
+> - **核心守则**：`UI Interaction = Perception (Screenshot/AX) → Freshness Check → Action → Observation Re-check`。严禁将多步操作盲目打包下发。
 > - **致命反模式**：模型基于 3 秒前的旧截图一次性计划 5 步连续点击，中途弹窗遮挡或布局跳变导致灾难性误触（点成支付或删除）。
 
 ![两种观察通道可混用，动作仍须授权与验收](../../figures/computer-browser-use/diagram.svg)
@@ -103,7 +103,7 @@
 学术界与工业界对比界面 Agent 能力时，常借助 **OSWorld**（跨真实桌面应用的评测环境）与 **BrowserGym**（网页任务评测框架）构建标准化测试场，固定初始页面、可用动作空间与最大步数横向比较表现。**OSWorld 确立了现代 GUI 评测的核心范式——环境终态状态级验收（State-based Ground-truth Verification）**，彻底弃用了脆弱的鼠标轨迹比对，而是使用官方 getters 库与底层配置接口做精确指标断言：
 - **Office 任务**：使用专用 Python 库（如使用 `openpyxl` 校验 `.xlsx` 表格单元格数值与计算公式、使用 `python-docx` 解析 `.docx` 文档段落文本与样式结构）进行精确属性断言；
 - **Chrome 浏览器任务**：直读用户配置目录下的 `Bookmarks`（JSON 格式书签文件）与 `History`（SQLite 历史记录数据库）校验访问痕迹与收藏状态；
-- **系统设置任务（GNOME 环境）**：调用系统原生 `gsettings` 命令行工具直接查询底层的 GSettings/dconf 桌面配置键值（如窗口主题、桌面壁纸或快捷键设置）。
+- **系统设置任务（GNOME 环境）**：调用系统原生 `gsettings` 命令行工具直接查询底层的 GSettings/dconf 桌面配置键值（如窗口主题、收藏应用、通知横幅、自动锁屏或文字缩放；桌面壁纸虽会先借 `picture-uri` 定位文件路径，但最终按图像内容比对验收）。
 
 阅读这类基准源码时也要留意验证器边界：例如在本书核对的 BrowserGym 版本中，`OpenEndedTask.validate()` 面向开放式任务仅在用户输入 `exit` 时结束，且返回奖励恒为 `0`，并不会自动评判任意开放任务的完成质量——把它用于自己的业务回归前，必须按具体目标补写明确的状态验收函数（详见[观察与评测](observation-evaluation.md)）。
 

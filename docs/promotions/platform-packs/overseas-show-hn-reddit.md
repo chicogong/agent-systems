@@ -29,7 +29,7 @@
 - **Target URL**: `https://books.aimake.cc/` (or repository link: `https://github.com/chicogong/agent-systems`)
 - **Title Options**:
   - **Option 1 (Architecture & Visualization, Recommended)**:  
-    `Show HN: Illustrated Agent Systems – Visual architecture guide with 40 interactive traces`
+    `Show HN: Illustrated Agent Systems – Visual architecture guide with 40 diagrams and in-browser lab traces`
   - **Option 2 (Concrete Source Dissections)**:  
     `Show HN: Illustrated Agent Systems – Dissecting 16 open-source agent frameworks with pinned commits`
   - **Option 3 (Pain-Point & Mechanics)**:  
@@ -82,7 +82,7 @@ We would love your critical feedback on our architectural breakdown, state machi
 > **Suggested Response**:  
 > Yes, the prose is currently in Chinese, but we designed it to be highly visual from day one. All 40 SVG diagrams feature English event names, states, and dataflow labels, and the 6 reproducible Python labs (`examples/`) have bilingual comments and CLI outputs.  
 > If you browse with Chrome or Edge built-in translation, the markdown translates remarkably well because the concepts are grounded in standard systems terminology (Harness, KV Cache, TracePlayer, Sandbox).  
-> A native English edition is in active development on our roadmap ([Issue #4](https://github.com/chicogong/agent-systems/issues/4)). Community PRs and reviewers are very welcome!
+> A native English edition is planned on our [roadmap](https://github.com/chicogong/agent-systems/blob/main/docs/roadmap.md) (not yet started as a separate public tracking issue). Community PRs and reviewers are very welcome!
 
 #### Q2: "Isn't an Agent just prompt engineering? Why do we need distributed systems thinking here?"
 > **Suggested Response**:  

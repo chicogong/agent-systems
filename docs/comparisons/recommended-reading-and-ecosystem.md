@@ -2,98 +2,59 @@
 
 [返回横向对照目录](README.md) · [返回首页](../../README.md) · [选择阅读路线](../learning-path.md)
 
-AI Agent 已经从早期“用几行 Python 调调用 Function Calling”的玩具 Demo 阶段，全面跨入以**编译原理、系统调度、确定性状态机、上下文经济学与分布式安全沙箱**为基石的硬核系统工程阶段。
+当 AI Agent 从“写几行 Python 调用 Function Calling”的原型演示，走向长期运行的工程系统后，真正拉开差距的往往不再是提示词措辞，而是**循环调度、上下文经济学、状态持久化、权限审批与沙箱隔离**。
 
-在 GitHub 与开源社区中，已经涌现出一批紧跟最新工业界演进（涵盖 Context Engineering、KV 前缀缓存、MCP 协议、Agent Harness 外壳设计、Coding Agent 逆向剖析等）的高质量书籍与教材。然而，不同作品在**理论深度、代码真实度、阅读门槛与实践成本**上风格迥异。
+目前中文与英文社区里已经有一批各有侧重的高质量读物与官方工程指南。它们在**理论体系、源码真实度、视觉直觉与动手门槛**上取舍各异：有的适合按教材体系通读，有的专攻单一编码助手的底层外壳，有的偏重概念图解。本文把这些代表性资料放在同一张坐标系里对照，方便你按手头的问题选择最顺手的读法，并与本书交叉印证。
 
-本书坚信**开放开源、博采众长、生态互鉴**。为此，我们系统性梳理了当前全球与中文开源领域最受认可的几部代表性著作与官方工程标准，剖析各自的独门绝技、适用人群与阅读避坑指南，帮助你根据自身当前遇到的工程瓶颈快速选准切入点。
+## 核心作品对照矩阵
 
----
-
-## 核心作品全景对照矩阵
-
-| 书名 / 仓库 | 主导团队 / 作者 | 核心公式与哲学 | 形式与阅读体验 | 最适合的人群 |
+| 书名 / 资料 | 作者 / 来源 | 核心视角 | 形态与体量 | 适合的阅读场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **《深入理解 AI Agent：设计原理与工程实践》**<br>`bojieli/ai-agent-book` | **李博杰**<br>（前微软亚研院、中科大少班） | $\text{Agent} = \text{LLM} + \text{上下文} + \text{工具}$<br>全景式教材，系统性推导后训练与评估 | 10 章正文、编译版 PDF/EPUB、100+ 个独立实验脚本 | 想要系统学习大模型理论、泛 Agent 架构与全栈评测的进阶开发者 |
-| **《御舆：解码 Agent Harness》**<br>`lintsinghua/claude-code-book` | **清华团队** | $\text{Performance} = f(\text{Harness Constraints})$<br>深度剖析类似 Claude Code 的运行外壳与查询循环 | 约 42 万字、15 章硬核长篇大论，通篇代码与设计推演 | 正在自研 Cursor、Claude Code 等生产级编程助手的架构师 |
-| **《An Illustrated Guide to AI Agents》**<br>O'Reilly / `ai-agents-book.com` | **Jay Alammar**<br>（《图解 Transformer》作者）<br>& Maarten Grootendorst | $\text{Mental Models} \to \text{Intuition}$<br>用数百张全彩示意图拆解心智模型与组件栈 | 300+ 张全彩矢量图，手把手构建微型教学代码 `TinyAgent` | 喜欢视觉学习、希望建立全局直觉、对数学和长代码畏难的初学者 |
-| **《The Comprehensive Guide to AI Agent Engineering》**<br>`vasilyevdm/ai-agent-handbook` | **Dmitriy Vasilyev** | $\text{Real Source Code} > \text{Toy Examples}$<br>直接解剖 30+ 工业级开源框架的真实实现 | 深度手册，拆解 Context Rot、Tool Sprawl 与 System Prompt 组装 | 正在解决长对话上下文腐化与海量工具管理的资深架构师 |
-| **《Building Effective Agents》**<br>Anthropic 官方工程手册 | **Anthropic** 核心团队 | $\text{Workflow} \text{ vs } \text{Autonomous Agent}$<br>界定简单控制流与自主智能体的行业黄金标准 | 官方长文指南，定义 Prompt Chaining、Routing 等 5 大范式 | 所有准备在生产环境设计 Agent 系统的技术负责人必读 |
-| **《图解 Agent 系统》**<br>（本书，`chicogong/agent-systems`） | **Aimake 开源团队** | 对标《算法图解》：**“一图解一问，源码见 Commit”** | **40 组独创可编辑 Excalidraw 矢量图 + 6 组零依赖网页/本地实验台** | 想要看透底层机制、手绘矢量图解、且拒绝玩具伪代码的一线工程师与学生 |
+| [《深入理解 AI Agent：设计原理与工程实践》](https://github.com/bojieli/ai-agent-book) | 李博杰 | `Agent = LLM + 上下文 + 工具`，打通原理、工程、评测与后训练 | 10 章正文、PDF/EPUB 与 111 个配套实验 | 想按教材节奏系统补齐模型原理、架构与评测的开发者 |
+| [《御舆：解码 Agent Harness》](https://github.com/lintsinghua/claude-code-book) | lintsinghua | 以运行外壳（Harness）为主线，深挖类 Claude Code 的循环与权限管线 | 约 42 万字、15 章源码与架构推演 | 正在自研编码助手，想深入单个复杂 Harness 内部细节的工程师 |
+| [《An Illustrated Guide to AI Agents》](https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/)（[配套代码](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)） | Maarten Grootendorst & Jay Alammar | 用视觉心智模型拆解记忆、工具、规划与多代理协作 | 300+ 张彩色示意图与从零构建的 `TinyAgent` 练习 | 偏爱视觉直觉、希望先搭概念骨架再碰复杂工程的初学者 |
+| [《The Comprehensive Guide to AI Agent Engineering》](https://github.com/vasilyevdm/ai-agent-handbook) | Dmitriy Vasilyev | 从 30+ 个开源框架的源码、系统提示与压缩逻辑提炼工程模式 | 专题工程手册，覆盖上下文腐化、工具膨胀与系统提示组装 | 在生产环境排查长对话失忆、工具过多与提示工程陷阱的工程师 |
+| [《Building Effective Agents》](https://www.anthropic.com/research/building-effective-agents) | Anthropic 工程团队 | 区分预定义控制流（Workflow）与自主循环（Agent） | 官方工程长文，总结 5 种常见编排模式与工具设计原则 | 方案评审阶段决定“该不该上自主 Agent”的技术负责人 |
+| **《图解 Agent 系统》**（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 40 组可编辑 Excalidraw 矢量图、16 套开源源码剖面、6 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
 
----
+## 逐篇拆解：各自解决了什么问题
 
-## 逐书深度评析：它们各自的独门绝技是什么？
+### 1. 《深入理解 AI Agent：设计原理与工程实践》（李博杰）
 
-### 1. 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）
-- **核心定位**：目前中文领域覆盖面最全、体系化程度极高的教科书级实战大作。
-- **核心亮点**：
-  - 作者学术与工业底蕴深厚，把 Agent 的演进脉络、上下文工程（KV Cache、压缩策略）、记忆系统、工具调用（MCP / Skill Hub）、Coding Agent、多 Agent 协作乃至后训练（Post-training / RL）全盘打通；
-  - **绝佳的实验设计**：全书配套 100+ 个独立可运行代码，代码结构规整，不依赖臃肿笨重的三方黑盒框架，极大降低了复现门槛。
-- **推荐阅读姿势**：适合作为案头书全面通读，夯实从算法底层到系统全栈的扎实功底。
+这是一本体系完整的中文实战教材，覆盖了上下文工程、记忆系统、工具协议、编码 Agent、多代理协作以及后训练与评测。它的优势在于**知识主干连贯、实验脚本数量多且不绑定重型框架**，适合留出整块时间从头到尾系统通读，补齐算法原理到工程实现的完整拼图。
 
-### 2. 《御舆：解码 Agent Harness》（清华团队）
-- **核心定位**：偏底层骨架剖析的硬核“解密书”。
-- **核心亮点**：
-  - 聚焦 **Harness（运行外壳与工程基座）**，不谈虚无缥缈的高层概念，直接深入到 Claude Code 的核心循环、命令拦截、权限策略以及沙箱隔离细节中；
-  - 篇幅高达 42 万字，把多轮循环中的状态变迁推演到了极致。
-- **避坑提示**：全书信息密度极高，文字与代码交织极其紧密，初学者极易产生认知过载；建议先通过本书（《图解 Agent 系统》）的矢量图建立心智骨架后再去深入攻读。
+### 2. 《御舆：解码 Agent Harness》（lintsinghua）
 
-### 3. 《An Illustrated Guide to AI Agents》（Jay Alammar & Maarten Grootendorst）
-- **核心定位**：全球“图解 AI”领域的视觉天花板新作。
-- **核心亮点**：
-  - 继承了作者全球闻名的《The Illustrated Transformer》风格，用 300+ 张精美全彩图解将注意力机制、规划推理、记忆漏斗等抽象概念完全拟人化与具象化；
-  - 带领读者从零实现一个极简的命令行 `TinyAgent`，极具教学亲和力。
-- **与本书互补点**：其代码偏向教学演示（Toy Example）；而本书将图解直接链接到了 16 个知名工业级框架的 40 位固定 Commit 上，实现了从概念到工业真机的无缝衔接。
+这部开源书把镜头高度聚焦在 **Agent Harness（运行外壳）** 上，围绕 Claude Code 的对话循环、工具调度、权限管线、上下文压缩、子代理与 Plan 模式做了 15 章、约 42 万字的细粒度剖析。它的信息密度极高，更适合已经理解 Agent 基本循环、正在亲手构建或改造编码助手的工程师按章节精读；如果是零基础初学者，先对着图解立住主干框架再切入，阅读阻力会小很多。
+
+### 3. 《An Illustrated Guide to AI Agents》（Maarten Grootendorst & Jay Alammar）
+
+两位作者延续了可视化讲解 AI 概念的路线，用三百多张彩色示意图把工具调用、推理模型、记忆、规划与多代理讲得直观易懂，并通过开源的 `TinyAgent` 笔记本带读者从零跑通基础循环。它和本书的互补点很清晰：前者侧重从零搭概念与教学代码直觉，本书则进一步把每类边界（循环、缓存、审批、沙箱、回执恢复）直接锚定到 16 个工业开源项目的固定 commit 实现路径上。
 
 ### 4. 《The Comprehensive Guide to AI Agent Engineering》（Dmitriy Vasilyev）
-- **核心定位**：直击现实深水区痛点的实战工程手册。
-- **核心亮点**：
-  - 直接从 30 多个流行开源框架（OpenClaw、Claude Code、LangGraph 等）中提炼共性陷阱；
-  - 最先系统性阐述了 **Context Rot（上下文腐蚀）**——为什么聊久了大模型会“注意力散焦”、上百个工具如何通过渐进式加载（Progressive Disclosure）防止上下文崩溃。
-- **推荐阅读姿势**：适合遇到“Token 费用暴涨”、“长对话指令漂移”等具体线上故障时作为故障诊断字典查阅。
 
-### 5. Anthropic 官方指南《Building Effective Agents》
-- **核心定位**：现代 Agent 系统架构设计的“开山宪章”。
-- **核心亮点**：
-  - 泼了一盆极其珍贵的工程冷水：**不要盲目追求全自主 Agent**！
-  - 确立了业界通用的五大工作流模式（Prompt Chaining、Routing、Parallelization、Orchestrator-Workers、Evaluator-Optimizer），告诫工程师优先选择确定性更高的 Workflow，只有在路径不可预测时才使用自主 Agent。
+这本手册偏向“跨框架源码提炼与避坑词典”，从 30 多个流行开源框架的源码与系统提示中总结共性模式，对**上下文腐化（Context Rot）、工具膨胀（Tool Sprawl）、渐进式加载与系统提示拼装**着墨较多。当你已经在维护线上系统、想快速横向检索某类具体故障的业内做法时，很适合拿来当参考手册查。
 
----
+### 5. Anthropic《Building Effective Agents》
 
-## 针对不同背景读者的选读路线建议
+虽然是一篇官方工程博客，但它在架构选型上的影响几乎等同于行业基线。文章最核心的提醒非常克制：**能用确定性 Workflow 解决的问题，就不要硬上高自由度的自主 Agent**。它定义的五种可组合模式（Prompt Chaining、Routing、Parallelization、Orchestrator-Workers、Evaluator-Optimizer）至今仍是评审复杂任务拆解方案时最常用的共同语言。
 
-```
- ┌────────────────────────────────────────────────────────────────────────┐
- │                        你的当前状态与目标                              │
- └────────────────────────────────────────────────────────────────────────┘
-                                     │
-         ┌───────────────────────────┼───────────────────────────┐
-         ▼                           ▼                           ▼
-【小白入门 / 建立全局直觉】   【自研 Coding Agent 攻坚】   【长流程治理与降本提效】
-先读：本书《图解 Agent 系统》  先读：清华《御舆》            先读：Vasilyev 源码手册
-看懂 40 组矢量图 + 跑完 6 实验 配合：本书 Pi/Codex 章节   配合：本书前缀缓存与上下文篇
-进阶：Jay Alammar 图解书      进阶：李博杰 Coding Agent 篇  进阶：Anthropic 官方设计指南
-```
+## 按当前目标选择阅读组合
 
-1. **如果你刚接触 Agent，被满篇专业名词搞得晕头转向**：
-   - **首选**：先读 **《图解 Agent 系统》**（[https://books.aimake.cc/](https://books.aimake.cc/)），在浏览器里点按玩一遍单步状态机回放器，对着 40 组矢量图建立图像记忆；
-   - **进阶**：翻阅 Jay Alammar 的《An Illustrated Guide to AI Agents》强化直觉心智模型。
-2. **如果你正在自研类似 Cursor、Claude Code 的开发助手**：
-   - **首选**：对照阅读清华《御舆》与本书系统篇中的 [Pi 的运行核心与外壳](../systems/pi/README.md)、[Codex 的命令审批与执行](../systems/codex/README.md)；
-   - **重点攻坚**：审批策略（Approval）、操作系统沙箱（Sandbox）与命令超时幂等对账。
-3. **如果你正在面临线上 Token 账单暴涨、长上下文失忆与接口超时重复执行**：
-   - **首选**：阅读本书核心机制篇中的 [前缀缓存（KV Cache）与上下文经济学](../concepts/cache-and-cost-economics.md)、[中断、重试与恢复](../concepts/interruption-recovery.md)；
-   - **进阶**：参考 Vasilyev 手册中关于 Context Rot 与两级工具路由的量化分析。
+- **刚接触 Agent，想先建立清晰心智模型**：先读本书第一部分的核心机制图解，在浏览器里走完 6 组状态机实验；如果还想从多模态、推理模型与 `TinyAgent` 角度补充视觉直觉，可以搭配 Jay Alammar 与 Maarten Grootendorst 的图解书。
+- **正在自研或改造编码助手（类似 Codex / Claude Code / OpenCode）**：先读本书第二部分的 [Pi](../systems/pi/README.md)、[Codex](../systems/codex/README.md) 与 [OpenCode](../systems/opencode/README.md) 源码剖面，理清循环、审批与沙箱边界后，再深入阅读《御舆：解码 Agent Harness》的细粒度实现推演，以及李博杰书中的 Coding Agent 章节。
+- **线上遇到账单暴涨、长对话失忆或超时重复执行**：先读本书的[前缀缓存与上下文经济学](../concepts/cache-and-cost-economics.md)、[长会话压缩与记忆](../concepts/session-compaction-and-memory.md)与[中断、重试与恢复](../concepts/interruption-recovery.md)，再结合 Vasilyev 手册中的上下文腐化与工具治理章节，以及 Anthropic 指南里关于 Workflow 与 Agent 边界的取舍原则做排查。
+- **需要系统补齐训练、推理与评测全栈知识**：把李博杰的《深入理解 AI Agent》作为主线教材通读，遇到具体开源框架的运行外壳设计时，回到本书按主题检索对应的图解与固定 commit 源码链接。
 
----
+## 本书在生态中的位置
 
-## 《图解 Agent 系统》的独家定位承诺
+写这本书的目的不是替代上面的任何一部作品，而是补上一块具体的拼图：
 
-在与上述前沿名著并肩同行的过程中，本书始终坚守自己独特的工程壁垒：
+1. **图稿开放可改**：全书 40 组 Excalidraw 矢量图源开放维护，适合拿去讲课、画架构评审稿或按自己团队的系统二次改编。
+2. **源码锚定固定版本**：16 个开源项目的关键链路全部锁定在 40 位 commit 上，方便读者按图索骥核对真实代码，而不是停留在抽象框图。
+3. **零外部依赖复现边界故障**：6 组纯 Python 标准库实验与网页端单步状态机回放器，不用配 GPU 也不消耗 API 额度，就能观察前缀缓存失效、越权拦截与超时对账。
 
-1. **绝对坚持《算法图解》的视觉表达**：40 组独创 Excalidraw 原生矢量图，全格式开源，支持在线一键跳出二次编辑；
-2. **绝对杜绝无出处的玩具伪代码**：全书 109 处源码全部锚定在 16 个知名一线开源框架的固定 40 位 Commit 上，言必有据，行必有核；
-3. **绝对降低动手复现的软硬件门槛**：6 组纯 Python 标准库零依赖实验台 + 浏览器内嵌单步状态机回放器，无需 GPU，不花一分钱 API Key，在毫秒间验明运行机制。
+## 来源与边界
 
-愿这份全景导读成为你探索 Agent 浩瀚星河的精准罗盘！
+- **外部资料链接**：上述 5 部资料的标题、体量与定位信息依据各自公开仓库与官方页面核对（[bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)、[lintsinghua/claude-code-book](https://github.com/lintsinghua/claude-code-book)、[O'Reilly 书页](https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/)、[HandsOnLLM 配套仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)、[vasilyevdm/ai-agent-handbook](https://github.com/vasilyevdm/ai-agent-handbook)、[Anthropic 工程指南](https://www.anthropic.com/research/building-effective-agents)）。
+- **适用边界**：开源书稿与官方文档均在持续更新，章节数、实验数及覆盖框架会随上游演进而变化；本页仅做阅读路径与定位对照，不构成对任何作品完整质量或深度的排名评判。

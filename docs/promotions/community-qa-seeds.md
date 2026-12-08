@@ -91,7 +91,10 @@
 
 ### 第一层：最小状态机与推进/停机门禁（Agent Loop & Stop Criteria）
 任何生产级 Agent 本质上都是一个带保护机制的确定性状态机：
-$$\text{Task} \to \text{Decision (LLM)} \to \text{Tool Execution} \to \text{Observation} \to \text{Validation} \to \text{Stop / Next}$$
+
+```text
+Task → Decision (LLM) → Tool Execution → Observation → Validation → Stop / Next
+```
 **工程核心难点不在于启动，而在于停机**：
 - **硬限制（Budget Guards）**：最大执行步数（Max Turns）、全局超时代币上限；
 - **证据契约（Evidence Contract）**：只有当外部观察结果（Observation）产出了符合 Schema 的成功证据，才允许转移到完成状态；
@@ -230,8 +233,13 @@ Agent 能够执行 `bash` 命令，就意味着它随时有可能运行 `rm -rf`
 3. **错误假设的复利滚雪球（Negative Compounding）**：模型在第 3 步凭空臆造的一个无效路径，一旦沉淀在上下文里，就会成为第 15 步推理时的“已知事实基线”，导致偏航持续放大。
 
 #### 2. 量化监控指标：有效信号密度（Signal Density）
-$$\text{Signal Density} = \frac{\text{Decision-Relevant Tokens（与当前决策直接相关的关键事实/约束）}}{\text{Total Context Tokens（当前发送的全量上下文）}}$$
-实测表明：**当有效信号密度低于 10% 时，复杂编码任务的单步决策失误率会呈指数级攀升**。
+
+```text
+Signal Density = Decision-Relevant Tokens（与当前决策直接相关的关键事实/约束）
+               / Total Context Tokens（当前发送的全量上下文）
+```
+
+多步工程实践反复印证：**当上下文被海量低相关日志和历史噪音稀释到有效信号占比过低时，复杂编码任务的单步决策稳定性会明显下滑**。
 
 #### 3. 生产级三大工程解法
 - **源头首尾截断（Head-Tail Truncation）**：单测或终端日志输出超过 40 行时，宿主工具拦截器强制截取前 15 行与后 15 行核心堆栈，中间以结构化行数摘要替代；
@@ -250,10 +258,10 @@ $$\text{Signal Density} = \frac{\text{Decision-Relevant Tokens（与当前决策
 
 ### 回答正文（可直接复制）：
 
-不需要重度依赖庞大臃肿的三方编排框架。遵循五层稳定度递减排版与宿主门禁，用不到 200 行 Python 3.10+ 标准库即可搭建生产级 Agent 骨架：
+不需要重度依赖庞大臃肿的三方编排框架。遵循五层稳定度递减排版与宿主门禁，用一个零外部依赖的 Python 3.10+ 标准库单文件模块（`agent_starter.py`）即可搭建生产级 Agent 骨架：
 
 ```python
-# 核心架构：五层稳定度递减排版（保障 90%+ 前缀缓存命中）
+# 核心架构：五层稳定度递减排版（提高前缀缓存复用率）
 # 1. Global Invariable (Role + Sorted Tool Schemas)
 # 2. Session Constant (AGENTS.md + Pinned Memory)
 # 3. Milestone Summary (Watermark Compaction)

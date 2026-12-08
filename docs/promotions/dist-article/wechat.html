@@ -47,7 +47,7 @@
 
         <h3 style="margin:24px 0 12px 0;font-size:16px;line-height:1.5;font-weight:700;color:#1e293b;">正文草案</h3>
       
-<p style="margin:0 0 14px 0;font-size:15.5px;color:#1f2937;line-height:1.8;text-align:justify;">不少团队第一次把多步编码或网页操作 Agent 推上生产时，都会被月底账单和响应延迟吓一跳：明明每一步模型只吐出几十个 Token 的工具调用 JSON，跑完一单 30 步的任务，累计消耗的输入 Token 却高达近百万，每一步等模型吐第一个字（TTFT）还要干等好几秒。</p>
+<p style="margin:0 0 14px 0;font-size:15.5px;color:#1f2937;line-height:1.8;text-align:justify;">不少团队第一次把多步编码或网页操作 Agent 推上生产时，都会被月底账单和响应延迟吓一跳：明明每一步模型只吐出几十个 Token 的工具调用 JSON，跑完一单 25 步的任务，累计消耗的输入 Token 却高达 47.5 万（按基础前缀 6,000 + 每步新增 1,000 Token 计），每一步等模型吐第一个字（TTFT）还要干等好几秒。</p>
 <p style="margin:0 0 14px 0;font-size:15.5px;color:#1f2937;line-height:1.8;text-align:justify;">翻开代码排查，罪魁祸首往往只是一行看似无害的习惯写法——有人在 System Prompt 第一行顺手拼了句 <code style="background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:0.9em;">当前时间：2026-11-22 14:30:15</code>，或者在历史超长时写了句 <code style="background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:0.9em;">messages.pop(0)</code> 的滑动窗口。</p>
 <p style="margin:0 0 14px 0;font-size:15.5px;color:#1f2937;line-height:1.8;text-align:justify;">在单轮聊天里，这种写法无伤大雅；但在多步 Agent 循环里，它会直接废掉现代大模型底座最核心的一项硬件红利——<strong style="color:#2B6BE6;font-weight:700;">KV 前缀缓存（Prefix Caching）</strong>。</p>
 
@@ -254,7 +254,7 @@
       
 
         <blockquote style="margin:16px 0;padding:12px 16px;background:#f8fafc;border-left:4px solid #2B6BE6;border-radius:0 8px 8px 0;color:#334155;font-size:15px;line-height:1.75;">
-          配合自动化巡检，代码永不漂移失效。
+          每次推送与 PR 均由 CI 审计固定提交路径，确保源码锚点可核对。
         </blockquote>
       
 
@@ -361,7 +361,7 @@
       
 
         <blockquote style="margin:16px 0;padding:12px 16px;background:#f8fafc;border-left:4px solid #2B6BE6;border-radius:0 8px 8px 0;color:#334155;font-size:15px;line-height:1.75;">
-          3. 月末收到账单，发现 30 步任务居然消耗了 90 万 Token！
+          3. 月末收到账单，发现一单 25 步任务居然消耗了 47.5 万输入 Token！
         </blockquote>
       
 <p style="margin:0 0 14px 0;font-size:15.5px;color:#1f2937;line-height:1.8;text-align:justify;">&gt;</p>

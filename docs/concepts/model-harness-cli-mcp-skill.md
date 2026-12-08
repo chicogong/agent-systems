@@ -16,7 +16,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：模型是“司机的脑子”，Harness 是“汽车的底盘与刹车”，CLI/UI 是“方向盘与仪表盘”，Skill 是“车载导航路线”，MCP 是“USB 充电扩展坞”。
-> - **核心守则**：$\text{Agent System} = \text{Model} + \text{Harness (Controller \& Guard)} + \text{Surface (CLI/UI)} + \text{Knowledge (Skill)} + \text{Interconnect (MCP)}$。
+> - **核心守则**：`Agent System = Model + Harness (Controller & Guard) + Surface (CLI/UI) + Knowledge (Skill) + Interconnect (MCP)`。
 > - **致命反模式**：把换模型当成万灵丹；底盘刹车（Harness）没做好，换个 1000 匹马力的引擎只会让车更快冲出悬崖。
 
 ![一项任务中，界面、运行器、模型、指导与工具连接的分工](../../figures/agent-stack/diagram.svg)

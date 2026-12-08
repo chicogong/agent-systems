@@ -8,8 +8,8 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：System-1 是医院急诊门口的“预检分诊护士”（只做 5 秒快速量体温分流），System-2 是诊室里的“专家医生”（专心看复杂病历），宿主代码是“医院管理条例”（握有最终处方放行权）。
-> - **核心守则**：$\text{Fast Triage} = \text{Bounded Decision (Small Model)} \to \text{Threshold Gate (Harness)} \to \text{Deep Reasoning (Big Model)}$。小模型做选择题，大模型做大题。
-> - **致命反模式**：让几毛钱一次的大模型去猜用户每一个字是不是在闲聊，既拖慢首字延迟，又白白烧掉几百倍算力。
+> - **核心守则**：`Fast Triage = Bounded Decision (Small Model) → Threshold Gate (Harness) → Deep Reasoning (Big Model)`。小模型做选择题，大模型做大题。
+> - **致命反模式**：让几毛钱一次的大模型去猜用户每一个字是不是在闲聊，既拖慢首字延迟，又会成倍推高 Token 账单。
 
 ![快慢思考协同：小模型出有界信号，宿主三段式门控拍板](../../figures/system-one-routing/diagram.svg)
 

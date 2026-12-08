@@ -8,7 +8,7 @@
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话直觉**：工作目录是“门牌号”，审批是“门禁卡”，沙箱是“防爆隔离间”。刷了卡进了门，如果没有防爆墙，一管试剂炸了依然会烧穿整栋实验楼。
-> - **核心守则**：$\text{Total Security} = \text{Intent Guard (Approval)} \times \text{Blast Radius Control (Sandbox)}$。发车看意图，运行锁物理内核，两者正交、缺一不可。
+> - **核心守则**：`Total Security = Intent Guard (Approval) × Blast Radius Control (Sandbox)`。发车看意图，运行锁物理内核，两者正交、缺一不可。
 > - **致命反模式**：以为“用户亲自点了允许执行”或者“设定了 cwd”就万事大吉，让进程在宿主系统直接裸奔。
 
 ![Codex 一次命令的审批与执行决策](../../figures/codex-exec-approval/diagram.svg)
