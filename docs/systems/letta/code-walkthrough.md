@@ -6,6 +6,10 @@
 
 下面沿着 `letta-code` 的源码调用链，按**目录契约判定 → 容量预算 → 落盘与 Git 留痕 → 两条独立生效路径**的顺序走一遍。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂 local MemFS 的分层目录与双生效路径，读完 [Letta Code 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 5 个路标**：下文依次拆解 ① `detectMemoryFormat` / `isCoreMemoryPath` 目录契约 → ② `estimateSystemPromptSize` 字节粗算器 → ③ 内置三层存储提示 → ④ `memory()` 落盘与 Git 版本提交 → ⑤ 下一回合 revision 增量注入 vs. memory worker / `/recompile` 整份重编译。
+
 ## 1. 目录位置如何决定上下文命运
 
 打开 [`detectMemoryFormat`](https://github.com/letta-ai/letta-code/blob/1f55d3dc66e238d203757fae288bb53f3adc7cd3/src/agent/memory-format.ts#L6-L15) 可以看到第一道分流：只要 `localMemfs` 为真，代码直接返回 `"v1"`；只有非本地模式且根目录下存在 `MEMORY.md` 时，才会返回 `"v2"`。

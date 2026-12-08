@@ -50,4 +50,4 @@ mini-SWE-agent 用了一个极简却极其稳健的**标准输出哨兵协议**�
 
 ## 来源与边界
 
-本文基于官方仓库固定提交 [`SWE-agent/mini-swe-agent@04d809ceab9df28f9adaed044884180159172930`](https://github.com/SWE-agent/mini-swe-agent/tree/04d809ceab9df28f9adaed044884180159172930) 编写。全文聚焦 `DefaultAgent` 与 `LocalEnvironment` 的静态核心源码路径；容器化执行环境（如 Docker / Singularity 后端）与具体评测集得分表现不在本篇讨论范围内。
+本文基于官方仓库固定提交 [`SWE-agent/mini-swe-agent@04d809ceab9df28f9adaed044884180159172930`](https://github.com/SWE-agent/mini-swe-agent/tree/04d809ceab9df28f9adaed044884180159172930) 编写（核对日期 2026-09-24）。全文聚焦 `DefaultAgent` 与 `LocalEnvironment` 的静态核心源码路径；容器化执行环境（如 Docker / Singularity 后端）与具体评测集得分表现不在本篇讨论范围内。

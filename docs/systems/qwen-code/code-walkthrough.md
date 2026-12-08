@@ -6,6 +6,10 @@
 
 看懂普通工具声明模式下这两件事是怎样分开处理的，就能彻底明白为什么搜索之后没有调 `revealDeferredTool`，以及为什么 `CoreToolScheduler` 必须在执行前拦截并改写 `tool_call`（至于预算内预加载、`visibleTools` 显式放行或 `CodeModeOnly` 分支，则走各自的直接路径）。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂延迟工具的搜索-脱壳两跳模式，读完 [Qwen Code 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 3 个路标**：下文依次拆解 ① `ToolRegistry.getFunctionDeclarations()` 在 `setTools` 入口筛除隐藏工具 → ② `ToolSearchTool` 只返回 `<functions>` 文本说明而不改原生声明表 → ③ `resolveDeferredToolCall()` 与 `CoreToolScheduler` 的权限核查和原地脱壳改写。
+
 ```text
 初始化：ToolRegistry.getFunctionDeclarations() → client.setTools()
   ├─ 隐藏的延迟工具（shouldDefer 且未显露）→ 从顶层原生声明中筛除

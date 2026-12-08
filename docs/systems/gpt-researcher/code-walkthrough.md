@@ -4,6 +4,10 @@
 
 本篇供希望对照 Python 源码细看数据流转的读者选读。我们锁定一条明确路径：普通研究报告（`ResearchReport`，非 `DeepResearch`）、混合来源（`ReportSource.Hybrid`）、默认非 Granite 的 `PromptFamily`、未额外传入 `source_urls` 或 `ext_context`（[提示词家族分发](https://github.com/assafelovic/gpt-researcher/blob/6f998577d547b1e54ec662dac63583aa11e3b84b/gpt_researcher/prompts.py#L879-L903)）。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂混合研究流水线与空结果边界，读完 [GPT Researcher 首页剖面](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 4 个关键切面**：下文九步重点聚焦 ① `source_urls` 抢先分支与 Hybrid 双路并发 → ② `plan_research()` 规划期联网与空文档静默回退搜网页 → ③ `ContextCompressor` 8,000 字符快慢双路径提纯 → ④ `join_local_web_documents()` 拼接与空列表绕过 `_ctx.strip()` 边界。
+
 ```text
 conduct_research()
   ├─ DocumentLoader 加载本地/指定文档

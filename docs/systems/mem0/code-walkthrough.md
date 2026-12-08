@@ -4,6 +4,10 @@
 
 在应用里调用 `memory.add(messages, user_id="u1")` 和 `memory.search(query, filters={"user_id": "u1"})` 看似只有两行代码，但底层其实横跨了大模型事实抽取、MD5 局部去重、向量库批量回退以及多信号归一化打分。下面固定在 Python 开源版的同步 `Memory.add(infer=True)` 与默认检索路径（未开启可选 `rerank`），逐段拆解字节流转与隐藏边界。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂外置记忆层的写入语义与混合检索漏斗，读完 [Mem0 首页剖面](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 2 条主线**：下文依次拆解 ① 写入链路（作用域门禁 → LLM 事实抽取 → 局部 MD5 排重 → 批量写库回退与 ADD-only 隐藏边界）→ ② 检索链路（`filters` 强制校验 → 语义单门入围池 → `score_and_rank` 阈值裁剪与多信号归一化 → 可选 `rerank`）。
+
 ```text
 add(messages, user_id="u1", infer=True)
   ├─► _build_filters_and_metadata：校验作用域 (user_id / agent_id / run_id)

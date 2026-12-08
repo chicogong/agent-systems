@@ -63,4 +63,4 @@
 
 ## 来源与边界
 
-本篇基于 [`mem0ai/mem0@f8082a7345dadd9e042ebbc40b57b1498c8f6d63`](https://github.com/mem0ai/mem0/tree/f8082a7345dadd9e042ebbc40b57b1498c8f6d63) 的 Python OSS 同步路径（`Memory.add(infer=True)` 与 `Memory.search`）做静态源码核对。本文未启动在线大模型、具体向量数据库或重跑基准评测，不覆盖 Mem0 托管平台、异步客户端 `AsyncMemory`、图记忆后端及各向量库适配器的差异化实现。
+本篇基于 [`mem0ai/mem0@f8082a7345dadd9e042ebbc40b57b1498c8f6d63`](https://github.com/mem0ai/mem0/tree/f8082a7345dadd9e042ebbc40b57b1498c8f6d63)（核对日期 2026-09-24）的 Python OSS 同步路径（`Memory.add(infer=True)` 与 `Memory.search`）做静态源码核对。本文未启动在线大模型、具体向量数据库或重跑基准评测，不覆盖 Mem0 托管平台、异步客户端 `AsyncMemory`、图记忆后端及各向量库适配器的差异化实现。

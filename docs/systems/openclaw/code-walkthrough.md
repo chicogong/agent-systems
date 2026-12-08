@@ -4,6 +4,10 @@
 
 本篇供希望对照 TypeScript 源码追踪网关门禁的读者选读。我们沿着一条携带显式 `sessionKey`（以及可选 `agentId`）的 `agent` RPC 请求，从网络入口一路走到模型执行派发前夜，看清六个关键关口如何衔接。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂多 Agent 网关如何防止会话串台与越权，读完 [OpenClaw 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 6 道关口**：下文依次拆解 ① `agentRunHandler` 入口预检 → ② `prepareAgentRequestRouting` 显式 `sessionKey` 优先级 → ③ `resolveRequestedSessionAgentId` 归属裁决 → ④ `expectedExistingSessionId` 与去重预留 → ⑤ `prepareAgentSession` 坐标归一化与目标级验权 → ⑥ `prepareAgentRunDispatch` 运行接纳与派发。
+
 ## 1. 入口预检：`agentRunHandler`
 
 请求抵达网关后，`agentRunHandler` 第一时间核验调用方的基础连接授权，随后用 `validateAgentParams` 校验入参结构与前置运行条件。任何格式残缺或未授权连接都在这一步直接拦截，不会触碰后续的会话存储（[`agentRunHandler` 入口](https://github.com/openclaw/openclaw/blob/b373c9a9bcd4954ccdab963e3ed71336302b82be/src/gateway/server-methods/agent-run-handler.ts#L10-L51)）。

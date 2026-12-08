@@ -6,6 +6,10 @@
 
 这一篇我们直接钻进 DSH 的 `agent-loop`、`tools` 与 `bash-sandbox` 三个核心包，沿着 `A`、`B`、`C` 三次调用的真实流转，看它怎样用六个环环相扣的函数管住并发、顺序、审批与收尾。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂并发工具池与故障闭锁原则，读完 [DSH 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 6 个路标**：下文依次拆解 ① `executeToolCalls()` 动态切组 → ② `runGroup()` 有界并发池与两阶段启动 → ③ `commitReady()` 队头游标保序放行 → ④ `prepareExecution()` / `serviceAsk()` 守卫一票否决与缺省拒绝 → ⑤ `SandboxBashExecutor` 严禁静默降级 → ⑥ 半途取消排空与 `concludesTurn` 收尾信号。
+
 ## 1. 按并发模式动态切组：`executeToolCalls()`
 
 入口函数 [`executeToolCalls()`](https://github.com/deepseek-ai/deepseek-harness/blob/477b4f420553e8a52c2fbccc464d7561b239c443/packages/core/agent-loop/src/tool-calls.ts#L60-L101) 拿到模型开出的一批调用后，先定位发起调用的 Agent 与会话上下文，随后检查每个工具声明的执行模式。

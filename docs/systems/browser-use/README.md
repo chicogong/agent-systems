@@ -60,4 +60,4 @@ AgentOutput.action = [
 
 ## 来源与边界
 
-本篇依据官方固定提交 [`browser-use/browser-use@d8110c5ff87ccba887aaa726cdb780f2f84bef8d`](https://github.com/browser-use/browser-use/tree/d8110c5ff87ccba887aaa726cdb780f2f84bef8d) 静态梳理 `Agent.step()` 的网页摘要采集、视觉输入门控、`multi_act()` 序列熔断与 `AgentHistory` 归档逻辑；真实浏览器环境下的渲染竞态、跨 iframe 焦点变化及截图采集耗时需结合具体站点实测确认。
+本篇依据官方固定提交 [`browser-use/browser-use@d8110c5ff87ccba887aaa726cdb780f2f84bef8d`](https://github.com/browser-use/browser-use/tree/d8110c5ff87ccba887aaa726cdb780f2f84bef8d)（核对日期 2026-09-24）静态梳理 `Agent.step()` 的网页摘要采集、视觉输入门控、`multi_act()` 序列熔断与 `AgentHistory` 归档逻辑；真实浏览器环境下的渲染竞态、跨 iframe 焦点变化及截图采集耗时需结合具体站点实测确认。

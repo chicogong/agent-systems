@@ -6,6 +6,10 @@
 
 下面我们沿着 `packages/opencode/src/session` 里的真实事件流向，把这整条状态机链路从头拆到尾：
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂流式工具生命周期、死循环熔断与中断收敛，读完 [OpenCode 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 4 个路标**：下文依次拆解 ① `SessionPrompt.prompt()` 拉起循环与插件洋葱钩子 → ② `ensureToolCall` 幂等占位与 `doom_loop` 连续三次重复熔断 → ③ `running` 状态守卫对账与 `cleanup()` 中断打标 → ④ `SessionStatus` 空闲即删键的内存设计。
+
 ```text
 SessionPrompt.prompt(input)
   └─► 落盘用户消息 → loop() / SessionRunState.ensureRunning → runLoop()

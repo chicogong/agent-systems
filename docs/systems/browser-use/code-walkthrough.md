@@ -6,6 +6,10 @@
 
 顺着下面这条骨架走一遍，这两个状态生命周期的设计意图就会一目了然：
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂浏览器 Agent 的观察与执行闭环，读完 [browser-use 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 3 个路标**：下文依次拆解 ① `_prepare_context()` 交接上一步反馈与超时清空 selector map → ② `_get_next_action()` / `multi_act()` 异常转结果与页面跳变熔断 → ③ `finally` 里 `_finalize(summary)` 的因果配对归档。
+
 ```text
 step():
   summary = _prepare_context()           // 采集当前页摘要 + 把「上一步 last_result」拼进本轮模型输入

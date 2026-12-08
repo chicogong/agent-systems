@@ -62,4 +62,4 @@ Qwen Code 用**延迟工具加载**（Deferred Tools：`tool_search` → `tool_c
 
 ## 来源与边界
 
-本篇依据官方固定提交 [`QwenLM/qwen-code@b9840886b86c23f196482cc1ee55d59cbc74df87`](https://github.com/QwenLM/qwen-code/tree/b9840886b86c23f196482cc1ee55d59cbc74df87) 静态分析普通工具声明模式下 `ToolRegistry → tool_search → tool_call → CoreToolScheduler` 的设计闭环；Skill 文件发现、插件动态加载、MCP 断线重连以及不同模型遵循先搜后调协议的实测命中率需另行评估。
+本篇依据官方固定提交 [`QwenLM/qwen-code@b9840886b86c23f196482cc1ee55d59cbc74df87`](https://github.com/QwenLM/qwen-code/tree/b9840886b86c23f196482cc1ee55d59cbc74df87)（核对日期 2026-09-24）静态分析普通工具声明模式下 `ToolRegistry → tool_search → tool_call → CoreToolScheduler` 的设计闭环；Skill 文件发现、插件动态加载、MCP 断线重连以及不同模型遵循先搜后调协议的实测命中率需另行评估。

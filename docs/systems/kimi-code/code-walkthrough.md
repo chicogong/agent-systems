@@ -6,6 +6,10 @@
 
 顺着 `packages/agent-core` 的 8 个关键节点走一趟，就能把「回合互斥启动 → 忙时缓冲 → 步前优先刷盘 → 停机压哨续命 → 取消与异常收尾」整条状态机拼完整。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂 `steer` 途中纠偏与单回合状态机，读完 [Kimi Code 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 3 个路标**：下文依次拆解 ① `prompt()` 单回合互斥锁与 `steer()` 忙时转缓冲 → ② `beforeStep` 在上下文压缩前优先 `flushSteerBuffer()` → ③ `shouldContinueAfterStop()` 停机压哨续命与 `cancel()` / `goal` 收尾映射。
+
 ```text
 空闲时 prompt() / steer() → launch() [单活动回合互斥锁 + 分配 turnId & AbortController]
   └─ runOneTurn() 发出 turn.started → UserPromptSubmit hook → runStepLoop() → runTurn()

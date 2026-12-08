@@ -6,6 +6,10 @@
 
 沿着主 Agent 的 8 个代码节点顺流而下，就能把「梯度触发 → 子会话写盘 → 水位线落锁 → 溢出门禁与窗口投影」的每一个分支看个通透。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂后台检查点接力与溢出换窗机制，读完 [MiMo Code 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 2 个阶段**：下文依次拆解 ① 后台提前提炼（双表盘监控 → 单飞互斥 → 子会话写父路径 → 校验成功后推进 `last_checkpoint_message_id`）→ ② 溢出换窗（双开关短路与限时等待 → `renderRebuildContext` 分项预算 → `insertRebuildBoundary` 写入边界与 `compaction` 兜底退化）。
+
 ```text
 每轮 assistant 回复完成 → 读取 token 用量
   ├─ 1. SessionPrune.fireCheckpoints：跨过梯度阈值且无活跃 writer？

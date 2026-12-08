@@ -51,6 +51,14 @@ python3 examples/prefix-cache/demo.py --mode shuffled_tools
 2. **历史纯追加（Append-Only）**：新轮次消息只在队尾追加，绝不回头篡改历史措辞或逐条滑动窗口裁剪；
 3. **动态状态挂队尾**：确需秒级时钟或单步瞬态标记时，作为增量观察挂在 `messages` 最末端。
 
+## 第三步：把实验搬回线上——两分钟 `usage` 与 JSON diff 排查清单
+
+回到自己的真实 Agent 服务时，不用靠猜就能定位缓存有没有被意外击穿：
+
+1. **先把每轮 `usage` 打进轨迹日志**：记录总输入 Token（`prompt_tokens` / `input_tokens`）与缓存命中 Token（如 OpenAI 的 `prompt_tokens_details.cached_tokens`、Anthropic 的 `cache_read_input_tokens` 或 DeepSeek 的 `prompt_cache_hit_tokens`）。对于连续跑 10 步以上的长任务，如果平均命中率明显偏低（例如低于 60%），立刻进入下一步。
+2. **抓相邻两步发出去的原始请求 JSON 做 `diff`**：分别把第 `k` 步与第 `k+1` 步的 `system`、`tools` 与 `messages[0..n-1]` 按 `json.dumps(..., sort_keys=False, indent=2)` 落盘并执行 `diff -u step_k.json step_k1.json`。
+3. **只盯最早出现差异的那一行**：前缀缓存从左向右逐块匹配，排在最前面的第一个变动字节就是“罪魁祸首”——常见元凶依次是：① `system` 里的秒级时间或随机 Trace ID；② `tools` 数组增删或键序漂移；③ 滑动窗口 `pop(0)` 导致整段消息左移；④ 某条旧 `tool` 消息被就地改写或重新序列化。修掉这个最早分叉点，往往一刀就能把命中率拉回来。
+
 ## 来源与边界
 
 本实验使用确定性数值模拟 Transformer 自回归前缀缓存命中机制与 Token 账单核验，无需外部 API Key 与真实 GPU 推理。真实服务商（vLLM、Anthropic、OpenAI）的最小起缓粒度（如 1024 Token 块对齐）与折扣比率需参照具体官方文档。

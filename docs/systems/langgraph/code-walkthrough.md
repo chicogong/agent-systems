@@ -6,6 +6,10 @@
 
 先记住源码里的三个高频词：`Pregel` 是底层的图执行循环；`superstep`（超步）是一批就绪节点并发执行并把写入合并回通道的一拍；`saver`（即 checkpointer）是负责读写快照的存储后端（[`InMemorySaver` 键结构](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L68-L83) · [`StateSnapshot` 字段定义](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/types.py#L711-L729)）。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂检查点恢复与时间旅行分叉，读完 [LangGraph 首页剖面](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 5 个路标**：下文依次拆解 ① `SyncPregelLoop.__enter__` 快照寻址 → ② `tick`/`after_tick` 拍末落盘与 `durability` 三档权衡 → ③ `_prepare_state_snapshot` 组装 `StateSnapshot` → ④ `update_state` 写时复制派生新分支 → ⑤ 恢复时的外部副作用边界核查。
+
 ## 1. 启动入口：这一轮从哪份快照起步？
 
 调用 `Pregel.invoke()` 时，底层统一委托给 `stream()`；同步路径会实例化 `SyncPregelLoop`，把配置的 `checkpointer` 与控制落盘时机的 `durability` 参数一并交进去（[`invoke` 委托 `stream`](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/pregel/main.py#L3836-L3915) · [构造循环](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/pregel/main.py#L2899-L2920)）。

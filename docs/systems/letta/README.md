@@ -75,4 +75,4 @@ Letta Code 在同一套代码库里并存了多种部署形态，切配置时最
 
 ## 来源与边界
 
-本篇基于 [`letta-ai/letta-code@1f55d3dc66e238d203757fae288bb53f3adc7cd3`](https://github.com/letta-ai/letta-code/tree/1f55d3dc66e238d203757fae288bb53f3adc7cd3) 的源码与内置提示做静态核对。正文与配图聚焦 **local MemFS v1** 路径；仓库同时包含 API-backed MemFS v2 与非 MemFS 模式，其他编辑入口的同步时机需按对应调用链单独核查。本篇未执行运行时重编译抓包、跨设备同步测试或真实任务召回率评测。
+本篇基于 [`letta-ai/letta-code@1f55d3dc66e238d203757fae288bb53f3adc7cd3`](https://github.com/letta-ai/letta-code/tree/1f55d3dc66e238d203757fae288bb53f3adc7cd3)（核对日期 2026-09-24）的源码与内置提示做静态核对。正文与配图聚焦 **local MemFS v1** 路径；仓库同时包含 API-backed MemFS v2 与非 MemFS 模式，其他编辑入口的同步时机需按对应调用链单独核查。本篇未执行运行时重编译抓包、跨设备同步测试或真实任务召回率评测。

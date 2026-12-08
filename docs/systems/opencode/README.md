@@ -55,4 +55,4 @@ OpenCode 的解法非常干脆：把状态拆成互不越界的两层——微�
 
 ## 来源与边界
 
-本文依据官方仓库固定提交 [`anomalyco/opencode@18ef3cc7c5a25b82114c953a80ccc09f4988f74e`](https://github.com/anomalyco/opencode/tree/18ef3cc7c5a25b82114c953a80ccc09f4988f74e) 编写，核对范围为 `packages/opencode/src/session` 下的会话循环、流事件处理器与工具包装源码。全文聚焦静态源码中的双层状态流转与清理机制，数据库底层存储、上下文摘要压缩与子 Agent 编排不在本篇范围内。
+本文依据官方仓库固定提交 [`anomalyco/opencode@18ef3cc7c5a25b82114c953a80ccc09f4988f74e`](https://github.com/anomalyco/opencode/tree/18ef3cc7c5a25b82114c953a80ccc09f4988f74e) 编写（核对日期 2026-09-24），核对范围为 `packages/opencode/src/session` 下的会话循环、流事件处理器与工具包装源码。全文聚焦静态源码中的双层状态流转与清理机制，数据库底层存储、上下文摘要压缩与子 Agent 编排不在本篇范围内。

@@ -6,6 +6,10 @@
 
 为什么会这样？顺着同步 `LocalConversation.run()` 与默认 `Agent.step()` 的真实调用链走一遍，就能看清事件入账、确认挂起、批次执行与异常收尾的每一处咬合细节。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂事件流落账与确认挂起状态机，读完 [OpenHands 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 4 个路标**：下文依次拆解 ① `_on_event()` 先持久化后广播 → ② `Agent.step()` 先清偿未配对 `ActionEvent` 再请求模型 → ③ `WAITING_FOR_CONFIRMATION` 挂起与再调 `run()` 即批准的宿主契约 → ④ `_execute_actions()` 在 `FinishTool` 截断、并发执行且按序写回结果事件。
+
 ```text
 send_message() → MessageEvent → _on_event() [先 append_event 落账，再广播订阅者]
 LocalConversation.run() 循环调用 Agent.step()

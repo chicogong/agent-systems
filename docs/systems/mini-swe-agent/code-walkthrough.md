@@ -6,6 +6,10 @@
 
 `mini-swe-agent` 的 `DefaultAgent` 之所以读起来像水晶一样通透，是因为它立下了两条极简铁律：**第一，所有运行状态只往 `self.messages` 里追加，绝不另设平行账本；第二，用携带消息字典的自定义异常跨越调用栈，把「预算超限」「交卷停机」和「格式报错」全部统一成「往列表末尾塞消息」这同一个动作**。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂极简编码 Agent 的单列表状态机，读完 [mini-swe-agent 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 3 个路标**：下文依次拆解 ① `run`/`query`/`LitellmModel`/`execute_actions` 四个函数接力 → ② `FormatError` / `InterruptAgentFlow` 异常如何统一成消息追加控制流 → ③ 放在每轮 `finally` 里的 `save()` 轨迹持久化。
+
 先把整台机器的浓缩骨架摊在桌面上：
 
 ```text

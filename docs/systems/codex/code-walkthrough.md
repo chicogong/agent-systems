@@ -6,6 +6,10 @@
 
 下面我们锁定 `codex-rs/core` 的固定提交，顺着一条普通 `exec_command` 工具调用的生命周期，逐段拆解这五道关卡为什么要这样写。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂命令审批与沙箱升权的机制，读完 [Codex 首页图解](README.md) 已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 4 个路标**：下文依次拆解 ① `ExecCommandHandler::handle_call` 入口体检与 `apply_patch` 分流 → ② `ExecPolicy` 复合命令防夹带与三态审批 → ③ 首次沙箱选型与 `deny-read` 保底铁律 → ④ 沙箱拒绝后的二次重判与进程句柄回收。
+
 ## 1. 入口体检与补丁分流：`ExecCommandHandler::handle_call`
 
 工具调用的第一站是 `ExecCommandHandler::handle_call`。在接触任何进程管理器之前，它先对请求载荷做严格的前置体检：解析命令参数、核对当前运行环境是否支持统一执行、检查伪终端（TTY）标志是否合法，并验证工作目录 `workdir` 是否有效；任何一项不合规都会在创建进程前直接折返为模型可读的工具错误（见[接收并检查请求](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs#L170-L245)）。
