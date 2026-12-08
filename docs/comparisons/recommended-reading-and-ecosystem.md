@@ -17,7 +17,7 @@
 | [《Building Effective Agents》](https://www.anthropic.com/research/building-effective-agents) | Anthropic 工程团队 | 区分预定义控制流（Workflow）与自主循环（Agent） | 官方工程长文，总结 5 种常见编排模式与工具设计原则 | 方案评审阶段决定“该不该上自主 Agent”的技术负责人 |
 | [《A Practical Guide to Building AI Agents》](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)（[PDF](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)） | OpenAI 工程与业务团队 | 单 Agent 与多 Agent（Manager / Handoff）编排及分层安全护栏（Guardrails） | 官方实战白皮书，覆盖工具风险分级与人工介入触发器 | 需要制定工具风险评级、PII/提示注入防线与多 Agent 交接规范的团队 |
 | [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction) & [Google ADK 文档](https://adk.dev/) | Hugging Face / Google | 从 Think-Act-Observe 入门（含 `Agent Skills` 上下文课）到企业级 Graph Workflows 与多语言框架落地 | 免费互动课程（带认证）与多语言开源框架（Python/TS/Go/Java） | 希望一边写代码练手、一边对照企业级编排框架生态的开发者 |
-| **《图解 Agent 系统》**（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 40 组可编辑 Excalidraw 矢量图、16 套开源源码剖面、6 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
+| **《图解 Agent 系统》**（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 42 组可编辑 Excalidraw 矢量图、16 套开源源码剖面、7 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
 
 ## 逐篇拆解：各自解决了什么问题
 
@@ -43,7 +43,7 @@
 
 ## 按当前目标选择阅读组合
 
-- **刚接触 Agent，想先建立清晰心智模型**：先读本书第一部分的核心机制图解，结合全书 6 组浏览器状态机实验边看边练；如果还想从多模态、推理模型与 `TinyAgent` 角度补充视觉直觉，可以搭配 Jay Alammar 与 Maarten Grootendorst 的图解书。
+- **刚接触 Agent，想先建立清晰心智模型**：先读本书第一部分的核心机制图解，结合全书 7 组浏览器状态机实验边看边练；如果还想从多模态、推理模型与 `TinyAgent` 角度补充视觉直觉，可以搭配 Jay Alammar 与 Maarten Grootendorst 的图解书。
 - **正在自研或改造编码助手（类似 Codex / Claude Code / OpenCode）**：先读本书第二部分的 [Pi](../systems/pi/README.md)、[Codex](../systems/codex/README.md) 与 [OpenCode](../systems/opencode/README.md) 源码剖面，理清循环、审批与沙箱边界后，再深入阅读《御舆：解码 Agent Harness》的细粒度实现推演，以及李博杰书中的 Coding Agent 章节。
 - **线上遇到账单暴涨、长对话失忆或超时重复执行**：先读本书的[前缀缓存与上下文经济学](../concepts/cache-and-cost-economics.md)、[长会话压缩与记忆](../concepts/session-compaction-and-memory.md)与[中断、重试与恢复](../concepts/interruption-recovery.md)，再结合 Vasilyev 手册中的上下文腐化与工具治理章节，以及 Anthropic 指南里关于 Workflow 与 Agent 边界的取舍原则做排查。
 - **需要系统补齐训练、推理与评测全栈知识**：把李博杰的《深入理解 AI Agent》作为主线教材通读，遇到具体开源框架的运行外壳设计时，回到本书按主题检索对应的图解与固定 commit 源码链接。
@@ -52,9 +52,9 @@
 
 写这本书的目的不是替代上面的任何一部作品，而是补上一块具体的拼图：
 
-1. **图稿开放可改**：全书 40 组 Excalidraw 矢量图源开放维护，适合拿去讲课、画架构评审稿或按自己团队的系统二次改编。
+1. **图稿开放可改**：全书 42 组 Excalidraw 矢量图源开放维护，适合拿去讲课、画架构评审稿或按自己团队的系统二次改编。
 2. **源码锚定固定版本**：16 个开源项目的关键链路全部锁定在 40 位 commit 上，方便读者按图索骥核对真实代码，而不是停留在抽象框图。
-3. **零外部依赖复现边界故障**：6 组纯 Python 标准库实验与网页端单步状态机回放器，不用配 GPU 也不消耗 API 额度，就能观察前缀缓存失效、越权拦截与超时对账。
+3. **零外部依赖复现边界故障**：7 组纯 Python 标准库实验与网页端单步状态机回放器，不用配 GPU 也不消耗 API 额度，就能观察前缀缓存失效、越权拦截、超时对账与 `pass^k` 一致性衰减。
 
 ## 来源与边界
 

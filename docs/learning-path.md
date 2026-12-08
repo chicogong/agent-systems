@@ -49,7 +49,7 @@
 
 - **Skill 按需装载经验**：用结构化的 `SKILL.md` 存放特定任务的作业步骤与验收标准，命中场景时才读入上下文，避免常驻提示词臃肿。
 - **MCP 统一连接协议**：把外部数据源与工具封装成标准接口，让宿主无需为每个服务重写适配层。
-- **宿主审批与沙箱兜底**：工具连得上不代表允许随意执行。即便用户批准运行 `npm test`，仍需通过[沙箱](concepts/sandbox-execution.md)限制工作目录之外的文件写入与未知外网访问，收紧爆炸半径；涉及图形界面与网页自动化时，结合[Computer／Browser Use](concepts/computer-and-browser-use.md)中“只填表、不提交”的案例，理解如何在不可逆动作前刹住车。
+- **宿主审批、分层护栏与沙箱兜底**：工具连得上不代表允许随意执行。除了在推理前后通过[分层护栏](concepts/guardrails-and-validation.md)守住输入分类、工具风险分级与输出 Schema/PII 脱敏外，即便用户批准运行 `npm test`，仍需通过[沙箱](concepts/sandbox-execution.md)限制工作目录之外的文件写入与未知外网访问；涉及图形界面与网页自动化时，结合[Computer／Browser Use](concepts/computer-and-browser-use.md)中“只填表、不提交”的案例，理解如何在不可逆动作前刹住车。
 
 **动手自检**：为你常用的一个只读搜索工具写一张契约卡（输入参数、返回字段、允许扫描的目录范围、超时报错格式），再补一份配套 `SKILL.md`；随后假设要开放“修改文件”权限，写明哪些路径必须人工二次确认。
 
@@ -91,6 +91,7 @@
 
 - [前缀缓存击穿对比](labs/prefix-cache.md)：对比固定前缀与动态时间戳/中段改写导致的缓存失效，并对照两分钟线上 `usage` 与 JSON diff 清单排查漂移源头。
 - [不可信资料与结果检查](labs/evidence-contract.md)：验证提示词注入防护、出处对齐与越权调用拦截。
+- [pass@1 与 pass^k 一致性对比](labs/eval-pass-k.md)：用 4 步串联任务复现演示视角（`pass@5`）与生产稳定性（`pass^5`）的指数落差。
 - [回执丢失](labs/remote-effect.md)：复现请求已生效但回执在半路丢失时，“盲目重试”与“先查后补”的天壤之别。
 - [本地 HTTP](labs/http-receipt.md)：在本机回环地址（loopback）启动真实 HTTP 服务，实测读超时、幂等键（Idempotency Key）重放与并发冲突处理。
 

@@ -4,6 +4,15 @@
 
 此页是仓库**唯一的当前进度与缺口记录**。`program.md` 记录可能研究的系统与问题，`pi-first.md` 保留首篇的历史工单；两者不是当前完成清单。一次通过的构建或新建的目录，不会自动把内容状态改成“已核验”。
 
+## 最新扩充：分层护栏专题、第 7 组 `pass^k` 实验、42 图严格预检与附录收口（2026-12-08）
+
+围绕生产落地刚需与全书目录规范性，完成新一轮内容扩充与全链质量校验（全书扩展至 **73 篇书稿单元、42 组原生矢量图、16 套固定 commit 开源源码、7 组零依赖交互实验**）：
+
+1. **新增核心机制与第 7 组回归评测实验**：新增 [分层护栏（Guardrails）](concepts/guardrails-and-validation.md) 拆解输入安全、工具低/中/高风险分级与输出 Schema/PII/引用出处四道防线；新增 [pass@1 与 pass^k 一致性实验](labs/eval-pass-k.md)（`examples/eval-pass-k/` + 网页状态机回放预设 + 真实 τ-bench / Anthropic `pass^8` 基准对照），并纳入离线 Markdown ZIP 打包清单。
+2. **新增 2 组严格预检图稿与全库视觉把关**：新增 `guardrails-layers` 与 `eval-pass-k` 两组原生 Excalidraw 矢量图与无障碍文字说明，全库 **42 组图稿** 通过 `check_figure_legibility.py --strict` A4 `8pt` 几何预检（0 告警）并完成 PNG 目视复核。
+3. **书目结构、命名统一与附录收口**：将 16 套开源系统代码导读标题统一为 `X 代码导读：<副标题>`；将 `sources/README.md` 与 [生态著作全景导读](comparisons/recommended-reading-and-ecosystem.md)（补齐 OpenAI 实战指南、Hugging Face Agents/Context Course、Google ADK）收入「附录 · 术语、核验方法与延伸阅读」；全站 `build:public` 验证 **84 个公开页面**、42 张 SVG 与 27 项站点单测全部通过。
+4. **后续演进计划**：优先补齐「主-子 Agent 交接（Handoff / Manager 模式）」开源源码剖面与「实时语音/流式双工 Agent」延伸专题，同时继续推进非作者真人试读（`#4`）与纸书印前样书验收（`#1`）。
+
 ## 本轮收口：33 项阅读反馈闭环、渲染修复、试读题校准与全量线上同步（2026-12-08）
 
 围绕审校反馈（含读者“砚秋”提交的 Issue `#8`、`#22–#53`）与多端渲染一致性，完成本轮修复并同步发布到线上预览站：
