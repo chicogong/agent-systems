@@ -44,6 +44,13 @@ SUPPORT_FILES = (
     "examples/http-receipt/README.md",
     "examples/http-receipt/demo.py",
     "examples/http-receipt/test_demo.py",
+    "examples/prefix-cache/README.md",
+    "examples/prefix-cache/demo.py",
+    "examples/prefix-cache/test_demo.py",
+    "examples/production-starter/README.md",
+    "examples/production-starter/agent_starter.py",
+    "examples/production-starter/demo.py",
+    "examples/production-starter/test_starter.py",
 )
 
 

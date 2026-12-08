@@ -57,12 +57,15 @@ jobs:
         run: |
           python scripts/check_repo.py
           python scripts/check_sources.py
+          python scripts/check_upstream_drift.py
           python scripts/build_contents.py --check
           python -m unittest discover -s examples/first-agent-loop -p 'test_*.py'
           python -m unittest discover -s examples/remote-effect -p 'test_*.py'
           python -m unittest discover -s examples/context-budget -p 'test_*.py'
           python -m unittest discover -s examples/evidence-contract -p 'test_*.py'
           python -m unittest discover -s examples/http-receipt -p 'test_*.py'
+          python -m unittest discover -s examples/prefix-cache -p 'test_*.py'
+          python -m unittest discover -s examples/production-starter -p 'test_*.py'
           python -m unittest discover -s scripts -p 'test_*.py'
           python scripts/check_figure_legibility.py --strict
       - name: Build portable Markdown reading archive
