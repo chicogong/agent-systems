@@ -1,4 +1,4 @@
-# 代码走读：LangGraph 的 Checkpoint 如何落盘并派生新分支
+# LangGraph 代码导读：Checkpoint 如何落盘并派生新分支
 
 [返回 LangGraph 剖面](README.md)
 

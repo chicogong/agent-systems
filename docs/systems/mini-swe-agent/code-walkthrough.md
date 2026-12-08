@@ -1,4 +1,4 @@
-# 读懂 `DefaultAgent`：不到两百行代码如何把消息列表变成状态机
+# mini-SWE-agent 代码导读：读懂 `DefaultAgent`，不到两百行代码如何把消息列表变成状态机
 
 [返回首页](README.md) · 固定源码 [`04d809ce`](https://github.com/SWE-agent/mini-swe-agent/tree/04d809ceab9df28f9adaed044884180159172930)
 

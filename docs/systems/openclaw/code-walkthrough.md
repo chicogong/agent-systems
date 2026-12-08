@@ -1,4 +1,4 @@
-# 代码走读：跟着 OpenClaw Gateway 追踪一次显式 `sessionKey` 请求
+# OpenClaw 代码导读：跟着 Gateway 追踪一次显式 `sessionKey` 请求
 
 [返回 OpenClaw 首篇](README.md) · [固定官方源码](https://github.com/openclaw/openclaw/tree/b373c9a9bcd4954ccdab963e3ed71336302b82be)
 

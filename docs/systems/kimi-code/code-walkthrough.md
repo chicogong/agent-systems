@@ -1,4 +1,4 @@
-# 代码导读：`steer` 何时真正进入模型上下文
+# Kimi Code 代码导读：`steer` 何时真正进入模型上下文
 
 [返回主篇](README.md) · [图的文字版](../../../figures/kimi-code/README.md)
 

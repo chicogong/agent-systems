@@ -68,9 +68,9 @@ docs/comparisons/permission-and-recovery.md
 docs/labs/remote-effect.md
 docs/labs/http-receipt.md
 docs/comparisons/completion-and-evidence.md
-docs/comparisons/recommended-reading-and-ecosystem.md
-@part 附录 · 术语与核验方法
+@part 附录 · 术语与延伸阅读
 docs/glossary.md
+docs/comparisons/recommended-reading-and-ecosystem.md
 @back book/backmatter/afterword.md
 @back book/backmatter/acknowledgments.md
 @back book/backmatter/about-author.md
