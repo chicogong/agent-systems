@@ -7,9 +7,9 @@
 
 ---
 
-经过持续打磨与来自一线工程师的严格验证，《图解 Agent 系统》正式发布 **v1.0.0** 正式版！
+经过多轮审校与全量构建校验，《图解 Agent 系统》整理出 **v1.0.0** 候选发布说明，供正式版发布时核对与启用。
 
-本书旨在为广大开发者、学生与架构师提供一份**拒绝玄学调优、深入工程底层物理机制**的现代化 AI Agent 系统图解指南。
+本书旨在为开发者、学生与架构师提供一份**拒绝玄学调优、深入工程底层物理机制**的现代化 AI Agent 系统图解指南。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ### 3. 16 个工业级开源系统源码锁定剖析
 - 深度拆解 Pi、Codex、OpenCode、Letta、Hermes、Qwen Code、MiMo Code、Mem0、LangGraph、OpenHands、Browser Use 等主流开源框架；
-- 全书 **109 处源码引用全部严格锁定在固定 40 位 Git Commit 哈希上**，拒绝随上游版本漂移的空中楼阁。
+- 全书 **109 处源码引用全部严格锁定在固定 40 位 Git Commit 哈希上**，拒绝随上游版本漂移的空中楼阁；16 篇源码导读均配有「30 秒导读与停靠点」，支持按需跳读。
 
 ### 4. 6 组零依赖本地/浏览器交互式实验台
 - **在线单步回放**：无需配置 Python 环境或 API Key，在网页端单步点按即可透视 Agent 状态机流转；
@@ -39,9 +39,9 @@
 
 ## 完整内容目录导航
 
-1. **机制图解**：[docs/concepts/](https://books.aimake.cc/concepts/)
-2. **系统拆解**：[docs/systems/](https://books.aimake.cc/systems/)
-3. **架构对照**：[docs/comparisons/](https://books.aimake.cc/comparisons/)
-4. **交互实验**：[docs/labs/](https://books.aimake.cc/labs/)
+1. **机制图解**：[docs/concepts/](https://books.aimake.cc/concepts)
+2. **系统拆解**：[docs/systems/](https://books.aimake.cc/systems)
+3. **架构对照**：[docs/comparisons/](https://books.aimake.cc/comparisons)
+4. **交互实验**：[docs/labs/first-agent-loop.md](https://books.aimake.cc/labs/first-agent-loop)
 5. **生态书单**：[docs/comparisons/recommended-reading-and-ecosystem.md](https://books.aimake.cc/comparisons/recommended-reading-and-ecosystem)
 6. **工程脚手架**：[examples/production-starter/](https://github.com/chicogong/agent-systems/tree/main/examples/production-starter)

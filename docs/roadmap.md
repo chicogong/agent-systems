@@ -12,6 +12,7 @@
 2. **33 条阅读反馈与过期 PR 闭环（`805a4a3`、`3633dc0`、`e2807be`）**：逐条修正机制篇、系统篇（Hermes、OpenClaw、GPT Researcher、mini-SWE-agent、Kimi Code、Letta）、横向对照（第 66 篇作者归属、外链与文风）、生产起步脚手架、`prepare-public.mjs`（副标题统一、`/downloads` PDF SHA-256 与 `/version.json` 链接）及全渠道宣发稿中的口径偏差，并关闭过期草稿 PR `#3`。
 3. **线上全量同步与逐字节回读（`42d7dfe`）**：从干净提交 `42d7dfe16177aeea480bd53ce8aa1c5c9a4bbb9f` 重建并部署至 [`https://books.aimake.cc/`](https://books.aimake.cc/)；`verify:live` 确认 83 个公开 HTML 页面、40 张 SVG 图、235 页公开版 PDF（SHA-256 `0677dc87...`）与 70 章离线 Markdown ZIP（SHA-256 `a5e18365...`）全部与本地构建逐字节一致，4 条私有路径返回 404。
 4. **试读题 A/B/C 图文校准（`5953ae8`）**：经冷读预审，校准[三篇试读题](reader-trial.md)与[评分标准](reviews/2026-10-08-reader-trial-rubric.md)（A 案对齐单向图虚线路径、B 案区分宿主拒绝与远端 403 错误、C 案改用独立配置场景以测迁移理解）。注：Agent 预审不计入非作者真人试读人数，正式学习效果验收与纸书印前仍由作者按 `#4`、`#1`、`#5` 独立决策。
+5. **全书阅读体验与入口一致性收口（`7dfb0d5` 及后续提交）**：为其余 15 套开源系统的 `code-walkthrough.md` 补齐「30 秒导读与停靠点」（现 16 套风格统一）；补齐 6 套系统首页的 `核对日期 2026-09-24`；在[前缀缓存实验](labs/prefix-cache.md)补齐线上 `usage` 与 JSON diff 排查清单；同步更新[阅读指南](../book/frontmatter/reading-guide.md)、[学习路线](learning-path.md)并修正[v1.0.0 发布说明](promotions/release-v1.0.0.md)中 4 处失效站点目录路由。全库 40 组图稿 A4 预检 0 告警，33 项脚本单测、53 项实验/脚手架单测、27 项网站单测及全站 82 页渲染校验（0 处裸露粗体/LaTeX）均通过。
 
 ## 历史批次：周边生态配套、生产参考脚手架、v1.0.0 发布说明与全站贯通（2026-11-24）
 
