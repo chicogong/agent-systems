@@ -17,7 +17,7 @@
 
 ![指导、工具发现、实际执行与结果检查的分工](../../figures/mcp-skill-permission/diagram.svg)
 
-图下排展示了运行主干（**模型提议 → 宿主门禁检查 → 工具执行 → 产物验收**），上排展示了方法指导、任务边界与工具清单如何注入每一步。[图的文字版](../../figures/mcp-skill-permission/README.md)逐条拆解了图中连线，[图源](../../figures/mcp-skill-permission/scene.excalidraw)可直接打开编辑。
+图下排展示了运行主干（**模型提议 → 宿主门禁检查 → 工具执行 → 产物验收**），上排展示了方法指导、任务边界与工具清单如何注入每一步。注意区分两类失败位置：本地宿主拒单走图中“宿主检查并路由”下方的**拒绝**分支；若宿主已放行并发出 `tools/call`，但远端服务端返回 403/权限错误，则发生在**工具实际执行**阶段，经由“保留结果 / 错误”原样回传给模型与宿主。[图的文字版](../../figures/mcp-skill-permission/README.md)逐条拆解了图中连线，[图源](../../figures/mcp-skill-permission/scene.excalidraw)可直接打开编辑。
 
 ## 用一次跨端修复任务串起六道关卡
 
