@@ -88,8 +88,8 @@ def styles(font_path: Path) -> dict[str, ParagraphStyle]:
         "small": ParagraphStyle("small", **base, fontSize=8.8, leading=15, spaceAfter=6),
         "caption": ParagraphStyle("caption", **(base | {"textColor": MUTED}), fontSize=8.5, leading=14, alignment=TA_CENTER, spaceBefore=5, spaceAfter=14),
         "quote": ParagraphStyle("quote", **(base | {"textColor": MUTED}), fontSize=9, leading=16, leftIndent=12, rightIndent=8, spaceAfter=9),
-        "toc": ParagraphStyle("toc", **base, fontSize=10, leading=17, leftIndent=12, firstLineIndent=-12, spaceBefore=5),
-        "toc_chapter": ParagraphStyle("toc_chapter", **base, fontSize=9, leading=15, leftIndent=25, firstLineIndent=-12, spaceBefore=3),
+        "toc": ParagraphStyle("toc", **(base | {"fontName": BOLD_NAME}), fontSize=9.8, leading=15, leftIndent=12, firstLineIndent=-12, spaceBefore=3.5),
+        "toc_chapter": ParagraphStyle("toc_chapter", **base, fontSize=8.8, leading=13.5, leftIndent=24, firstLineIndent=-12, spaceBefore=1.5),
         "part": ParagraphStyle("part", **(base | {"fontName": BOLD_NAME}), fontSize=28, leading=39),
         "code": ParagraphStyle("code", **(base | {"textColor": colors.HexColor("#314b66")}), fontSize=8.8, leading=16),
     }
@@ -653,14 +653,14 @@ def build(output: Path, font_path: Path, public_links: bool = False) -> None:
         elif kind == "chapter":
             chapter = chapter_flowables(value, chapter_index, style)
             if not first_chapter_in_part:
-                story.append(CondPageBreak(chapter_opening_height(chapter)))
+                story.append(PageBreak())
             story.extend(chapter)
             first_chapter_in_part = False
             chapter_index += 1
     for kind, value in entries:
         if kind != "back":
             continue
-        story.append(CondPageBreak(70 * mm))
+        story.append(PageBreak())
         story.extend(chapter_flowables(value, chapter_index, style, outline_level=0))
         chapter_index += 1
     story.extend([NextPageTemplate("back"), PageBreak(), Spacer(1, 1)])

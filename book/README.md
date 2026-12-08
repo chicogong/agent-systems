@@ -14,6 +14,14 @@ python3 scripts/build_markdown.py
 
 阅读包首页显示构建时用于仓库外链接的 ref；这不是对脏工作树的内容校验。公开固定版须从干净候选提交执行 `python3 scripts/build_markdown.py --ref <完整提交号>`，保存 ZIP 的 SHA-256，并与网站、PDF 各自的版本记录核对；不能把默认的 `main` 链接当成不可变版本。
 
+## EPUB 3 电子书（移动端与墨水屏）
+
+```bash
+python3 scripts/build_epub.py
+```
+
+使用纯 Python 标准库从同一份 `book/manifest.txt` 与全部图稿 PNG 预览生成 `output/epub/agent-systems.epub`（带封面、EPUB 3 `nav.xhtml` 与 EPUB 2 `toc.ncx` 双目录、章节内链、表格及提示卡片样式），适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。默认输出不提交 Git；需要锁定仓库外链版本时同样支持 `--ref <tag|commit>`。
+
 ## PDF 预览
 
 从仓库根目录构建：

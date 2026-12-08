@@ -6,6 +6,7 @@ tmp/pdfs/
 tmp/native-export-cache/
 output/pdf/
 output/markdown/
+output/epub/
 output/book-design-review/
 output/review/
 book/.cache/
