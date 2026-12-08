@@ -1,23 +1,24 @@
 import https from 'node:https';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const host = 'books.aimake.cc';
 const key = '8d470adea45f876b543ff67d291aa27f';
 const keyLocation = `https://${host}/${key}.txt`;
 
-const urlList = [
-  `https://${host}/`,
-  `https://${host}/concepts/agent-loop`,
-  `https://${host}/concepts/cache-and-cost-economics`,
-  `https://${host}/concepts/context-vs-memory`,
-  `https://${host}/concepts/approval-vs-sandbox`,
-  `https://${host}/systems/pi`,
-  `https://${host}/systems/codex`,
-  `https://${host}/systems/letta`,
-  `https://${host}/comparisons/persisted-vs-visible`,
-  `https://${host}/lab`,
-  `https://${host}/feedback`,
-  `https://${host}/downloads`,
-];
+const sitemapPath = join(dirname(fileURLToPath(import.meta.url)), '..', '.vitepress', 'dist', 'sitemap.xml');
+const sitemap = readFileSync(sitemapPath, 'utf8');
+const urlList = [...new Set([
+  ...[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()),
+  `https://${host}/llms.txt`,
+])];
+
+if (!urlList.length) {
+  throw new Error(`No URLs found in ${sitemapPath}; run npm run build:public first.`);
+}
+
+console.log(`Submitting ${urlList.length} URLs from sitemap.xml + /llms.txt to IndexNow...`);
 
 const payload = JSON.stringify({
   host,
