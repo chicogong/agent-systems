@@ -6,6 +6,10 @@
 
 这一篇我们就以「读取文件并修改代码」为主线，像拆解机械机芯一样，顺着 `pi-agent-core` 与 `pi-coding-agent` 的真实函数签名跟读一整轮，看 Pi 是怎样在几百行核心代码里把这些工程暗礁逐一排干的。
 
+> [!NOTE] 30 秒导读与停靠点（源码篇选读提示）
+> - **到这里可以先停**：如果你的目标只是看懂 Agent 机制，读完[Pi 首页图解](README.md)已经够用，可以直接跳过逐函数导读，继续看下一套系统或[横向对照](../../comparisons/README.md)。
+> - **准备啃源码前的 6 个路标**：下文依次拆解 ① `Agent.prompt()` 单入口互斥与 `transformContext`/`convertToLlm` 两段转换 → ② 工具调用截断拦截与并发降级 → ③ `steering`/`followUp` 双队列与核外落盘 → ④ 错误转消息与 `terminate` 停机契约 → ⑤ 底层止损 + 外壳重试/溢出压缩 → ⑥ JSONL 到请求载荷的「三层投影」。
+
 ## 1. 单入口互斥与消息双层转换
 
 一切从 [`Agent.prompt()`](https://github.com/earendil-works/pi/blob/898ab804050730e9dcefb4443875d5a932aa6a32/packages/agent/src/agent.ts#L367-L442) 开始。它做的第一件防呆动作，就是**严禁重入**：只要当前已经有任务在跑，第二个直接打进来的 `prompt()` 调用会被当场拒绝，逼着调用方明确表态——你到底是想中途改方向（走 `steer`），还是等干完活再加菜（走 `followUp`），从根源上杜绝两个循环并发篡改同一份内存状态。

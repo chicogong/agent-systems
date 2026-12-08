@@ -11,7 +11,8 @@
 
 在营销宣传里，这四件事全被笼统地贴上同一个标签——“Memory（记忆）”。但在系统工程里，**它们保存的对象、底层数据结构、读写延迟以及崩溃时的失效模式天差地别**。如果选错了型——比如拿向量数据库去存工作流执行进度，或者把几万条历史闲聊硬往常驻系统提示里塞——不用等上线，开发阶段就会陷入灾难。
 
-本篇专门做一件事：**把笼统的“记忆”拆回四种精确的工程状态**，结合 [Pi](../systems/pi/README.md)、[Letta Code](../systems/letta/README.md)、[Mem0](../systems/mem0/README.md) 与 [LangGraph](../systems/langgraph/README.md) 的源码设计，给出一份可直接落地的架构选型指南。
+> [!NOTE] 与机制篇的分工
+> 如果你还没理清“单场长会话里为什么要把历史、摘要、记忆与断点拆开”，建议先读[会话变长以后](../concepts/session-compaction-and-memory.md)建立直觉；本篇不再重复机制定义，直接进入 [Pi](../systems/pi/README.md)、[Letta Code](../systems/letta/README.md)、[Mem0](../systems/mem0/README.md) 与 [LangGraph](../systems/langgraph/README.md) 四套固定源码的数据结构对比、读写账本与选型决策。
 
 ![把笼统的记忆拆回四种工程状态：结构、代价与选型](../../figures/four-kinds-of-state/diagram.svg)
 
