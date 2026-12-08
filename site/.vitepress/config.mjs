@@ -187,7 +187,7 @@ export default defineConfig({
         miniSearch: { options: { tokenize: tokens }, searchOptions: { fuzzy: 0, prefix: true } }
       }
     },
-    socialLinks: []
+    socialLinks: publicMode ? [{ icon: 'github', link: 'https://github.com/chicogong/agent-systems' }] : []
   },
   head: publicMode
     ? [

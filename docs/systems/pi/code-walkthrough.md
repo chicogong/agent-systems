@@ -1,4 +1,4 @@
-# 跟着 Pi 代码走一轮：从 `prompt()` 到会话树投影
+# Pi 代码导读：从 `prompt()` 到会话树投影
 
 [返回 Pi 首页](README.md) · 固定源码版本 [`898ab804`](https://github.com/earendil-works/pi/tree/898ab804050730e9dcefb4443875d5a932aa6a32)
 

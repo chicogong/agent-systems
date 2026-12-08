@@ -1,4 +1,4 @@
-# 代码导读：九步追踪 GPT Researcher 的 Hybrid 上下文流水线
+# GPT Researcher 代码导读：九步追踪 Hybrid 上下文流水线
 
 [返回 GPT Researcher 剖面](README.md) · [固定源码版本 `6f998577`](https://github.com/assafelovic/gpt-researcher/tree/6f998577d547b1e54ec662dac63583aa11e3b84b)
 

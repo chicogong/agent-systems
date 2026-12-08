@@ -1,4 +1,4 @@
-# 跟着 Codex 代码走一次 `exec_command`：从策略判准到沙箱升权重试
+# Codex 代码导读：跟踪 `exec_command` 从策略判准到沙箱升权重试
 
 [返回 Codex 首篇](README.md) · [固定源码](https://github.com/openai/codex/tree/c44deff7b1083e9660ac55d02122481f1cdf139b)
 

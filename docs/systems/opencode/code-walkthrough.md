@@ -1,4 +1,4 @@
-# 跟着 OpenCode 代码走一轮：流式占位、死循环熔断与中断兜底
+# OpenCode 代码导读：流式占位、死循环熔断与中断兜底
 
 [返回 OpenCode 首页](README.md) · 固定源码 [`18ef3cc7`](https://github.com/anomalyco/opencode/tree/18ef3cc7c5a25b82114c953a80ccc09f4988f74e)
 

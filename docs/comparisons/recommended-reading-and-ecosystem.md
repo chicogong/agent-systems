@@ -4,7 +4,7 @@
 
 当 AI Agent 从“写几行 Python 调用 Function Calling”的原型演示，走向长期运行的工程系统后，真正拉开差距的往往不再是提示词措辞，而是**循环调度、上下文经济学、状态持久化、权限审批与沙箱隔离**。
 
-目前中文与英文社区里已经有一批各有侧重的高质量读物与官方工程指南。它们在**理论体系、源码真实度、视觉直觉与动手门槛**上取舍各异：有的适合按教材体系通读，有的专攻单一编码助手的底层外壳，有的偏重概念图解。本文选取 4 部代表性开源书/专著与 1 篇行业基线级官方工程指南（Anthropic《Building Effective Agents》）放在同一张坐标系里对照，方便你按手头的问题选择最顺手的读法，并与本书交叉印证。
+目前中文与英文社区里已经有一批各有侧重的高质量读物与官方工程指南。它们在**理论体系、源码真实度、视觉直觉与动手门槛**上取舍各异：有的适合按教材体系通读，有的专攻单一编码助手的底层外壳，有的偏重概念图解。本文选取 4 部代表性开源书/专著、3 篇行业基线级官方工程指南/课程（Anthropic、OpenAI、Hugging Face / Google ADK）放在同一张坐标系里对照，方便你按手头的问题选择最顺手的读法，并与本书交叉印证。
 
 ## 核心作品对照矩阵
 
@@ -15,6 +15,8 @@
 | [《An Illustrated Guide to AI Agents》](https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/)（[配套代码](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)） | Maarten Grootendorst & Jay Alammar | 用视觉心智模型拆解记忆、工具、规划与多代理协作 | 300+ 张彩色示意图与从零构建的 `TinyAgent` 练习 | 偏爱视觉直觉、希望先搭概念骨架再碰复杂工程的初学者 |
 | [《The Comprehensive Guide to AI Agent Engineering》](https://github.com/vasilyevdm/ai-agent-handbook) | Dmitriy Vasilyev | 从 30+ 个开源框架的源码、系统提示与压缩逻辑提炼工程模式 | 专题工程手册，覆盖上下文腐化、工具膨胀与系统提示组装 | 在生产环境排查长对话失忆、工具过多与提示工程陷阱的工程师 |
 | [《Building Effective Agents》](https://www.anthropic.com/research/building-effective-agents) | Anthropic 工程团队 | 区分预定义控制流（Workflow）与自主循环（Agent） | 官方工程长文，总结 5 种常见编排模式与工具设计原则 | 方案评审阶段决定“该不该上自主 Agent”的技术负责人 |
+| [《A Practical Guide to Building AI Agents》](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)（[PDF](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)） | OpenAI 工程与业务团队 | 单 Agent 与多 Agent（Manager / Handoff）编排及分层安全护栏（Guardrails） | 官方实战白皮书，覆盖工具风险分级与人工介入触发器 | 需要制定工具风险评级、PII/提示注入防线与多 Agent 交接规范的团队 |
+| [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction) & [Google ADK 文档](https://adk.dev/) | Hugging Face / Google | 从 Think-Act-Observe 入门（含 `Agent Skills` 上下文课）到企业级 Graph Workflows 与多语言框架落地 | 免费互动课程（带认证）与多语言开源框架（Python/TS/Go/Java） | 希望一边写代码练手、一边对照企业级编排框架生态的开发者 |
 | **《图解 Agent 系统》**（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 40 组可编辑 Excalidraw 矢量图、16 套开源源码剖面、6 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
 
 ## 逐篇拆解：各自解决了什么问题
@@ -56,5 +58,5 @@
 
 ## 来源与边界
 
-- **外部资料链接**：上述 5 部资料的标题、体量与定位信息依据各自公开仓库与官方页面核对（[bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)、[lintsinghua/claude-code-book](https://github.com/lintsinghua/claude-code-book)、[O'Reilly 书页](https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/)、[HandsOnLLM 配套仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)、[vasilyevdm/ai-agent-handbook](https://github.com/vasilyevdm/ai-agent-handbook)、[Anthropic 工程指南](https://www.anthropic.com/research/building-effective-agents)）。
+- **外部资料链接**：上述资料的标题、体量与定位信息依据各自公开仓库与官方页面核对（[bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)、[lintsinghua/claude-code-book](https://github.com/lintsinghua/claude-code-book)、[O'Reilly 书页](https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/)、[HandsOnLLM 配套仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)、[vasilyevdm/ai-agent-handbook](https://github.com/vasilyevdm/ai-agent-handbook)、[Anthropic 工程指南](https://www.anthropic.com/research/building-effective-agents)、[OpenAI 实战指南](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)、[Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction)、[Hugging Face Context Course](https://huggingface.co/learn/context-course/en/unit1/introduction)、[Google ADK 官方文档](https://adk.dev/)）。
 - **适用边界**：开源书稿与官方文档均在持续更新，章节数、实验数及覆盖框架会随上游演进而变化；本页仅做阅读路径与定位对照，不构成对任何作品完整质量或深度的排名评判。

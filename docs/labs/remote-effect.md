@@ -49,7 +49,7 @@ python3 -m unittest discover -s examples/remote-effect -p 'test_*.py'
 
 ## 第三步：打开源码看清三处关键设计
 
-翻开 [`demo.py`](../../examples/remote-effect/demo.py)，核心逻辑只有短短三处：
+翻开 [`demo.py`](../../examples/remote-effect/demo.py)，核心逻辑只有短短三处（可配合[权限与超时恢复机制图](../../figures/permission-and-recovery/diagram.svg)与[图的文字说明](../../figures/permission-and-recovery/README.md)对照状态流转）：
 
 1. **发前定号**：`run()` 在调用提交接口**之前**就先固定了 `operation_id`。如果每次捕获异常都在循环里 `uuid4()` 现捏一个新号，服务端神仙难救。
 2. **先落账、后回执的真实故障点**：`FakeService.submit()` 先把操作写进内部字典 `operations`，然后才根据故障模式决定返回回执还是返回 `None`。这精准复刻了“服务端事务已提交，响应报文断在回程”的经典线上故障。

@@ -1,4 +1,4 @@
-# 代码导读：追踪 Letta Code local MemFS v1 的记忆生效链路
+# Letta Code 代码导读：追踪 local MemFS v1 的记忆生效链路
 
 [返回 Letta Code 首页](README.md) · 固定源码 [`1f55d3dc`](https://github.com/letta-ai/letta-code/tree/1f55d3dc66e238d203757fae288bb53f3adc7cd3)
 

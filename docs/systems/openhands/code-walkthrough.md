@@ -1,4 +1,4 @@
-# 跟着 OpenHands SDK 走完一条事件闭环
+# OpenHands 代码导读：跟着 SDK 走完一条事件闭环
 
 [返回 OpenHands 首篇](README.md) · [固定 SDK 源码](https://github.com/OpenHands/software-agent-sdk/tree/6ebd820d10794f1b52bb06ef6c19512888a1401b)
 

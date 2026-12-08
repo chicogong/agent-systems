@@ -72,7 +72,7 @@ for (const source of [
   'sources/mcp-skill-tool-lifecycle.md',
   'sources/kimi-code.md',
   'sources/mimo-code.md'
-]) paths.push({ source, group: supplements })
+]) if (!bookPosition.has(source)) paths.push({ source, group: supplements })
 
 function route(source) {
   let base = source.replace(/\.md$/, '')
@@ -247,16 +247,26 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
 
 <div class="reader-hero">
   <div>
-    <p class="reader-eyebrow">免费 AI Agent 图解教程 · 持续更新预览</p>
+    <p class="reader-eyebrow">免费开源 AI Agent 图解书 · 40 张矢量图 · 16 套源码 · 6 组交互实验</p>
     <h1>图解 Agent 系统</h1>
-    <p class="reader-lead">学懂 Agent，把方法用起来。</p>
-    <p>为学习、教学和工作找到一个起点。先跟着图与例子理解，再用资料做一份自己的成果；想探索 AI 相关方向，继续选择应用、代码或真实系统。</p>
-    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/learning-and-practice">找到我的学习入口</a><a href="/downloads">下载与离线阅读</a></div>
+    <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
+    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用一张张职责分明的原生架构图、16 套固定 commit 开源源码与零依赖实验把黑盒拆透；零基础也可只看图与案例入门。</p>
+    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/learning-and-practice">零代码入门实践</a><a href="/downloads">下载 PDF / 离线包</a></div>
   </div>
   <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
 </div>
 
-学生、老师、AI 工具使用者和感兴趣的读者都可以开始，不需要先安装框架或购买 API。本书有 ${chapterCount} 篇书稿单元与 ${figures.size} 张机制与实现图；讲解、案例和横向对照按问题相互连接。源码与编程实验按需深入，不是入门前提。
+全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组可二次编辑的 Excalidraw 架构图**（CC BY 4.0 署名即可免费进 PPT）与 **6 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
+
+## 按你正在头疼的问题直达
+
+| 常见翻车现场 | 先看这一章 | 配套动手 / 源码 |
+| --- | --- | --- |
+| 长对话聊着聊着把开头约束忘了 | [上下文与记忆](/concepts/context-vs-memory) | [上下文预算实验](/labs/context-budget) · [持久与可见漏斗](/comparisons/persisted-vs-visible) |
+| 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](/concepts/cache-and-cost-economics) | [前缀缓存击穿实验](/labs/prefix-cache) |
+| 怕模型乱改文件、越权跑危险命令 | [审批与沙箱](/concepts/approval-vs-sandbox) | [Codex 执行审批](/systems/codex) · [沙箱隔离](/concepts/sandbox-execution) |
+| 外部请求超时，重发怕重复提交 | [中断与恢复](/concepts/interruption-recovery) | [回执丢失实验](/labs/remote-effect) · [本地 HTTP 幂等实验](/labs/http-receipt) |
+| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](/concepts/agent-loop) | [Pi 源码导读](/systems/pi) · [下载离线包与脚手架](/downloads) |
 
 ## 从你想做的事情开始
 

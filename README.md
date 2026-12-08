@@ -10,6 +10,16 @@
 
 这些问题单靠“换句提示词”解决不了，因为症结往往出在模型之外的工程链路：**循环靠什么条件推进与停机、上下文怎样筛选装入、工具权限与沙箱怎样拦截爆炸半径、异常中断后靠什么证据恢复**。本书用一张张职责分明的图解与真实流转的数据把黑盒拆开：零基础读者用纸笔跟着日常资料例子就能走通全过程；想深究实现的读者，可以顺着固定 commit 直达 Pi、Codex、OpenCode、LangGraph 等开源项目的关键代码路径。
 
+## 按你正在头疼的问题直达
+
+| 常见翻车现场 | 先看这一章 | 配套动手 / 源码 |
+| --- | --- | --- |
+| 长对话聊着聊着把开头约束忘了 | [上下文与记忆](docs/concepts/context-vs-memory.md) | [上下文预算实验](docs/labs/context-budget.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) |
+| 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](docs/concepts/cache-and-cost-economics.md) | [前缀缓存击穿实验](docs/labs/prefix-cache.md) |
+| 怕模型乱改文件、越权跑危险命令 | [审批与沙箱](docs/concepts/approval-vs-sandbox.md) | [Codex 执行审批](docs/systems/codex/README.md) · [沙箱隔离](docs/concepts/sandbox-execution.md) |
+| 外部请求超时，重发怕重复提交 | [中断与恢复](docs/concepts/interruption-recovery.md) | [回执丢失实验](docs/labs/remote-effect.md) · [本地 HTTP 幂等实验](docs/labs/http-receipt.md) |
+| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](docs/concepts/agent-loop.md) | [Pi 源码导读](docs/systems/pi/README.md) · [生产级参考脚手架](examples/production-starter/README.md) |
+
 ## 核心特色与差异化定位
 
 面对市面上已有的 Agent 教材与开源读物，本书不走“拼字数、堆大段理论”的路线，而是紧盯初学者的理解痛点与工业级落地的真实瓶颈：
@@ -58,7 +68,7 @@
 | **学习与应用** | 把“明确约束、锚定出处、单列待查”落回学习、备课与日常工作交接 | [把所学用起来](docs/learning-and-practice.md) · [阅读路线](docs/learning-path.md) · [AI 陪读](book/frontmatter/reading-guide.md#和-ai-一起读) |
 | **机制图解（16 篇）** | 拆清循环、上下文、前缀缓存、开放协议（AGENTS.md / MCP / A2A）、沙箱与 `pass^k` 评测各自守哪道边界 | [Agent loop](docs/concepts/agent-loop.md) · [前缀缓存经济学](docs/concepts/cache-and-cost-economics.md) · [开放协作协议栈](docs/concepts/open-agent-protocols.md) · [观察与评测](docs/concepts/observation-evaluation.md) |
 | **开源项目讲解（16 套）** | 追踪固定 commit 里的真实调用链，看一线项目如何把概念写成可维护代码 | [Pi](docs/systems/pi/README.md) · [OpenCode](docs/systems/opencode/README.md) · [LangGraph](docs/systems/langgraph/README.md) |
-| **横向对照（6 篇）与书目** | 同一工程难题放在一起比，看清不同架构方案的收益与代价 | [循环与停止](docs/comparisons/loop-and-stop.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) · [四种状态](docs/comparisons/four-kinds-of-state.md) · [权限与恢复](docs/comparisons/permission-and-recovery.md) · [生态著作与阅读地图](docs/comparisons/recommended-reading-and-ecosystem.md) |
+| **横向对照（7 篇）** | 同一工程难题放在一起比，看清不同架构方案的收益与代价（含生态书单地图） | [循环与停止](docs/comparisons/loop-and-stop.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) · [四种状态](docs/comparisons/four-kinds-of-state.md) · [权限与恢复](docs/comparisons/permission-and-recovery.md) · [生态著作与阅读地图](docs/comparisons/recommended-reading-and-ecosystem.md) |
 | **交互实验（6 组）** | 网页端直接单步回放状态机，或用零依赖 Python 标准库脚本在本地复现裁剪、越权、幂等查账与前缀缓存击穿 | [第一轮 Agent](docs/labs/first-agent-loop.md) · [上下文预算](docs/labs/context-budget.md) · [证据契约](docs/labs/evidence-contract.md) · [远端副作用](docs/labs/remote-effect.md) · [本地 HTTP 回执](docs/labs/http-receipt.md) · [前缀缓存击穿对比](docs/labs/prefix-cache.md) |
 | **工程脚手架与周边** | 零外部依赖 Python 生产脚手架参考实现与社区高频 Q&A 问答物料 | [生产级最小脚手架](examples/production-starter/README.md) · [社区精选问答物料](docs/promotions/community-qa-seeds.md) · [全渠道宣发包](docs/promotions/launch-pack.md) |
 
@@ -70,9 +80,10 @@
 
 | 入口 | 适合什么场景 |
 | --- | --- |
-| [在线阅读站](https://books.aimake.cc/) | 手机与桌面端沉浸阅读、毫秒级分词检索、**零安装状态机单步回放器**、大图读图步进指南与一键复制 AI 苏格拉底陪读包。 |
-| [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、图源与修订记录。 |
-| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附图与实验脚本完整保留，也支持[自行构建](book/README.md#markdown-阅读包)。 |
+| [在线阅读站](https://books.aimake.cc/) | 手机与桌面端沉浸阅读、毫秒级分词检索、**零安装状态机单步回放器**、大图读图步进指南与一键复制 AI 苏格拉底陪读包（同时提供 `/llms.txt` 全书索引供 Cursor / Claude / AI 搜索直读）。 |
+| [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、可编辑 `.excalidraw` 图源与修订记录（CC BY 4.0，署名即可免费改图用于技术分享与 PPT）。 |
+| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附全量图稿、6 组实验与生产脚手架，也支持[自行构建](book/README.md#markdown-阅读包)。 |
+| [EPUB 3 电子书](book/README.md#epub-3-电子书移动端与墨水屏) | 零依赖构建，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
 | [PDF 电子校样](https://books.aimake.cc/pdf) | 适合平板连续翻阅与划线批注的电子校样版。 |
 
 全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包与 PDF 的章节顺序；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。

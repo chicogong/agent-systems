@@ -17,24 +17,24 @@
 
 ## 16 个开源系统与核心看点
 
-| 系统入口 | 解剖的工程切面与核心看点 |
-| --- | --- |
-| [Pi](pi/README.md) | `pi-ai`、`pi-agent-core`、`pi-coding-agent` 三包解耦，双队列插话（`steer` / `followUp`），以及 Extension 与 Skill 的执行边界 |
-| [DSH / DeepSeek Harness](dsh/README.md) | 基于 Cordis 的插件化服务注入，有界并发工具池如何将「执行完成」与「按序提交结果」拆成两道关口 |
-| [Codex](codex/README.md) | Rust 核心 `exec_command` 的双层安全闸门：`ExecPolicy` 管批不批，`ToolOrchestrator` 与沙箱管关在哪个笼子里跑及撞墙后如何升权 |
-| [OpenCode](opencode/README.md) | 双层状态机设计：单次工具零件 `ToolPart`（`pending / running / completed / error`）与外层会话 `SessionStatus`（`busy / retry / idle`）如何解耦 |
-| [OpenHands](openhands/README.md) | SDK 事件流闭环：`ActionEvent` 如何跨过安全确认闸门，最终落定为模型可见的 `ObservationEvent` |
-| [mini-SWE-agent](mini-swe-agent/README.md) | 极简主义骨架：纯 `messages` 列表驱动循环、格式错误喂回下一轮自纠，以及用输出哨兵触发 `role=exit` 停机契约 |
-| [Letta Code](letta/README.md) | 本地文件记忆架构：local MemFS v1 如何把磁盘上的记忆文件映射进模型当前可见的上下文窗口 |
-| [Hermes Agent](hermes/README.md) | 会话内外的记忆治理：启动时的内置记忆快照、运行中的 Skill 写入审批，以及任务结束后的知识审视闭环 |
-| [Mem0](mem0/README.md) | 外部记忆层：OSS 同步记忆写入流水线与多信号重排（rerank）如何划定召回候选边界 |
-| [LangGraph](langgraph/README.md) | 图编排状态持久化：同一 `thread` 下每次状态推进如何生成不可变 checkpoint 版本并支持时间旅行分支 |
-| [Browser Use](browser-use/README.md) | 视觉与 DOM 闭环：单次 `step` 内如何串联页面状态采样、模型动作生成、浏览器执行与历史压缩 |
-| [OpenClaw](openclaw/README.md) | 多租户网关路由：Gateway 收到显式 `sessionKey` 时，如何完成会话所有者解析、规范化会话坐标并对最终会话目标验创建/修改权 |
-| [GPT Researcher](gpt-researcher/README.md) | 混合检索汇流：Hybrid 模式下本地文档与网页搜索材料如何汇合，以及遇到空材料时的降级边界 |
-| [Qwen Code](qwen-code/README.md) | 工具规模膨胀治理：面对海量 MCP 与内置工具时，延迟工具（deferred tools）如何拆开 schema 按需发现与执行双路径 |
-| [Kimi Code](kimi-code/README.md) | 运行时方向盘：Agent 正忙于多步工具调用时，用户发来的 `steer` 缓冲如何在 `step` 边界安全注入当前 `turn` |
-| [MiMo Code](mimo-code/README.md) | 超长会话防失忆：异步落盘 `writer`、压缩水位线 `checkpoint watermark` 与崩溃后的上下文窗口重建 |
+| 工程切面 | 系统入口 | 解剖的核心机制与看点 |
+| --- | --- | --- |
+| 运行壳与并发池 | [Pi](pi/README.md) | `pi-ai`、`pi-agent-core`、`pi-coding-agent` 三包解耦，双队列插话（`steer` / `followUp`），以及 Extension 与 Skill 的执行边界 |
+| 运行壳与并发池 | [DSH / DeepSeek Harness](dsh/README.md) | 基于 Cordis 的插件化服务注入，有界并发工具池如何将「执行完成」与「按序提交结果」拆成两道关口 |
+| 权限与沙箱 | [Codex](codex/README.md) | Rust 核心 `exec_command` 的双层安全闸门：`ExecPolicy` 管批不批，`ToolOrchestrator` 与沙箱管关在哪个笼子里跑及撞墙后如何升权 |
+| 状态分层与极简 | [OpenCode](opencode/README.md) | 双层状态机设计：单次工具零件 `ToolPart`（`pending / running / completed / error`）与外层会话 `SessionStatus`（`busy / retry / idle`）如何解耦 |
+| 状态分层与极简 | [mini-SWE-agent](mini-swe-agent/README.md) | 极简主义骨架：纯 `messages` 列表驱动循环、格式错误喂回下一轮自纠，以及用输出哨兵触发 `role=exit` 停机契约 |
+| 事件流与界面 | [OpenHands](openhands/README.md) | SDK 事件流闭环：`ActionEvent` 如何跨过安全确认闸门，最终落定为模型可见的 `ObservationEvent` |
+| 事件流与界面 | [Browser Use](browser-use/README.md) | 视觉与 DOM 闭环：单次 `step` 内如何串联页面状态采样、模型动作生成、浏览器执行与历史压缩 |
+| 工具膨胀与插队 | [Qwen Code](qwen-code/README.md) | 工具规模膨胀治理：面对海量 MCP 与内置工具时，延迟工具（deferred tools）如何拆开 schema 按需发现与执行双路径 |
+| 工具膨胀与插队 | [Kimi Code](kimi-code/README.md) | 运行时方向盘：Agent 正忙于多步工具调用时，用户发来的 `steer` 缓冲如何在 `step` 边界安全注入当前 `turn` |
+| 工具膨胀与插队 | [MiMo Code](mimo-code/README.md) | 超长会话防失忆：异步落盘 `writer`、压缩水位线 `checkpoint watermark` 与崩溃后的上下文窗口重建 |
+| 记忆系统 | [Letta Code](letta/README.md) | 本地文件记忆架构：local MemFS v1 如何把磁盘上的记忆文件映射进模型当前可见的上下文窗口 |
+| 记忆系统 | [Hermes Agent](hermes/README.md) | 会话内外的记忆治理：启动时的内置记忆快照、运行中的 Skill 写入审批，以及任务结束后的知识审视闭环 |
+| 记忆系统 | [Mem0](mem0/README.md) | 外部记忆层：OSS 同步记忆写入流水线与多信号重排（rerank）如何划定召回候选边界 |
+| 图编排、网关与检索 | [LangGraph](langgraph/README.md) | 图编排状态持久化：同一 `thread` 下每次状态推进如何生成不可变 checkpoint 版本并支持时间旅行分支 |
+| 图编排、网关与检索 | [OpenClaw](openclaw/README.md) | 多租户网关路由：Gateway 收到显式 `sessionKey` 时，如何完成会话所有者解析、规范化会话坐标并对最终会话目标验创建/修改权 |
+| 图编排、网关与检索 | [GPT Researcher](gpt-researcher/README.md) | 混合检索汇流：Hybrid 模式下本地文档与网页搜索材料如何汇合，以及遇到空材料时的降级边界 |
 
 ## 阅读约定与扩展边界
 

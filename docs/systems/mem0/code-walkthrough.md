@@ -1,4 +1,4 @@
-# 代码导读：追踪 Mem0 的事实提炼落库与混合检索漏斗
+# Mem0 代码导读：追踪事实提炼落库与混合检索漏斗
 
 [返回 Mem0 剖面](README.md) · 固定源码版本 [`f8082a73`](https://github.com/mem0ai/mem0/tree/f8082a7345dadd9e042ebbc40b57b1498c8f6d63)
 

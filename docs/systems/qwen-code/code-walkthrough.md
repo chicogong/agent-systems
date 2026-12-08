@@ -1,4 +1,4 @@
-# 跟着 Qwen Code 看延迟工具怎样检索与脱壳执行
+# Qwen Code 代码导读：延迟工具怎样检索与脱壳执行
 
 [返回首页](README.md) · 固定源码 [`b9840886`](https://github.com/QwenLM/qwen-code/tree/b9840886b86c23f196482cc1ee55d59cbc74df87)
 

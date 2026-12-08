@@ -1,4 +1,4 @@
-# 沿一次 checkpoint 与 rebuild 走读 MiMo Code 源码
+# MiMo Code 代码导读：沿一次 checkpoint 与 rebuild 追踪源码
 
 [返回章节](README.md) · [来源台账](../../../sources/mimo-code.md)
 

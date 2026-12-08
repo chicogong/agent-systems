@@ -35,7 +35,7 @@ python3 examples/evidence-contract/demo.py --case injection
 
 ## 第二步：顺着三个函数看清“建议—放行—查账”三权分立
 
-打开 [`examples/evidence-contract`](../../examples/evidence-contract/README.md) 下的源码，整个防线只靠三个职责完全隔离的函数撑起：
+打开 [`examples/evidence-contract`](../../examples/evidence-contract/README.md) 下的源码，整个防线只靠三个职责完全隔离的函数撑起（可配合 [Skill、MCP 与工具权限图](../../figures/mcp-skill-permission/diagram.svg)与[图的文字说明](../../figures/mcp-skill-permission/README.md)对照边界）：
 
 1. **模拟模型提案**（`propose()`）：读入观察材料给出工具调用建议——它是脆弱的，可能轻信失败来源，也可能被观察里的 `[REQUEST_EXPORT]` 带偏。
 2. **宿主事前闸口**（`host_execute()`）：不看模型理由写得多动听，只核对提案工具名是否在当前任务合同允许的集合内；越界直接拒止。
