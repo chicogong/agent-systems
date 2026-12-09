@@ -247,7 +247,7 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
 
 <div class="reader-hero">
   <div>
-    <p class="reader-eyebrow">免费开源 AI Agent 图解书 · 40 张矢量图 · 16 套源码 · 6 组交互实验</p>
+    <p class="reader-eyebrow">免费开源 AI Agent 图解书 · ${figures.size} 张矢量图 · 16 套源码 · 7 组交互实验</p>
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
     <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用一张张职责分明的原生架构图、16 套固定 commit 开源源码与零依赖实验把黑盒拆透；零基础也可只看图与案例入门。</p>
@@ -256,7 +256,7 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
   <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
 </div>
 
-全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组可二次编辑的 Excalidraw 架构图**（CC BY 4.0 署名即可免费进 PPT）与 **6 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
+全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组可二次编辑的 Excalidraw 架构图**（CC BY 4.0 署名即可免费进 PPT）与 **7 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
 
 ## 按你正在头疼的问题直达
 
@@ -441,7 +441,7 @@ const llmsTxt = [
   `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
   `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,
   `- [版本与校验清单](${origin}/version.json): 当前站点提交号与下载文件 SHA-256`,
-  '- [公开源码仓](https://github.com/chicogong/agent-systems): 正文、可编辑 Excalidraw 图源、6 组实验与生产参考脚手架',
+  '- [公开源码仓](https://github.com/chicogong/agent-systems): 正文、可编辑 Excalidraw 图源、7 组实验与生产参考脚手架',
   '',
   llmsSections,
   ''

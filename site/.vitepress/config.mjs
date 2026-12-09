@@ -106,7 +106,7 @@ export default defineConfig({
       alternateName: 'Illustrated Agent Systems',
       url: `${siteUrl}/`,
       inLanguage: 'zh-CN',
-      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 40 组原创手绘 Excalidraw 矢量架构图与 6 组零依赖交互实验台。',
+      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 42 组原创手绘 Excalidraw 矢量架构图与 7 组零依赖交互实验台。',
       author: identity,
       publisher: { '@type': 'Organization', name: 'Aimake', url: 'https://aimake.cc' },
       isAccessibleForFree: true
