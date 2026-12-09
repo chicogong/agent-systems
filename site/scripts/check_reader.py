@@ -67,7 +67,7 @@ def check_reader(origin: str, output: Path, live: bool, channel: str | None) -> 
                 expect(search_input).not_to_be_visible()
                 expect(search_button).to_be_focused()
             expect(page.get_by_role("link", name="从一张图开始读 →")).to_be_visible()
-            expect(page.get_by_role("link", name="找到我的学习入口", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="零代码入门实践", exact=True)).to_be_visible()
             assert page.locator('.topic-card').count() == 3
             assert page.locator('meta[property="og:image"]').get_attribute("content").endswith('/assets/share/book.png')
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Overflow at {width}px"
@@ -75,7 +75,7 @@ def check_reader(origin: str, output: Path, live: bool, channel: str | None) -> 
                 assert image.evaluate("image => image.complete && image.naturalWidth > 0"), "Broken entry artwork"
             page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
             page.screenshot(path=str(output / f"reader-home-{width}.png"), full_page=False)
-            page.get_by_role("link", name="找到我的学习入口", exact=True).click()
+            page.get_by_role("link", name="零代码入门实践", exact=True).click()
             expect(page.get_by_role("heading", level=1)).to_contain_text("把所学用起来：学习、教学与工作中的 AI 实践")
             for audience in ("学生：", "老师：", "工具使用者：", "好奇与职业探索："):
                 expect(page.get_by_role("heading", level=3).filter(has_text=audience)).to_have_count(1)
