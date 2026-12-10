@@ -62,7 +62,7 @@ Antigravity 没有把这套 Harness 锁死在自家桌面 App 里，而是同步
 3. **标准 MCP 服务接入与插件生态**；
 4. **生命周期钩子与 WebSocket 遥测广播**，方便企业自己接审计台和实时监控面板。
 
-下一篇（[下一篇](./antigravity-artifacts-and-knowledge-work.md)），我们继续拆 Antigravity 最具启发性的另一半：**当多个 Agent 并行干完活之后，人类怎么低成本验收？以及它为什么能一行不动底层引擎，直接从写代码溢出到通用知识工作？**
+[下一篇](./antigravity-artifacts-and-knowledge-work.md)我们继续拆 Antigravity 最具启发性的另一半：**当多个 Agent 并行干完活之后，人类怎么低成本验收？以及它为什么能一行不动底层引擎，直接从写代码溢出到通用知识工作？**
 
 ## 一手来源台账
 

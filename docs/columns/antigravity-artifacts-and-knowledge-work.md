@@ -5,7 +5,7 @@
 
 ## 当 3 个 Agent 一小时吐出 2,000 行代码，人怎么审得过来？
 
-上一篇（[上一篇](./antigravity-parallel-orchestration.md)）讲了 Antigravity 如何用 Project、Git Worktree 和异步子代理把“产能”拉起来。但只要用过一阵子长程 Coding Agent 就会发现：**瓶颈很快会从“写得慢”转移到“审不动”。**
+[上一篇](./antigravity-parallel-orchestration.md)讲了 Antigravity 如何用 Project、Git Worktree 和异步子代理把“产能”拉起来。但只要用过一阵子长程 Coding Agent 就会发现：**瓶颈很快会从“写得慢”转移到“审不动”。**
 
 如果一个 Agent 跑了 40 分钟，在聊天框里刷了 200 条 `read_file` 和 `run_command` 日志，最后告诉你“搞定了”，人类根本不可能把 200 条工具调用翻一遍。Antigravity 下半场的三个核心设计，解决的正是“高自主权之下的信任与验收”问题。
 
@@ -47,7 +47,7 @@ Antigravity 在 [Verification and guardrails 文档](https://antigravity.google/
 
 这恰恰印证了我们主书第一部分反复强调的观点：**好的 Agent 系统底层是一套通用的文件、工具、记忆与护栏运行时；“写代码”只是第一个把这套闭环打磨成熟的垂直场景。** 只要把领域特有的交互噪音（比如 Git 分支、命令行规则）收进可切换的外壳层，同一套 Harness 就能直接服务所有知识工作。
 
-下一篇（[下一篇](./claude-code-guardrails-and-memory.md)），我们把镜头切向另一条同样极具代表性的路线：Anthropic 如何围绕 Claude Code 与 Managed Agents 设计确定性护栏、Fork 缓存经济学，以及 2026 年 11 月新提出的“离线做梦记忆”。
+[下一篇](./claude-code-guardrails-and-memory.md)我们把镜头切向另一条同样极具代表性的路线：Anthropic 如何围绕 Claude Code 与 Managed Agents 设计确定性护栏、Fork 缓存经济学，以及 2026 年 11 月新提出的“离线做梦记忆”。
 
 ## 一手来源台账
 
