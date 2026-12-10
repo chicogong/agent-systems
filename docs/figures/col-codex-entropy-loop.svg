@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #475569; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .txt { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #334155; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+    </style>
+    <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" rx="16" class="bg"/>
+  <text x="40" y="44" class="title">OpenAI Codex Harness：仓库真相源、机械护栏与后台熵减闭环</text>
+  <text x="40" y="68" class="subtitle">图解 Agent 系统 · 前沿专栏 ｜ 当代码生成几乎免费，核心工程转移到“约束与清理代码生成器的宿主系统”</text>
+
+  <!-- Top Row: 3 Pillars -->
+  <!-- Pillar 1 -->
+  <rect x="40" y="102" width="276" height="194" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="58" y="130" class="h2">1. 仓库即真相源</text>
+  <text x="58" y="156" class="txt">• 百行 AGENTS.md 当索引地图</text>
+  <text x="58" y="180" class="txt">• 设计与执行计划全部进 docs/</text>
+  <text x="58" y="204" class="txt">• CI 自动检查文档链接与时效</text>
+  <text x="58" y="228" class="txt">• 消除口头约定与 Slack 孤岛</text>
+  <rect x="58" y="248" width="240" height="28" rx="6" fill="#e0e7ff"/>
+  <text x="68" y="266" class="mono" fill="#3730a3">上下文够不到的知识 = 不存在</text>
+
+  <!-- Pillar 2 -->
+  <rect x="342" y="102" width="276" height="194" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="360" y="130" class="h2">2. 机械护栏与自证闭环</text>
+  <text x="360" y="156" class="txt">• 强制单向分层：Types → UI</text>
+  <text x="360" y="180" class="txt">• 自定义 Linter 报错自带修复指引</text>
+  <text x="360" y="204" class="txt">• 每 Worktree 配临时 LogQL/PromQL</text>
+  <text x="360" y="228" class="txt">• 接入 CDP 抓 DOM 与页面截图</text>
+  <rect x="360" y="248" width="240" height="28" rx="6" fill="#ffedd5"/>
+  <text x="370" y="266" class="mono" fill="#9a3412">报错信息本身就是精准修复上下文</text>
+
+  <!-- Pillar 3 -->
+  <rect x="644" y="102" width="276" height="194" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="662" y="130" class="h2">3. 后台熵减（垃圾回收）</text>
+  <text x="662" y="156" class="txt">• 将工程品味沉淀为“黄金原则”</text>
+  <text x="662" y="180" class="txt">• 后台 Codex 持续扫描漂移与死码</text>
+  <text x="662" y="204" class="txt">• 自动提交极小粒度的重构 PR</text>
+  <text x="662" y="228" class="txt">• 人类 &lt; 1 分钟审完，替代周五清理</text>
+  <rect x="662" y="248" width="240" height="28" rx="6" fill="#dcfce7"/>
+  <text x="672" y="266" class="mono" fill="#166534">把“大扫除”变成持续后台 GC</text>
+
+  <line x1="316" y1="198" x2="340" y2="198" stroke="#475569" stroke-width="1.8" marker-end="url(#ac)"/>
+  <line x1="618" y1="198" x2="642" y2="198" stroke="#475569" stroke-width="1.8" marker-end="url(#ac)"/>
+
+  <!-- Bottom: Open Harness 3 Integration Layers -->
+  <rect x="40" y="330" width="880" height="154" rx="14" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="60" y="360" class="h2">开源 Codex Harness 的三层接入协议（不止聊天框）</text>
+
+  <rect x="60" y="378" width="260" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="76" y="402" class="mono" fill="#0f172a">codex exec（命令行 / CI）</text>
+  <text x="76" y="424" class="txt">用于脚本、CI 与一次性后台任务</text>
+  <text x="76" y="446" class="txt">跑完受控闭环返回结构化输出</text>
+
+  <rect x="350" y="378" width="260" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="366" y="402" class="mono" fill="#0f172a">Codex SDK（程序嵌入）</text>
+  <text x="366" y="424" class="txt">面向应用代码提供标准编程接口</text>
+  <text x="366" y="446" class="txt">支持启动、恢复与流式订阅事件</text>
+
+  <rect x="640" y="378" width="260" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="656" y="402" class="mono" fill="#0f172a">Codex app-server（产品底座）</text>
+  <text x="656" y="424" class="txt">通过客户端协议嵌入自有看板/审批流</text>
+  <text x="656" y="446" class="txt">保留自有 UI，托管循环与沙箱</text>
+</svg>

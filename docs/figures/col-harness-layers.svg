@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #475569; }
+      .layer-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .layer-desc { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12.5px; fill: #334155; }
+      .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+      .zone-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 14px; font-weight: 700; }
+      .zone-item { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #334155; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="16" class="bg"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">Agent = Model + Harness：四层架构与「概率 vs 确定性」边界</text>
+  <text x="40" y="68" class="subtitle">图解 Agent 系统 · 前沿专栏 ｜ 强模型时代的核心原则：给弱能力搭脚手架，给强模型拆牢笼，永远留住确定性护栏</text>
+
+  <!-- Left 4 Layers -->
+  <!-- Layer 4: Orchestrator -->
+  <rect x="40" y="96" width="560" height="84" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="60" y="124" class="layer-title">L4 · Orchestrator（编排层）</text>
+  <text x="60" y="148" class="layer-desc">任务拆解、多 Agent 并行调度（Subagent / Fork / Worktree）、状态回收与合并</text>
+  <text x="60" y="168" class="tag" fill="#4338ca">Antigravity Swarm / Projects · Claude Agent Teams · Codex Merge Queue</text>
+
+  <!-- Layer 3: Harness -->
+  <rect x="40" y="200" width="560" height="104" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="60" y="228" class="layer-title">L3 · Harness（马具 / 宿主运行时）</text>
+  <text x="60" y="252" class="layer-desc">事件循环、工具执行、会话状态与 KV Cache 稳定性、沙箱与审批门禁、外部验收闭环</text>
+  <text x="60" y="274" class="layer-desc">核心职责：把“概率意图”转化为“可回滚、可审计、可验证”的确定性工程动作</text>
+  <text x="60" y="294" class="tag" fill="#c2410c">Hooks (Pre/Post/Stop) · Sandbox · Linter / Tests / Browser · Checkpoints</text>
+
+  <!-- Layer 2: Scaffolding -->
+  <rect x="40" y="324" width="560" height="84" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="60" y="352" class="layer-title">L2 · Scaffolding（脚手架 / 行为定义层）</text>
+  <text x="60" y="376" class="layer-desc">塑造模型如何看待仓库与工具：系统提示词、百行地图式规则、可按需加载的技能手册</text>
+  <text x="60" y="396" class="tag" fill="#0e7490">AGENTS.md / CLAUDE.md · SKILL.md · Tool Schemas · Context Assembly</text>
+
+  <!-- Layer 1: Model -->
+  <rect x="40" y="428" width="560" height="76" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <text x="60" y="456" class="layer-title">L1 · Model（基础模型 / 无状态大脑）</text>
+  <text x="60" y="480" class="layer-desc">负责推理、规划与提出工具调用意图；本身无跨轮记忆，不直接触碰文件系统或外部环境</text>
+
+  <!-- Vertical flow arrows between layers -->
+  <line x1="320" y1="180" x2="320" y2="198" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320" y1="304" x2="320" y2="322" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="320" y1="408" x2="320" y2="426" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Right Side: Two Domains -->
+  <!-- Probabilistic Domain -->
+  <rect x="636" y="96" width="284" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="656" y="126" class="zone-title" fill="#1d4ed8">概率决策域（建议与引导）</text>
+  <text x="656" y="152" class="zone-item">• 由模型阅读并自行判断如何执行</text>
+  <text x="656" y="176" class="zone-item">• 包含：Prompt、AGENTS.md、Skill</text>
+  <text x="656" y="200" class="zone-item">• 特点：灵活、适合表达偏好与流程</text>
+  <text x="656" y="224" class="zone-item">• 风险：长会话会遗忘，无法保证零例外</text>
+  <rect x="656" y="242" width="244" height="28" rx="6" fill="#dbeafe"/>
+  <text x="668" y="260" class="tag" fill="#1e40af">原则：随模型变强持续做减法，防牢笼</text>
+
+  <!-- Deterministic Domain -->
+  <rect x="636" y="304" width="284" height="200" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="656" y="334" class="zone-title" fill="#c2410c">确定性执行域（红线与验收）</text>
+  <text x="656" y="360" class="zone-item">• 由宿主代码强制执行，不看模型意愿</text>
+  <text x="656" y="384" class="zone-item">• 含沙箱、Hook、审批门禁、Worktree</text>
+  <text x="656" y="408" class="zone-item">• 含编译器、单测、Linter、浏览器验收</text>
+  <text x="656" y="432" class="zone-item">• 特点：可审计、可回滚、可阻断幻觉</text>
+  <rect x="656" y="454" width="244" height="28" rx="6" fill="#ffedd5"/>
+  <text x="668" y="472" class="tag" fill="#9a3412">原则：凡不能出例外的规则一律沉到底</text>
+
+  <!-- Connectors to right boxes -->
+  <path d="M 600 366 L 618 366 L 618 190 L 634 190" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <path d="M 600 252 L 624 252 L 624 404 L 634 404" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>
