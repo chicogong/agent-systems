@@ -2,7 +2,11 @@
 
 如果你已经读过《图解 Agent 系统》的主体章节，不需要重翻整本目录。这里按时间倒序记录每次实质性更新，方便你按需点读。
 
-## 2026 年 12 月：上线「前沿专栏」首发辑（6 篇正文 + 6 张架构图）
+## 2026 年 12 月 10 日：新增「Agent Skills 开放标准与供应链安全」专栏
+
+- **核心范式新篇**：[为什么全行业从“造 Agent”转向“写 Skill”？开放标准、渐进式披露与供应链攻防](./columns/agent-skills-standard-and-security.md) — 结合 OpenAI 12 月 11 日正式退役 Custom GPTs 转向 Skills/Plugins、Anthropic 向 Linux 基金会 AAIF 捐赠标准，拆解三级渐进式披露、MCP/Skill/Subagent 分工边界，以及 Snyk ToxicSkills 与 AIR Security TrojanPony 真实攻击链与四层工程防线。
+
+## 2026 年 12 月 9 日：上线「前沿专栏」首发辑（6 篇正文 + 6 张架构图）
 
 本次更新正式推出独立专栏，采用永久语义 URL，系统拆解 2026 年下半年工业界从 Agent Loop 转向 **Harness Engineering（宿主工程）** 的三大一线体系（Claude Code `v2.1.340`、Google Antigravity `v2.37+`、OpenAI Codex）：
 

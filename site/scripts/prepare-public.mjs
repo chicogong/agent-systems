@@ -66,6 +66,7 @@ groups.push(columnsGroup)
 for (const source of [
   'docs/columns/README.md',
   'docs/columns/model-plus-harness.md',
+  'docs/columns/agent-skills-standard-and-security.md',
   'docs/columns/antigravity-parallel-orchestration.md',
   'docs/columns/antigravity-artifacts-and-knowledge-work.md',
   'docs/columns/claude-code-guardrails-and-memory.md',

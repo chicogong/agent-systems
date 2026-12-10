@@ -10,11 +10,13 @@
 - **专栏是动态内参**：采用**永久语义 URL**（不带易变序号），每篇标注发布日期与版本锚点，专注讲清楚一线系统“怎么设计的、为什么这么设计、放弃了什么权衡”。
 - **双向联动，自然晋升**：专栏遇到 KV Cache、沙箱、委派等基础概念时一键回链主书；某个前沿设计在半年到一年后若被行业收敛为共识，再抽离产品名并入主书第一部分。
 
-## 首发连载目录（2026 年 12 月辑 · 6 篇正文 + 6 张架构图）
+## 首发连载目录（2026 年 12 月辑 · 7 篇正文 + 7 张架构图）
 
 ### 一、核心范式专题
 - [Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？](./model-plus-harness.md)
   厘清四层架构边界，正面回应“强模型时代 Harness 会不会变成牢笼”，并横向对照三大顶级系统的设计哲学。
+- [为什么全行业从“造 Agent”转向“写 Skill”？开放标准、渐进式披露与供应链攻防](./agent-skills-standard-and-security.md)
+  结合 OpenAI 12 月 11 日退役 Custom GPTs 与 Anthropic 向 AAIF 捐赠标准，拆解三级渐进式披露、MCP/Skill/Subagent 边界，以及 ToxicSkills 与 TrojanPony 暴露的供应链防线。
 
 ### 二、前沿系统拆解（2026 三大 Harness 全景）
 - [拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排](./antigravity-parallel-orchestration.md)
