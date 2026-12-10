@@ -564,6 +564,21 @@ body {
   background: var(--vp-code-block-bg);
 }
 
+.vp-doc div[class*='language-'] > button.copy {
+  opacity: 0.72;
+  transition: opacity .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+.vp-doc div[class*='language-'] > button.copy:hover,
+.vp-doc div[class*='language-'] > button.copy:focus-visible,
+.vp-doc div[class*='language-'] > button.copy.copied {
+  opacity: 1;
+}
+
+.vp-doc div[class*='language-'] > span.lang {
+  right: 58px;
+}
+
 .vp-doc table {
   display: table;
   width: 100%;
