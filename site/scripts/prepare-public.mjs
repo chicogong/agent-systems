@@ -61,6 +61,18 @@ const bookTitles = new Map(await Promise.all(bookPaths.map(async ({ source }) =>
   return [source, plainLabel(title)]
 })))
 const bookPosition = new Map(bookPaths.map(({ source, group }, index) => [source, { index, group }]))
+const columnsGroup = { text: '前沿专栏 · 架构演进', items: [] }
+groups.push(columnsGroup)
+for (const source of [
+  'docs/columns/README.md',
+  'docs/columns/model-plus-harness.md',
+  'docs/columns/antigravity-parallel-orchestration.md',
+  'docs/columns/antigravity-artifacts-and-knowledge-work.md',
+  'docs/columns/claude-code-guardrails-and-memory.md',
+  'docs/columns/codex-open-harness-and-entropy.md',
+  'docs/columns/agentic-dev-harness-playbook.md',
+  'docs/whats-new.md'
+]) if (!bookPosition.has(source)) paths.push({ source, group: columnsGroup })
 const supplements = { text: '阅读索引与来源说明', items: [] }
 groups.push(supplements)
 for (const source of [
@@ -438,6 +450,8 @@ const llmsTxt = [
   '## 核心入口',
   '',
   `- [在线阅读首页](${origin}/): 全书导读、学习入口与按书序排列的完整目录`,
+  `- [前沿专栏：架构演进](${origin}/columns): 追踪 2026 年 Model + Harness、Antigravity、Claude Code 与 Codex 架构设计演进`,
+  `- [更新雷达（What's New）](${origin}/whats-new): 老读者增量阅读清单与最新架构变化索引`,
   `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
   `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,
   `- [版本与校验清单](${origin}/version.json): 当前站点提交号与下载文件 SHA-256`,

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #475569; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #334155; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" class="bg"/>
+  <text x="40" y="44" class="title">Claude Code 三种派发模式：上下文隔离、KV Cache 与成本权衡</text>
+  <text x="40" y="68" class="subtitle">图解 Agent 系统 · 前沿专栏 ｜ 谁持有计划谁就持有一个上下文窗口，而上下文窗口就是你真正付钱的东西</text>
+
+  <!-- Column 1: Fresh Subagent -->
+  <rect x="40" y="100" width="280" height="384" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="40" y="100" width="280" height="52" rx="14" fill="#ccfbf1"/>
+  <rect x="40" y="138" width="280" height="14" fill="#ccfbf1"/>
+  <text x="60" y="131" class="card-title">1. 新鲜 Subagent（默认）</text>
+
+  <rect x="60" y="168" width="112" height="24" rx="12" fill="#0f766e"/>
+  <text x="74" y="184" class="badge" fill="#ffffff">成本：低（隔离）</text>
+
+  <text x="60" y="218" class="label">上下文机制</text>
+  <text x="60" y="238" class="body">• 全新空白上下文窗口，不带主历史</text>
+  <text x="60" y="258" class="body">• 40 次读文件与 300 行日志留在子窗口</text>
+  <text x="60" y="278" class="body">• 仅把浓缩后的最终摘要返回主会话</text>
+
+  <text x="60" y="314" class="label">核心价值</text>
+  <text x="60" y="334" class="body">• 防止主窗口 200K 被探索噪音淹没</text>
+  <text x="60" y="354" class="body">• 支持 worktree 隔离并行改码</text>
+
+  <rect x="60" y="384" width="240" height="78" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="72" y="406" class="label" fill="#115e59">最佳适用场景</text>
+  <text x="72" y="426" class="body">大范围代码搜索（Explore）与调研</text>
+  <text x="72" y="446" class="body">（Plan）、独立批量改造（/batch）</text>
+
+  <!-- Column 2: Fork Mode -->
+  <rect x="340" y="100" width="280" height="384" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="340" y="100" width="280" height="52" rx="14" fill="#dbeafe"/>
+  <rect x="340" y="138" width="280" height="14" fill="#dbeafe"/>
+  <text x="360" y="131" class="card-title">2. Fork 模式（共享缓存）</text>
+
+  <rect x="360" y="168" width="136" height="24" rx="12" fill="#1d4ed8"/>
+  <text x="372" y="184" class="badge" fill="#ffffff">成本：极省（吃缓存）</text>
+
+  <text x="360" y="218" class="label">上下文机制</text>
+  <text x="360" y="238" class="body">• 完整继承主会话系统提示、工具与历史</text>
+  <text x="360" y="258" class="body">• 共享主会话 Prompt Cache（高命中）</text>
+  <text x="360" y="278" class="body">• 避免子代理从头重复读一遍相同文件</text>
+
+  <text x="360" y="314" class="label">核心约束</text>
+  <text x="360" y="334" class="body">• Fork 出的分支不能再次嵌套 Fork</text>
+  <text x="360" y="354" class="body">• 适合沿用当前上下文的派生小任务</text>
+
+  <rect x="360" y="384" width="240" height="78" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="372" y="406" class="label" fill="#1e40af">最佳适用场景</text>
+  <text x="372" y="426" class="body">刚改完核心解析器，顺手派 /subtask</text>
+  <text x="372" y="446" class="body">基于刚才的改动上下文直接补单测</text>
+
+  <!-- Column 3: Agent Teams -->
+  <rect x="640" y="100" width="280" height="384" rx="14" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="640" y="100" width="280" height="52" rx="14" fill="#ffedd5"/>
+  <rect x="640" y="138" width="280" height="14" fill="#ffedd5"/>
+  <text x="660" y="131" class="card-title">3. Agent Teams（多角色协同）</text>
+
+  <rect x="660" y="168" width="162" height="24" rx="12" fill="#c2410c"/>
+  <text x="672" y="184" class="badge" fill="#ffffff">成本：高（约 7x Token）</text>
+
+  <text x="660" y="218" class="label">上下文机制</text>
+  <text x="660" y="238" class="body">• 多个专职 Agent 各自维护独立长上下文</text>
+  <text x="660" y="258" class="body">• 角色间持续同步计划、接口与测试反馈</text>
+  <text x="660" y="278" class="body">• 5 分钟缓存窗口与多轮通信放大 Token</text>
+
+  <text x="660" y="314" class="label">安全边界</text>
+  <text x="660" y="334" class="body">• 队友不能替人类批准高危操作</text>
+  <text x="660" y="354" class="body">• 需配合 Hook 与人类检查点审 Diff</text>
+
+  <rect x="660" y="384" width="240" height="78" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="672" y="406" class="label" fill="#9a3412">最佳适用场景</text>
+  <text x="672" y="426" class="body">需要前后端 + 测试 + 安全多线并行</text>
+  <text x="672" y="446" class="body">的大型重构；日常小任务应克制使用</text>
+</svg>

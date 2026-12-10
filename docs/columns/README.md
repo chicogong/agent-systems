@@ -1,0 +1,33 @@
+# 前沿专栏：架构演进与工程实战
+
+《图解 Agent 系统》的主书部分只沉淀两类内容：半衰期长的底层机制，以及有固定版本可核验的开源源码剖面。这样做的好处是体系稳定，但现实里的工业界 Agent 几乎按周在演进。
+
+开设这个独立专栏，是为了解决一个很实际的问题：**书一直在变，但读者不可能为了追几个新特性把 70 章重读一遍。**
+
+## 专栏和主书怎么分工
+
+- **主书是案头教材**：按机制和经典开源实现组织，目录与编号长期稳定。
+- **专栏是动态内参**：采用**永久语义 URL**（不带易变序号），每篇标注发布日期与版本锚点，专注讲清楚一线系统“怎么设计的、为什么这么设计、放弃了什么权衡”。
+- **双向联动，自然晋升**：专栏遇到 KV Cache、沙箱、委派等基础概念时一键回链主书；某个前沿设计在半年到一年后若被行业收敛为共识，再抽离产品名并入主书第一部分。
+
+## 首发连载目录（2026 年 12 月辑 · 6 篇正文 + 6 张架构图）
+
+### 一、核心范式专题
+- [Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？](./model-plus-harness.md)
+  厘清四层架构边界，正面回应“强模型时代 Harness 会不会变成牢笼”，并横向对照三大顶级系统的设计哲学。
+
+### 二、前沿系统拆解（2026 三大 Harness 全景）
+- [拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排](./antigravity-parallel-orchestration.md)
+  为什么从单仓库升级为多目录 Project？为什么把 Git Worktree、异步后台子代理和 `/btw` 只读侧边线程做成一等公民？
+- [拆解 Google Antigravity（下）：Visual Artifacts、异构模型复核与 Knowledge Work](./antigravity-artifacts-and-knowledge-work.md)
+  长程任务真正的卡点是人类验收成本。看 Antigravity 如何用结构化产物、隔离浏览器实跑和异构 `@verifier` 闭环验收，并换壳不换芯扩展到非研发工作。
+- [拆解 Claude Code 与 Managed Agents：确定性护栏、Fork 缓存与“做梦”记忆](./claude-code-guardrails-and-memory.md)
+  区分非确定性建议与确定性 Hook 护栏，算清 Subagent、Fork 与 Agent Teams（约 7 倍成本）的经济账，并拆解离线 Dreaming 记忆。
+- [拆解 OpenAI Codex Harness：开放 `app-server` 协议、临时可观测栈与后台熵减 Agent](./codex-open-harness-and-entropy.md)
+  复盘百万行零手写代码实验：百行地图式 `AGENTS.md`、报错自带修复指引的 Linter、三层开源接入协议与后台垃圾回收 Agent。
+
+### 三、实战提效手册
+- [把 Coding Agent 用出 5 倍效率：给开发者的 Harness 工程实战手册](./agentic-dev-harness-playbook.md)
+  直接可抄的百行 `AGENTS.md` 地图、最小确定性 Hook 配置、上下文隔离决策表，以及随着模型变强“现在可以停止做的 5 件事”。
+
+想快速看最近新增了什么、主书哪些章节挂了新延伸，可以直接看 [更新雷达（What's New）](../whats-new.md)。
