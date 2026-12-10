@@ -76,7 +76,7 @@ export default defineConfig({
     const pathname = pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
     const canonical = `${siteUrl}/${pathname}`
     const isHome = pathname === ''
-    const isArticle = !isHome && !new Set(['feedback', 'pdf', 'downloads', 'trial', 'concepts', 'systems', 'comparisons', 'sources']).has(pathname)
+    const isArticle = !isHome && !new Set(['feedback', 'pdf', 'downloads', 'trial', 'concepts', 'systems', 'comparisons', 'sources', 'columns', 'whats-new']).has(pathname)
     const title = plainLabel(pageData.title) || '图解 Agent 系统'
     pageData.title = title
     const socialTitle = pageData.frontmatter.socialTitle || title
@@ -143,6 +143,7 @@ export default defineConfig({
       { text: '机制', link: '/concepts/agent-loop' },
       { text: '项目', link: '/systems' },
       { text: '对照', link: '/comparisons/loop-and-stop' },
+      { text: '前沿专栏', link: '/columns' },
       { text: '离线阅读', link: '/downloads' },
       { text: '试读', link: '/trial' },
       { text: '反馈', link: '/feedback' }

@@ -1,24 +1,3 @@
----
-title: Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？
-slug: model-plus-harness
-order: 1
-description: 厘清 Model、Scaffolding、Harness、Orchestrator 四层边界，正面讨论强模型时代的“牢笼效应”，并横向对照 Claude Code、Google Antigravity 与 OpenAI Codex 的设计哲学。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: Claude Code v2.1.340 · Google Antigravity v2.37+ · OpenAI Codex 2026
-series: core-paradigms
-tags:
-  - Harness Engineering
-  - Model + Harness
-  - Agent 架构
-  - 工程权衡
-reading_time: 10 分钟
-related_book_chapters:
-  - 第一部分：模型、Harness、CLI、Skill 与 MCP：一项任务里的分工
-  - 第一部分：前缀缓存（KV Cache）与上下文经济学
-  - 第一部分：观察、测试与评测
----
-
 # Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？
 
 > **版本锚点**：2026-12-09（覆盖 Claude Code `v2.1.340`、Google Antigravity `v2.37+`、OpenAI Codex 2026）
@@ -38,7 +17,7 @@ related_book_chapters:
 
 日常讨论里，大家常把提示词、工具封装、运行时和编排器全塞进“框架”两个字里。参考 [Hugging Face Agent 术语规范](https://huggingface.co/blog/agent-glossary) 与 [Google Antigravity Harness 工程指南](https://codelabs.developers.google.com/harness-engineering-antigravity)，实际落地时把系统拆成四层最不容易乱：
 
-![Model、Scaffolding、Harness 与 Orchestrator 四层边界图](../figures/col-harness-layers.svg)
+![Model、Scaffolding、Harness 与 Orchestrator 四层边界图](../../figures/col-harness-layers/diagram.svg)
 
 1. **Model（模型 / 大脑）**：无状态推理引擎。它能输出“我想调某个工具”的意图，但本身没有跨轮记忆，也碰不到真实文件系统。
 2. **Scaffolding（脚手架 / 行为定义层）**：决定模型怎么看世界、怎么组织输入输出的配置层，包括系统提示词、工具描述、仓库规则文件（`AGENTS.md`、`CLAUDE.md`）和 Skill 说明书。

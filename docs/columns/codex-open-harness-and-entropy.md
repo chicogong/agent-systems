@@ -1,25 +1,3 @@
----
-title: 拆解 OpenAI Codex Harness：开放 app-server 协议、临时可观测栈与后台熵减 Agent
-slug: codex-open-harness-and-entropy
-order: 5
-description: 复盘 OpenAI 五个月零手写百万行代码的 Harness 工程实践，拆解百行地图式 AGENTS.md、自带修复指引的自定义 Linter、Codex app-server 开放协议与后台熵减机制。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: OpenAI Codex CLI / SDK / app-server (2026-02 至 2026-08)
-series: frontier-teardowns
-tags:
-  - OpenAI Codex
-  - Harness Engineering
-  - app-server
-  - 熵减工程
-  - Agent 架构
-reading_time: 10 分钟
-related_book_chapters:
-  - 第二部分：Codex：把「批不批」与「关在哪个笼子里跑」彻底拆开
-  - 第二部分：跟着 Codex 代码走一次 exec_command：从策略判准到沙箱升权重试
-  - 第四部分：Claude Code 与 Codex：同一修复任务如何执行与受控？
----
-
 # 拆解 OpenAI Codex Harness：开放 `app-server` 协议、临时可观测栈与后台熵减 Agent
 
 > **版本锚点**：2026-12-09（基于 OpenAI 2026 年 2 月 Harness Engineering 复盘与 8 月 Codex Platform 开放架构文档）
@@ -31,7 +9,7 @@ related_book_chapters:
 
 很多人只记住了“10 倍提速”，却漏掉了这篇复盘真正硬核的结论：**当代码生成几乎免费后，工程瓶颈并没有消失，而是全部转移到了“约束代码生成器的宿主系统”上。** 团队工程师绝大部分时间不再写业务代码，而是在修仓库的导航地图、机械约束和自动清理管道。
 
-![OpenAI Codex 开放 Harness 与后台熵减闭环图](../figures/col-codex-entropy-loop.svg)
+![OpenAI Codex 开放 Harness 与后台熵减闭环图](../../figures/col-codex-entropy-loop/diagram.svg)
 
 ## 设计一：把仓库本身建造成“对 Agent 可读的唯一真相源”
 

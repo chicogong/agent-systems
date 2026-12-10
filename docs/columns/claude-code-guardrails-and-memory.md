@@ -1,26 +1,3 @@
----
-title: 拆解 Claude Code 与 Managed Agents：确定性护栏、Fork 缓存与“做梦”记忆
-slug: claude-code-guardrails-and-memory
-order: 4
-description: 解析 Anthropic 2026 年底最新架构：非确定性指令与确定性 Hook 护栏分轨、Subagent/Fork/Agent Teams 的 7 倍成本真相、Managed Agents 脑手解耦与离线 Dreaming 记忆机制。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: Claude Code v2.1.340 · Claude Managed Agents · Agent Memory (Nov 2026)
-series: frontier-teardowns
-tags:
-  - Claude Code
-  - Managed Agents
-  - Hooks
-  - KV Cache
-  - Agent Memory
-reading_time: 11 分钟
-related_book_chapters:
-  - 第一部分：前缀缓存（KV Cache）与上下文经济学：为什么乱改提示词会让账单暴涨十倍
-  - 第一部分：扩展能力的四个层次：从提示词约定到宿主代码钩子
-  - 第三部分：Letta Code / Hermes / Mem0
-  - 第四部分：Claude Code 与 Codex：同一修复任务如何执行与受控？
----
-
 # 拆解 Claude Code 与 Managed Agents：确定性护栏、Fork 缓存与“做梦”记忆
 
 > **版本锚点**：2026-12-09（基于 Claude Code 截至 `v2.1.340` 更新日志、2026-12-08 官方最佳实践、2026-11-06 记忆架构博文及 Managed Agents 论文）
@@ -56,7 +33,7 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 
 多 Agent 听起来很酷，但真实工程里第一笔要算的账是**上下文污染和 Token 费用**。Claude Code 目前提供了三种派发模式，背后的设计权衡非常微妙（[Claude Code Subagents 拆解](https://www.joinleland.com/library/a/claude-subagents)、[Subagents vs Agent Teams 成本分析](https://medium.com/@automation.labs/claude-code-subagents-vs-agent-teams-vs-workflows-one-costs-7x-912f547d8bb7)）：
 
-![Claude Code 三种派发模式的上下文与成本对比图](../figures/col-claude-dispatch-cost.svg)
+![Claude Code 三种派发模式的上下文与成本对比图](../../figures/col-claude-dispatch-cost/diagram.svg)
 
 1. **新鲜 Subagent（默认模式，如内置的 `Explore`、`Plan`）**：
    - **核心目的不是并行，而是上下文隔离**。主会话 200K 窗口填到三分之二时，推理质量往往会肉眼可见地下降。把“找所有调用方、翻 40 个文件、看 300 行测试报错”交给独立子代理，中间噪音全留在子窗口里，最后只把一段干净摘要交回主会话。
@@ -96,7 +73,7 @@ Anthropic 给出的解法是借鉴 Letta 与 UC Berkeley 的 sleep-time compute 
 - 在约 35 万个文件的 Stainless 代码库上，“Claude 自己维护的知识 Wiki + 搜索”达到 **61%** 评分标准（纯搜索只有 53%），而且**每个问题平均省下约 20,000 个 Token**。
 - 在《宝可梦》长程实验里，堆了 413 个杂乱文件的记忆目录反而把 Agent 卡死了，而整理精简成 9 个文件的目录一口气拿下了 4 枚徽章。
 
-> **与主书第三部分联动**：如果你读过主书第三部分的 **Letta Code（分层记忆文件系统 MemFS）**、**Hermes（后台复盘沉淀排障经验）** 和 **Mem0（外挂事实提炼层）**，就会发现 Anthropic 这篇论文等于是从一线大模型厂商的视角，正式确认了**“文件系统 + 离线整理编译”正在取代“无脑塞向量库”**成为长程 Agent 记忆的主流方向。
+> **与主书第三部分联动**：如果你读过主书第三部分的 **Letta Code（分层记忆文件系统 MemFS）**、**Hermes（后台复盘沉淀排障经验）** 和 **Mem0（外挂事实提炼层）**，就会发现 Anthropic 这篇论文等于是从一线大模型厂商的视角，正式确认了「文件系统 + 离线整理编译」正在取代「无脑塞向量库」，成为长程 Agent 记忆的主流方向。
 
 下一篇（[《拆解 OpenAI Codex Harness》](./codex-open-harness-and-entropy.md)），我们把 2026 三大顶级 Harness 的最后一块拼图补齐：看 OpenAI 如何把仓库本身建造成可读系统，并用后台熵减 Agent 替代每周五的人工大扫除。
 

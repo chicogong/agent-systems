@@ -1,10 +1,3 @@
----
-title: 前沿专栏：架构演进与工程实战
-slug: columns-index
-description: 持续追踪 Claude Code、Google Antigravity、OpenAI Codex 等一线 Agent 系统的最新架构设计、权衡取舍与开发提效实践。
-updated_at: 2026-12-09
----
-
 # 前沿专栏：架构演进与工程实战
 
 《图解 Agent 系统》的主书部分只沉淀两类内容：半衰期长的底层机制，以及有固定版本可核验的开源源码剖面。这样做的好处是体系稳定，但现实里的工业界 Agent 几乎按周在演进。

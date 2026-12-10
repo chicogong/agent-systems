@@ -1,24 +1,3 @@
----
-title: 拆解 Google Antigravity（下）：Visual Artifacts、异构模型复核与 Knowledge Work
-slug: antigravity-artifacts-and-knowledge-work
-order: 3
-description: 当多个 Agent 并行产码，真正的瓶颈变成人类验收成本。解析 Antigravity 的 Visual Artifacts 异步验收、/browser 隔离实跑、异构模型 @verifier 与 Knowledge Work 换壳不换芯设计。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: Google Antigravity v2.30–v2.39+
-series: frontier-teardowns
-tags:
-  - Google Antigravity
-  - Visual Artifacts
-  - 验收闭环
-  - Knowledge Work
-reading_time: 9 分钟
-related_book_chapters:
-  - 第四部分：Agent 说“完成”时，哪些证据够用？
-  - 第二部分：Computer Use 与 Browser Use：在异步变化的屏幕上闭环操作
-  - 第一部分：观察、测试与评测：别信“已完成”，要看全链路证据
----
-
 # 拆解 Google Antigravity（下）：Visual Artifacts、异构模型复核与 Knowledge Work
 
 > **版本锚点**：2026-12-09（覆盖 Google Antigravity Artifacts、验证与护栏文档及 `v2.30+` Knowledge Work 界面）
@@ -30,7 +9,7 @@ related_book_chapters:
 
 如果一个 Agent 跑了 40 分钟，在聊天框里刷了 200 条 `read_file` 和 `run_command` 日志，最后告诉你“搞定了”，人类根本不可能把 200 条工具调用翻一遍。Antigravity 下半场的三个核心设计，解决的正是“高自主权之下的信任与验收”问题。
 
-![Antigravity 四层验收漏斗与通用底座双外壳架构图](../figures/col-antigravity-verification.svg)
+![Antigravity 四层验收漏斗与通用底座双外壳架构图](../../figures/col-antigravity-verification/diagram.svg)
 
 ## 设计一：Visual Artifacts，把人机协作从“同步盯过程”改成“异步审产物”
 

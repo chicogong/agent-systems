@@ -1,25 +1,3 @@
----
-title: 把 Coding Agent 用出 5 倍效率：给开发者的 Harness 工程实战手册
-slug: agentic-dev-harness-playbook
-order: 6
-description: 提炼 Claude Code、Google Antigravity 与 OpenAI Codex 的一线工程实践，提供百行 AGENTS.md 地图、最小确定性 Hook 配置、上下文隔离决策表与可以停止做的 5 个旧习惯。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: 2026-12 通用工程实战（兼容 Claude Code / Antigravity / Codex）
-series: engineering-playbook
-tags:
-  - AI 编程提效
-  - Harness Engineering
-  - AGENTS.md
-  - Hooks
-  - 工程实践
-reading_time: 11 分钟
-related_book_chapters:
-  - 导读：把所学用起来：学习、教学与工作中的 AI 实践
-  - 第一部分：观察、测试与评测：别信“已完成”，要看全链路证据
-  - 第四部分：Agent 说“完成”时，哪些证据够用？
----
-
 # 把 Coding Agent 用出 5 倍效率：给开发者的 Harness 工程实战手册
 
 > **版本锚点**：2026-12-09（提炼自 Anthropic、Google、OpenAI 三家 2026 年官方文档与工程复盘）
@@ -29,7 +7,7 @@ related_book_chapters:
 
 拉开差距的，往往不是谁背的 Prompt 咒语更长，而是**是否把“单轮聊天习惯”切换成了“Harness 工程工作法”**。下面这套四步手册，不绑定特定工具，明天就能在自己的仓库落地。
 
-![开发者 Harness 工程四步提效闭环图](../figures/col-dev-harness-flywheel.svg)
+![开发者 Harness 工程四步提效闭环图](../../figures/col-dev-harness-flywheel/diagram.svg)
 
 ## 第一步：把隐性知识“左移”进仓库，但严格控制在 100 行以内
 

@@ -108,7 +108,7 @@ for (const [index, item] of bookItems.entries()) {
   }
 }
 const anchors = new Map([...pages].map(([file, html]) => [file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]))]))
-const indexPages = new Set(['feedback.html', 'pdf.html', 'downloads.html', 'trial.html', 'concepts.html', 'systems.html', 'comparisons.html', 'sources.html'])
+const indexPages = new Set(['feedback.html', 'pdf.html', 'downloads.html', 'trial.html', 'concepts.html', 'systems.html', 'comparisons.html', 'sources.html', 'columns.html', 'whats-new.html'])
 for (const file of expected) {
   const html = pages.get(file)
   if (!html.includes(version.sourceCommit.slice(0, 12))) throw new Error(`${file}: missing reader-visible source revision`)

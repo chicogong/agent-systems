@@ -1,24 +1,3 @@
----
-title: 拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排
-slug: antigravity-parallel-orchestration
-order: 2
-description: 拆解 Google Antigravity 为什么从单仓库升级为多目录 Project，如何用 Git Worktree、异步后台子代理、动态多模型编排与 /btw 只读侧边线程支撑多 Agent 并行开发。
-published_at: 2026-12-09
-updated_at: 2026-12-09
-subject_version: Google Antigravity v2.31–v2.37+ · agy CLI · Antigravity SDK
-series: frontier-teardowns
-tags:
-  - Google Antigravity
-  - Git Worktree
-  - 多 Agent 编排
-  - Subagents
-reading_time: 10 分钟
-related_book_chapters:
-  - 第一部分：委派与交接：切分独立上下文，拒绝共享大泥球
-  - 第一部分：审批、沙箱与工作目录：管住意图，更要锁住爆炸半径
-  - 第二部分：Codex：把「批不批」与「关在哪个笼子里跑」彻底拆开
----
-
 # 拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排
 
 > **版本锚点**：2026-12-09（基于 Google Antigravity 官方文档、I/O 2026 深度博客及 2026 年 11–12 月更新至 `v2.37+`）
@@ -32,7 +11,7 @@ related_book_chapters:
 
 Google Antigravity 在 2026 年的演进（从 5 月 I/O 2.0 独立桌面端、`agy` CLI、SDK，到 11–12 月连续发布的 Project 模型、动态多模型编排和并行新界面），本质上就是冲着这三个痛点重新画了一套 **多 Agent 调度台架构**（[Google Antigravity 文档](https://antigravity.google/docs/overview/)、[Antigravity 12 月更新](https://releasebot.io/updates/google/antigravity)）。
 
-![Google Antigravity 多 Agent 并行编排与 Worktree 隔离架构图](../figures/col-antigravity-worktree.svg)
+![Google Antigravity 多 Agent 并行编排与 Worktree 隔离架构图](../../figures/col-antigravity-worktree/diagram.svg)
 
 ## 设计一：为什么从 Workspace 升级成 Project？
 
