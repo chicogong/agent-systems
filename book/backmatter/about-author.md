@@ -1,7 +1,15 @@
 # 作者简介
 
-**chicogong** 持续研究和实践 AI Agent，主要关注工具调用、上下文与记忆，以及复杂任务的执行与协作。维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 绘图与导出工具，阅读开源项目源码，并用可编辑图解和具体例子整理其中的方法。
+**Chico Gong**（`chicogong`）长期从事 AI Agent 系统研究与工程实践，重点关注工具调用与协议边界、上下文与前缀缓存经济学、分层护栏（Guardrails）、评测回归以及复杂多步任务的可靠执行与协作。
 
-《图解 Agent 系统》用图文整理这些研究和实践，书稿持续更新。读者可以[在线阅读](https://books.aimake.cc/)，或在 [GitHub](https://github.com/chicogong/agent-systems)查看源稿、图源和修改记录，并提出纠错与阅读建议。
+在写作之外，维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 矢量绘图与导出工具，并持续构建 [Aimake（爱创工坊）](https://aimake.cc/) 旗下的 AI 工程与创作产品矩阵。习惯直接对照一线开源项目的固定版本源码做拆解，用可编辑架构图和零依赖实验把黑盒机制讲清楚。
 
-联系邮箱：[ghr7719@gmail.com](mailto:ghr7719@gmail.com)。
+《图解 Agent 系统》是这些源码研读与工程踩坑的系统整理，书稿持续更新。
+
+## 主页与联系
+
+- **个人主页**：[chico.aimake.cc](https://chico.aimake.cc/)
+- **技术博客**：[blog.aimake.cc](https://blog.aimake.cc/)（持续更新 AI 工程、上下文压缩、护栏与评测长文）
+- **产品与生态**：[aimake.cc](https://aimake.cc/) · [产品目录](https://products.aimake.cc/)
+- **GitHub**：[github.com/chicogong](https://github.com/chicogong) · [本书源码仓](https://github.com/chicogong/agent-systems)
+- **联系邮箱**：[ghr7719@gmail.com](mailto:ghr7719@gmail.com)（勘误、试读反馈或合作交流均可直接来信）

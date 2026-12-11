@@ -88,6 +88,12 @@
 
 全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包与 PDF 的章节顺序；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
 
+## 关于作者
+
+本书由 **Chico Gong**（`chicogong`）撰写并持续维护，专注 AI Agent 系统机制、上下文与缓存经济学、分层护栏与评测回归，并维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 与 [Aimake](https://aimake.cc/) 生态项目。
+
+[作者简介](book/backmatter/about-author.md) · [个人主页](https://chico.aimake.cc/) · [技术博客](https://blog.aimake.cc/) · [产品目录](https://products.aimake.cc/) · [GitHub](https://github.com/chicogong) · [联系邮箱](mailto:ghr7719@gmail.com)
+
 ## 证据、图源与参与
 
 本书是一部持续迭代的公开书稿。系统篇结论严格区分**静态源码、官方文档与本地确定性实验**，章末统一列出核对过的上游固定 commit（汇总于[来源台账](sources/README.md)）及未覆盖边界；图稿与校对标准详见[图稿规范](figures/STYLE.md)、[写作与校稿方法](docs/editorial-plan.md)与[出版验收单](docs/publication-checklist.md)。

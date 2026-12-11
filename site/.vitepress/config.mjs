@@ -98,7 +98,17 @@ export default defineConfig({
       ['meta', { name: 'twitter:title', content: socialTitle }],
       ['meta', { name: 'twitter:image', content: `${siteUrl}/assets/share/book.png` }]
     )
-    const identity = { '@type': 'Person', name: 'chicogong', url: 'https://github.com/chicogong' }
+    const identity = {
+      '@type': 'Person',
+      name: 'Chico Gong',
+      alternateName: 'chicogong',
+      url: 'https://chico.aimake.cc',
+      sameAs: [
+        'https://github.com/chicogong',
+        'https://blog.aimake.cc',
+        'https://aimake.cc'
+      ]
+    }
     const book = {
       '@type': 'Book',
       '@id': `${siteUrl}/#book`,
@@ -146,6 +156,7 @@ export default defineConfig({
       { text: '前沿专栏', link: '/columns' },
       { text: '离线阅读', link: '/downloads' },
       { text: '试读', link: '/trial' },
+      { text: '关于作者', link: '/back/about-author' },
       { text: '反馈', link: '/feedback' }
     ] : [
       { text: '阅读起点', link: '/' },
