@@ -10,13 +10,17 @@
 - **专栏是动态内参**：采用**永久语义 URL**（不带易变序号），每篇标注发布日期与版本锚点，专注讲清楚一线系统“怎么设计的、为什么这么设计、放弃了什么权衡”。
 - **双向联动，自然晋升**：专栏遇到 KV Cache、沙箱、委派等基础概念时一键回链主书；某个前沿设计在半年到一年后若被行业收敛为共识，再抽离产品名并入主书第一部分。
 
-## 首发连载目录（2026 年 12 月辑 · 6 篇正文 + 6 张架构图）
+## 首发连载目录（2026 年 12 月辑 · 10 篇正文 + 10 张架构图）
 
-### 一、核心范式专题
+### 一、核心范式与协议专题
 - [Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？](./model-plus-harness.md)
   厘清四层架构边界，正面回应“强模型时代 Harness 会不会变成牢笼”，并横向对照三大顶级系统的设计哲学。
+- [为什么全行业从“造 Agent”转向“写 Skill”？开放标准、渐进式披露与供应链攻防](./agent-skills-standard-and-security.md)
+  结合 OpenAI 12 月 11 日退役 Custom GPTs 与 Anthropic 向 AAIF 捐赠标准，拆解三级渐进式披露、MCP/Skill/Subagent 边界，以及 ToxicSkills 与 TrojanPony 暴露的供应链防线。
+- [A2A 1.0.1 与 MCP 协议边界：什么时候该调工具，什么时候该跨边界委派 Agent？](./a2a-and-mcp-protocol-boundaries.md)
+  拆解 A2A v1.0.1 的三层架构、阻塞与幂等细则，以及 MCP 六个月发版节奏下的真实分工边界，避免把本地子代理与跨组织协作协议用反。
 
-### 二、前沿系统拆解（2026 三大 Harness 全景）
+### 二、前沿系统与云端底座拆解
 - [拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排](./antigravity-parallel-orchestration.md)
   为什么从单仓库升级为多目录 Project？为什么把 Git Worktree、异步后台子代理和 `/btw` 只读侧边线程做成一等公民？
 - [拆解 Google Antigravity（下）：Visual Artifacts、异构模型复核与 Knowledge Work](./antigravity-artifacts-and-knowledge-work.md)
@@ -25,6 +29,10 @@
   区分非确定性建议与确定性 Hook 护栏，算清 Subagent、Fork 与 Agent Teams（约 7 倍成本）的经济账，并拆解离线 Dreaming 记忆。
 - [拆解 OpenAI Codex Harness：开放 `app-server` 协议、临时可观测栈与后台熵减 Agent](./codex-open-harness-and-entropy.md)
   复盘百万行零手写代码实验：百行地图式 `AGENTS.md`、报错自带修复指引的 Linter、三层开源接入协议与后台垃圾回收 Agent。
+- [拆解 DeepSeek Harness（dsh）：28.9 万 Star 的“一切皆插件”微内核是怎么搭起来的？](./deepseek-harness-plugin-architecture.md)
+  解剖基于 Cordis 的响应式插件树、Profile/Bundle 分层装配，以及把进程内 `spawn/fork` 与跨进程 ACP/Codex/Claude Code 统一收口的 `dsh-subagent` 接缝。
+- [云端 Harness Runtime 与 MicroVM 检查点：当 Agent 沙箱变成“可分叉、可回滚”的云基础设施](./cloud-harness-runtime-and-microvm.md)
+  结合 DigitalOcean Firecracker MicroVM 检查点/10 秒并行 Fork 实测与 AWS Bedrock Claude Managed Agents，看 Agent 沙箱如何演进为可编排云底座。
 
 ### 三、实战提效手册
 - [把 Coding Agent 用出 5 倍效率：给开发者的 Harness 工程实战手册](./agentic-dev-harness-playbook.md)

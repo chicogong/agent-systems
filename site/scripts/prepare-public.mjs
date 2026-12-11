@@ -66,10 +66,14 @@ groups.push(columnsGroup)
 for (const source of [
   'docs/columns/README.md',
   'docs/columns/model-plus-harness.md',
+  'docs/columns/agent-skills-standard-and-security.md',
+  'docs/columns/a2a-and-mcp-protocol-boundaries.md',
   'docs/columns/antigravity-parallel-orchestration.md',
   'docs/columns/antigravity-artifacts-and-knowledge-work.md',
   'docs/columns/claude-code-guardrails-and-memory.md',
   'docs/columns/codex-open-harness-and-entropy.md',
+  'docs/columns/deepseek-harness-plugin-architecture.md',
+  'docs/columns/cloud-harness-runtime-and-microvm.md',
   'docs/columns/agentic-dev-harness-playbook.md',
   'docs/whats-new.md'
 ]) if (!bookPosition.has(source)) paths.push({ source, group: columnsGroup })

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="A2A 1.0.1 与 MCP 协议边界及选型决策图">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.2px; fill: #334155; }
+      .small { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.8px; fill: #334155; }
+      .pill { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="#f8fafc"/>
+  <text x="36" y="40" class="title">A2A 1.0.1 与 MCP 协议边界：纵向接工具，横向连代理</text>
+  <text x="36" y="64" class="sub">两个同属 Linux 基金会 AAIF 的互补标准：MCP 解决“调用确定性能力”，A2A 解决“跨边界委派不透明 Agent”</text>
+
+  <!-- Left: MCP -->
+  <rect x="36" y="90" width="430" height="238" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="54" y="118" class="h" fill="#1d4ed8">MCP（纵向协议：AI 应用 → 工具与数据源）</text>
+  <text x="54" y="148" class="body">· 核心关系：宿主调用远端暴露的确定性工具、资源与模板</text>
+  <text x="54" y="174" class="body">· 发现机制：Server 清单 + JSON Schema 强参数校验</text>
+  <text x="54" y="200" class="body">· 交互模型：请求工具操作并取回结果（长任务需扩展机制）</text>
+  <text x="54" y="226" class="body">· 2026 演进：转入 6 个月发版节奏，下一版瞄准 2027-03-30</text>
+  <text x="54" y="252" class="body">· 权限特征：依赖宿主与服务侧令牌，不自带跨代理共享记忆</text>
+  <rect x="52" y="274" width="398" height="38" rx="8" fill="#dbeafe"/>
+  <text x="66" y="297" class="pill" fill="#1e40af">一句话定位：查表、读库、调 API、执行确定性原子动作</text>
+
+  <!-- Right: A2A 1.0.1 -->
+  <rect x="494" y="90" width="430" height="238" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="512" y="118" class="h" fill="#4338ca">A2A 1.0.1（横向协议：Agent → 独立远端代理）</text>
+  <text x="512" y="148" class="body">· 核心关系：客户端把目标委派给内部推理不透明的远端 Agent</text>
+  <text x="512" y="174" class="body">· 发现机制：Agent Card 声明技能、媒体类型、鉴权与偏好绑定</text>
+  <text x="512" y="200" class="body">· 三层结构：6 对象 · 11 操作 · JSON-RPC/gRPC/REST</text>
+  <text x="512" y="226" class="body">· 关键语义：SendMessage 默认阻塞；重试须复用 messageId</text>
+  <text x="512" y="252" class="body">· 任务隔离：ListTasks 严格按调用方鉴权过滤（默认 50 条/页）</text>
+  <rect x="510" y="274" width="398" height="38" rx="8" fill="#e0e7ff"/>
+  <text x="524" y="297" class="pill" fill="#3730a3">一句话定位：跨团队、跨厂商异步任务委派与 Artifact 交付</text>
+
+  <!-- Bottom: 3 Hard Engineering Rules -->
+  <rect x="36" y="348" width="888" height="164" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="54" y="376" class="h" fill="#0f172a">工程选型三条硬边界（避免把协议用反）</text>
+
+  <rect x="54" y="392" width="272" height="104" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="68" y="416" class="h2" fill="#c2410c">1. 同仓库子代理 → 别用 A2A</text>
+  <text x="68" y="440" class="small">· 优先本地 Subagent/Fork/Worktree</text>
+  <text x="68" y="462" class="small">· A2A 不提供共享内存与前缀缓存</text>
+  <text x="68" y="484" class="small">· 进程内走 HTTP/鉴权只会徒增延迟</text>
+
+  <rect x="344" y="392" width="272" height="104" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="358" y="416" class="h2" fill="#15803d">2. 跨组织长任务 → 别硬塞 MCP</text>
+  <text x="358" y="440" class="small">· 需要自主规划、多轮澄清与进度回报</text>
+  <text x="358" y="462" class="small">· 用 A2A 管 Task 状态机与取消语义</text>
+  <text x="358" y="484" class="small">· 远端 Agent 内部仍可通过 MCP 调工具</text>
+
+  <rect x="634" y="392" width="272" height="104" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="648" y="416" class="h2" fill="#b91c1c">3. 协议升级注意 → v0.3 不兼容 v1</text>
+  <text x="648" y="440" class="small">· v1.0 重命名全部方法并移除 kind</text>
+  <text x="648" y="462" class="small">· 多绑定须保证 JSON-RPC/gRPC 同态</text>
+  <text x="648" y="484" class="small">· 最小落地：Send / Get / CancelTask</text>
+</svg>

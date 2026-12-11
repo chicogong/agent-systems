@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="云端 Harness Runtime 的 Firecracker MicroVM 检查点与多路 Fork 架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .pill { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.8px; font-weight: 600; }
+      .warn { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.2px; font-weight: 700; fill: #991b1b; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="#f8fafc"/>
+  <text x="36" y="40" class="title">云端 Harness Runtime：MicroVM 检查点、多路 Fork 与企业托管</text>
+  <text x="36" y="64" class="sub">把沙箱从“一次性容器”升级为可暂停、可整机快照、可 10 秒并行分叉的云原生基础设施</text>
+
+  <!-- Step 1: Setup Sandbox -->
+  <rect x="36" y="92" width="246" height="182" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="52" y="120" class="h" fill="#1d4ed8">1. 初始化 MicroVM</text>
+  <text x="52" y="148" class="body">· 2 vCPU / 4 GB 硬件隔离沙箱</text>
+  <text x="52" y="172" class="body">· 克隆仓库、装依赖、跑通基线</text>
+  <text x="52" y="196" class="body">· 基线耗时 4,250–4,340 ms</text>
+  <rect x="50" y="220" width="218" height="38" rx="8" fill="#dbeafe"/>
+  <text x="62" y="243" class="pill" fill="#1e40af">习惯：把背景结论写入 BRIEF.md</text>
+
+  <line x1="282" y1="183" x2="314" y2="183" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Checkpoint -->
+  <rect x="318" y="92" width="232" height="182" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="334" y="120" class="h" fill="#0e7490">2. 整机 Checkpoint</text>
+  <text x="334" y="148" class="body">· 捕获整机镜像（约 84 GB）</text>
+  <text x="334" y="172" class="body">· 创建耗时约 27 秒</text>
+  <text x="334" y="196" class="body">· 跑歪时 5.8 秒整机 Rollback</text>
+  <rect x="332" y="220" width="204" height="38" rx="8" fill="#cffafe"/>
+  <text x="344" y="243" class="pill" fill="#155e75">无需重放步骤，直接复原现场</text>
+
+  <!-- Branch arrows to 3 forks -->
+  <line x1="550" y1="183" x2="584" y2="119" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="550" y1="183" x2="584" y2="183" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="550" y1="183" x2="584" y2="247" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: 3 Parallel Forks -->
+  <rect x="588" y="92" width="336" height="54" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="604" y="115" class="pill" fill="#3730a3">Fork A（10.6s 拉起 3 路）：单遍重写策略</text>
+  <text x="604" y="134" class="body">49s 完成 → 40.7 ms（+91/-55 行，全绿）</text>
+
+  <rect x="588" y="156" width="336" height="54" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="604" y="179" class="pill" fill="#3730a3">Fork B：先 Profile 仅优化热点函数</text>
+  <text x="604" y="198" class="body">92s 完成 → 876.6 ms（最小侵入，仅 +4/-8 行）</text>
+
+  <rect x="588" y="220" width="336" height="54" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="604" y="243" class="pill" fill="#3730a3">Fork C：引入 pandas 向量化改造</text>
+  <text x="604" y="262" class="body">187s 完成 → 64.9 ms（改 2 文件 + 新依赖）</text>
+
+  <!-- Critical Warning Banner -->
+  <rect x="36" y="294" width="888" height="46" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="54" y="322" class="warn">关键机制边界：整机快照会恢复磁盘文件与依赖环境，但不会恢复对话历史；必须用落盘文档（如 BRIEF.md）跨 Fork 交接上下文</text>
+
+  <!-- Two Cloud Runtime Paradigms -->
+  <rect x="36" y="358" width="434" height="154" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="54" y="386" class="h" fill="#c2410c">路线 A：中立多适配器云沙箱（DigitalOcean）</text>
+  <text x="54" y="414" class="body">· Firecracker MicroVM + 内置 Chromium + 自定义 OCI 镜像</text>
+  <text x="54" y="438" class="body">· 同一套生命周期 API 托管 Codex / Claude Code / OpenCode</text>
+  <text x="54" y="462" class="body">· 也兼容 LangGraph / CrewAI / Hermes / OpenHands 框架</text>
+  <text x="54" y="486" class="body">· 空闲自动休眠省算力，按需唤醒；快照按存储容量计费</text>
+
+  <rect x="490" y="358" width="434" height="154" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="508" y="386" class="h" fill="#15803d">路线 B：模型原厂云托管底座（AWS Bedrock）</text>
+  <text x="508" y="414" class="body">· Anthropic 针对 Claude 深度调优的 Harness 跑在 AWS</text>
+  <text x="508" y="438" class="body">· 数据不出客户 AWS 账号，直接复用现有 IAM 权限与加密</text>
+  <text x="508" y="462" class="body">· 内置跨会话 Memory Stores，并支持本地机房 AI Factories</text>
+  <text x="508" y="486" class="body">· 配套 Terraform IaC 统一编排 agents / vaults / skills</text>
+</svg>

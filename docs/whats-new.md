@@ -2,7 +2,14 @@
 
 如果你已经读过《图解 Agent 系统》的主体章节，不需要重翻整本目录。这里按时间倒序记录每次实质性更新，方便你按需点读。
 
-## 2026 年 12 月：上线「前沿专栏」首发辑（6 篇正文 + 6 张架构图）
+## 2026 年 12 月 10 日：扩充 4 篇深度专栏（Skills 攻防 / DeepSeek dsh / 云端 MicroVM / A2A vs MCP）
+
+- **Skills 标准与供应链安全**：[为什么全行业从“造 Agent”转向“写 Skill”？开放标准、渐进式披露与供应链攻防](./columns/agent-skills-standard-and-security.md)（结合 12 月 11 日 OpenAI 退役 Custom GPTs、AAIF 捐赠及 TrojanPony 实网攻击链）
+- **开源微内核拆解**：[拆解 DeepSeek Harness（dsh）：28.9 万 Star 的“一切皆插件”微内核](./columns/deepseek-harness-plugin-architecture.md)（Cordis 插件树、Profile/Bundle 分层装配与 `dsh-subagent` 统一委派接缝）
+- **云端基础设施底座**：[云端 Harness Runtime 与 MicroVM 检查点](./columns/cloud-harness-runtime-and-microvm.md)（DigitalOcean Firecracker 10.6 秒并行 Fork 实测、AWS Bedrock Managed Agents 与 Terraform IaC）
+- **跨边界协议分工**：[A2A 1.0.1 与 MCP 协议边界](./columns/a2a-and-mcp-protocol-boundaries.md)（三层规范、阻塞与 `messageId` 幂等细则、工程选型三条红线）
+
+## 2026 年 12 月 9 日：上线「前沿专栏」首发辑（6 篇正文 + 6 张架构图）
 
 本次更新正式推出独立专栏，采用永久语义 URL，系统拆解 2026 年下半年工业界从 Agent Loop 转向 **Harness Engineering（宿主工程）** 的三大一线体系（Claude Code `v2.1.340`、Google Antigravity `v2.37+`、OpenAI Codex）：
 

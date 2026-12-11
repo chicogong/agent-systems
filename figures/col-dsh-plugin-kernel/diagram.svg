@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="DeepSeek Harness Cordis 插件微内核与统一子代理委派架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #475569; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .pill { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 600; }
+      .foot { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #9a3412; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="#f8fafc"/>
+  <text x="36" y="40" class="title">DeepSeek Harness (dsh)：Cordis 插件微内核与分层装配</text>
+  <text x="36" y="64" class="sub">无特权核心：模型适配器、工具表、会话日志乃至 Agent Loop 本身都是可卸载、可覆写的插件</text>
+
+  <!-- Left Stack: Profile & Bundles -->
+  <!-- Layer 3: App Shells -->
+  <rect x="36" y="90" width="504" height="104" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="54" y="116" class="h" fill="#1d4ed8">上层外壳 Bundle（按 Profile 组合，多形态共享一套底座）</text>
+  <rect x="54" y="130" width="112" height="46" rx="8" fill="#dbeafe"/>
+  <text x="64" y="150" class="pill" fill="#1e40af">dsh-web-app</text>
+  <text x="64" y="167" class="body">Web UI :3080</text>
+  <rect x="174" y="130" width="112" height="46" rx="8" fill="#dbeafe"/>
+  <text x="184" y="150" class="pill" fill="#1e40af">dsh-headless</text>
+  <text x="184" y="167" class="body">无服务单次跑</text>
+  <rect x="294" y="130" width="112" height="46" rx="8" fill="#dbeafe"/>
+  <text x="304" y="150" class="pill" fill="#1e40af">dsh-sdk-app</text>
+  <text x="304" y="167" class="body">JSON-RPC</text>
+  <rect x="414" y="130" width="112" height="46" rx="8" fill="#dbeafe"/>
+  <text x="424" y="150" class="pill" fill="#1e40af">dsh-acp-app</text>
+  <text x="424" y="167" class="body">编辑器 ACP 壳</text>
+
+  <!-- Layer 2: dsh-base -->
+  <rect x="36" y="210" width="504" height="102" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="54" y="236" class="h" fill="#0e7490">公共基座层 dsh-base（dsh-sdk-minimal 可显式跳过以极简装配）</text>
+  <text x="54" y="264" class="body">· 模型适配器（DeepSeek / Anthropic / OpenAI / Kimi / GLM）</text>
+  <text x="54" y="288" class="body">· 工具注册表 · 持久化会话日志 · 沙箱与审批策略 · 凭据与遥测</text>
+
+  <!-- Layer 1: Cordis Kernel -->
+  <rect x="36" y="328" width="504" height="102" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="54" y="354" class="h" fill="#4338ca">底层内核 Cordis + 用户覆写 cordis.patch.yml</text>
+  <text x="54" y="382" class="body">· 插件向共享上下文贡献服务、强类型事件与可逆副作用</text>
+  <text x="54" y="406" class="body">· 插件卸载时自动回收注册效果；Agent Loop 本身也可配置替换</text>
+
+  <!-- Connecting arrow from stack to subagent seam -->
+  <line x1="540" y1="261" x2="564" y2="261" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Right Panel: dsh-subagent -->
+  <rect x="568" y="90" width="356" height="340" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="586" y="118" class="h" fill="#15803d">dsh-subagent 统一委派接缝</text>
+  <text x="586" y="142" class="body">SubagentManager 统一管准入、取消、配额与回收</text>
+
+  <rect x="586" y="156" width="320" height="44" rx="8" fill="#dcfce7"/>
+  <text x="600" y="175" class="pill" fill="#166534">共享并发配额：maxActiveSubagents 默认 8</text>
+  <text x="600" y="192" class="body">整棵子代理树共用额度，根父代理不占槽位</text>
+
+  <rect x="586" y="212" width="320" height="66" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="600" y="233" class="pill" fill="#15803d">进程内 Provider：spawn / fork</text>
+  <text x="600" y="253" class="body">· 保留持久会话与本地 Inbox，支持多轮续聊</text>
+  <text x="600" y="270" class="body">· 可继承当前会话的自动审查授权模式</text>
+
+  <rect x="586" y="290" width="320" height="66" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="600" y="311" class="pill" fill="#15803d">跨进程 Provider：ACP / SDK / Codex / Claude</text>
+  <text x="600" y="331" class="body">· 按命名路由派发，默认单次执行返回终态</text>
+  <text x="600" y="348" class="body">· 卸载 Provider 只拦新任务，不打断已接受运行</text>
+
+  <rect x="586" y="368" width="320" height="46" rx="8" fill="#dcfce7"/>
+  <text x="600" y="388" class="pill" fill="#166534">日志与压缩不变量</text>
+  <text x="600" y="405" class="body">委派描述符只落日志、不进模型历史、压缩后保留</text>
+
+  <!-- Bottom Trade-off Bar -->
+  <rect x="36" y="450" width="888" height="62" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="54" y="476" class="foot">工程取舍：极致微内核让二次开发与多端复用极轻，但需理解 Cordis 副作用生命周期；当前 0.2.x 仍处</text>
+  <text x="54" y="498" class="foot">Developer Preview（明确提示存在破坏性变更），生产落地须锁定版本并在进程边界做好输入校验。</text>
+</svg>
