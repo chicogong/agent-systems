@@ -2,6 +2,8 @@
 
 [返回学习路径](../learning-path.md) · [观察、测试与评测](../concepts/observation-evaluation.md) · [源码与测试](../../examples/eval-pass-k/README.md)
 
+<ChapterVideo slug="explainer-eval-pass-k" version="v1" title="40 秒看懂：演示跑通率 99.9%，为何一上线就频繁翻车？" duration="00:40" summary="pass@k 测的是能力上限，pass^k 才是线上稳定性——用确定性工作流与契约把 pass^5 从 16.9% 拉到 83.9%。" />
+
 ## 3 分钟显微镜：跑完这几行，你会亲眼看到什么？
 
 很多团队上线 Agent 前，拿 10 道题在本地跑了一遍，看到 7 道都“曾经跑通过”就觉得稳了。可真正放到生产环境后，用户隔三岔五就撞上漏字段、调错参数或中途卡死。
