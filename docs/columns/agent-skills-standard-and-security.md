@@ -3,9 +3,11 @@
 > **版本锚点**：2026-12-10（覆盖 AAIF Agent Skills 开放标准、OpenAI 2026-12-11 Custom GPTs 退役迁移、AWS Bedrock Managed Agents，以及 Snyk ToxicSkills 与 AIR Security TrojanPony 安全实证）
 > **前置主书**：建议先读主书第一部分《模型、Harness、CLI、Skill 与 MCP》和《审批与沙箱》。
 
-## 明天起，一个持续三年的产品形态正式谢幕
+<ColumnAudio src="/audio/columns/agent-skills-standard-and-security.mp3" title="本篇音频导读" duration="01:04" summary="1 分钟速览 Custom GPTs 退役、三级渐进式披露与供应链防线" />
 
-2026 年 12 月 11 日，OpenAI 面向所有标准 ChatGPT 计划正式退役 **Custom GPTs**（仅 FedRAMP 与获批延期的 Enterprise 工作区延长至 2027 年 2 月 28 日），原有自定义 GPT 入口与分享链接将在退役日停止访问，取而代之的是 **Plugins 与 Skills**（[OpenAI Custom GPT 退役梳理](https://medium.com/@reactbd/openai-retires-custom-gpts-on-december-11-shared-gpt-links-stop-working-that-day-44ac71e733f6)、[Rethinksoft 迁移对比](https://rethinksoft.com/blog/custom-gpts-to-plugins-and-skills)）。
+## 2026 年 12 月 11 日，一个持续三年的产品形态正式谢幕
+
+2026 年 12 月 11 日，OpenAI 面向所有标准 ChatGPT 计划正式退役 **Custom GPTs**（此前已于 10 月 26 日停止新建 Enterprise GPT，仅 FedRAMP 与获批延期的 Enterprise 工作区延长至 2027 年 2 月 28 日），原有自定义 GPT 入口与分享链接将在退役日停止访问，官方引导向 **Plugins 与 Skills** 迁移（[OpenAI 官方 Custom GPT 退役与迁移 FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)、[OpenAI GPTs in ChatGPT 说明](https://help.openai.com/en/articles/8554407-gpts-in-chatgpt)）。
 
 就在七周前（2026 年 10 月 22 日），Anthropic 正式把 **Agent Skills** 开放标准连同名称、GitHub 组织和 `agentskills.io` 域名，一起捐赠给了 Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**——也就是此前承接 MCP 的同一个中立基金会。按 Anthropic 公布的数据，从 2025 年 12 月开放标准到 2026 年 10 月，已有 **超过 70 个 Agent 平台**（包括 ChatGPT、Cursor、GitHub Copilot、VS Code、Codex、OpenCode）接入 Agent Skills，社区累计发布 **100 万个 Skill**、安装量接近 **2.8 亿次**（[Anthropic 捐赠公告](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)）。
 
@@ -39,6 +41,26 @@
 1. **阶段 1 · Discovery（启动发现）**：Agent 启动时，只把所有已安装 Skill 的 `name` 和 `description` 放进系统索引。即使本地装了四五十个技能，启动阶段占用的上下文也很轻，更重要的是**系统提示前缀保持稳定，不会因为临时切任务把 KV Cache 前缀缓存全部击穿**。
 2. **阶段 2 · Activation（命中激活）**：只有当用户当前任务匹配某条描述时，Agent 才把对应目录里的完整 `SKILL.md` 正文读入上下文，获取具体的操作步骤、避坑清单和输出规范。
 3. **阶段 3 · Execution（按需执行）**：执行过程中，如果说明书指向某个参考文档或脚本，Agent 再按需读取 `references/`、`assets/` 或运行 `scripts/` 里的确定性代码。
+
+一份符合开放标准、且收紧了最小工具白名单的 `SKILL.md` 最小骨架长这样（可直接作为团队内部 Skill 模板）：
+
+```markdown
+---
+name: release-checklist
+description: 核对发版前的构建产物、版本号与变更日志；仅在用户明确要求发版自检或生成发布说明时触发。
+license: MIT
+allowed-tools: Read Grep Glob Bash(git status) Bash(git diff *)
+metadata:
+  owner: platform-eng
+  review-required: "true"
+---
+
+# 发版前只读核验流程
+
+1. 先读取 `references/release-gates.md` 确认本次发布门槛。
+2. 仅使用只读命令核对分支状态与 diff，禁止直接执行 `git push` 或修改生产配置。
+3. 逐项输出通过/阻塞清单与对应证据文件路径。
+```
 
 顺手把日常最容易混淆的三个概念划清边界：
 
@@ -78,6 +100,6 @@
 - Anthropic, [Donating Agent Skills to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) (2026-10-22)
 - Agent Skills Open Standard, [Overview](https://agentskills.io/home) & [Specification](https://agentskills.io/specification)
 - AWS, [Claude Managed Agents for Amazon Bedrock is now available in preview](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/) (2026-12-01)
-- OpenAI Custom GPT 退役与迁移梳理：[Medium (2026-12-05)](https://medium.com/@reactbd/openai-retires-custom-gpts-on-december-11-shared-gpt-links-stop-working-that-day-44ac71e733f6) & [Rethinksoft (2026-09-25)](https://rethinksoft.com/blog/custom-gpts-to-plugins-and-skills)
+- OpenAI Help Center, [Custom GPT Retirement and Migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) & [GPTs in ChatGPT](https://help.openai.com/en/articles/8554407-gpts-in-chatgpt) (updated 2026-12)
 - 实证复盘：[Anthropic Says Stop Building AI Agents. Here's What That Actually Means, Tested on 63 Skills](https://medium.com/@reactbd/anthropic-says-stop-building-ai-agents-heres-what-that-actually-means-tested-on-63-skills-920c2ae41089) (2026-12-05)
 - 供应链安全实证：Snyk [ToxicSkills Study](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) (2026-02-05)、AIR Security [TrojanPony](https://www.air.security/blog-posts/trojanpony) (2026-11-26) & Broadcom / Symantec [Protection Bulletin](https://www.broadcom.com/support/security-center/protection-bulletin/trojanpony-malicious-ai-coding-skills-deliver-mopsstealer) (2026-11-27)

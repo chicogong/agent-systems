@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-09（基于 OpenAI 2026 年 2 月 Harness Engineering 复盘与 8 月 Codex Platform 开放架构文档）
 > **前置主书**：主书第二部分已经带读过 Codex 的审批与沙箱源码，本篇聚焦它在 2026 年升级为完整工程体系与开放平台的四个核心设计。
 
+<ColumnAudio src="/audio/columns/codex-open-harness-and-entropy.mp3" title="本篇音频导读" duration="01:13" summary="1 分钟速览百行 AGENTS.md 地图、开放协议与后台熵减 Agent" />
+
 ## 百万行零手写代码实验，真正值得学的不是“省了人工”
 
 2026 年 2 月 11 日，OpenAI 的 Ryan Lopopolo 发表了 [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)，披露了一个持续五个月的极端实验：从空仓库起步，团队从 3 人扩到 7 人，**一行代码不手写**，全部交给 Codex 生成并维护，最终在生产仓库里交付了约 **100 万行代码、约 1,500 个 PR**，人均每天合入 **3.5 个 PR**（[架构深度复盘](https://medium.com/jin-system-architect/harness-engineering-an-architects-deep-dive-into-agent-first-software-development-ba5a39e1a7a6)）。

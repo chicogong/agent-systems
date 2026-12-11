@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-09（覆盖 Google Antigravity Artifacts、验证与护栏文档及 `v2.30+` Knowledge Work 界面）
 > **前置主书**：建议先读主书第四部分《Agent 说“完成”时，哪些证据够用？》。
 
+<ColumnAudio src="/audio/columns/antigravity-artifacts-and-knowledge-work.mp3" title="本篇音频导读" duration="01:11" summary="1 分钟速览 Visual Artifacts、异构复核与 Knowledge Work 双外壳" />
+
 ## 当 3 个 Agent 一小时吐出 2,000 行代码，人怎么审得过来？
 
 [上一篇](./antigravity-parallel-orchestration.md)讲了 Antigravity 如何用 Project、Git Worktree 和异步子代理把“产能”拉起来。但只要用过一阵子长程 Coding Agent 就会发现：**瓶颈很快会从“写得慢”转移到“审不动”。**

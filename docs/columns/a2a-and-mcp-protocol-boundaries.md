@@ -3,11 +3,13 @@
 > **版本锚点**：2026-12-10（覆盖 A2A v1.0.1 正式规范与 2026-11-16 更新的 MCP 路线图）
 > **前置主书**：建议先读主书第一部分《开放 Agent 协议全景》和《MCP、Skill 与工具生命周期》。
 
+<ColumnAudio src="/audio/columns/a2a-and-mcp-protocol-boundaries.mp3" title="本篇音频导读" duration="01:03" summary="1 分钟速览 A2A v1.0.1 三层结构、阻塞/幂等细则与 MCP 边界" />
+
 ## 两个标准进了同一个基金会，为什么团队还是经常用反？
 
 到 2026 年底，Agent 互操作领域最关键的两个开放标准已经汇合在同一个中立屋檐下——Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**：
 - **MCP（Model Context Protocol）**：已转入正式的**六个月发版周期**，原定 2026 年 12 月的规范版本调整为瞄准 **2027 年 3 月 30 日**，并设立提前 2.5 个月的 SEP 软冻结窗口（[MCP 官方路线图](https://modelcontextprotocol.io/development/roadmap)）。
-- **A2A（Agent2Agent Protocol）**：由 Google 于 2025 年 4 月提出、6 月捐赠给 Linux 基金会，**2026 年 3 月 12 日发布 v1.0.0**，**5 月 26 日发布 v1.0.1 维护版**，并于 2026 年 8 月正式加入 AAIF 成长阶段（[A2A v1.0 规范拆解](https://www.getmaxim.ai/topics/a2a-specification)、[A2A 协议综述](https://primo.ai/wiki/Agent2Agent_Protocol_(A2A))）。
+- **A2A（Agent2Agent Protocol）**：由 Google 于 2025 年 4 月提出、6 月捐赠给 Linux 基金会，**2026 年 3 月 12 日发布 v1.0.0**，**5 月 26 日发布 v1.0.1 维护版**，并于 2026 年 8 月正式加入 AAIF 成长阶段（[A2A 官方仓库](https://github.com/a2aproject/A2A)、[A2A v1.0 变更说明](https://a2a-protocol.org/latest/whats-new-v1/)）。
 
 虽然官方反复强调“A2A 和 MCP 互补而非竞争”，但落到架构评审会上，最常见的扯皮依然是两件事：要么有人想用 A2A 把本地 Coding Agent 里的几个 Subagent 全部连起来，要么有人试图把一个耗时半小时的跨部门审批 Agent 硬塞成一个 MCP Tool。
 
@@ -17,7 +19,7 @@
 
 ## 拆开 A2A 1.0.1 的三层结构：它到底比“调一个 API”多规定了什么？
 
-根据 [A2A v1.0 规范文档](https://www.getmaxim.ai/topics/a2a-specification)，整个协议由清晰的三层构成，并通过 `a2a.proto` 自动生成 Python、Go、Java、JavaScript、.NET 和 Rust 官方 SDK：
+根据 [A2A 官方规范文档](https://github.com/a2aproject/A2A/blob/main/docs/specification.md)，整个协议以 `a2a.proto` 为唯一规范真相源，由清晰的三层构成，并自动生成 Python、Go、Java、JavaScript、.NET 和 Rust 官方 SDK：
 
 1. **第一层：6 个核心数据对象**
    - **Agent Card**：远端 Agent 的能力名片，声明技能列表、输入输出媒体类型、安全认证方案（`securitySchemes`）以及按优先级排列的接口绑定与 `protocolVersion: "1.0"`。
@@ -37,7 +39,32 @@
 1. **`SendMessage` 默认是阻塞的**：除非请求里显式设置 `returnImmediately: true`，否则服务端必须等到任务进入终态或需要人工介入的中断态才会返回。长任务如果漏设这个字段，网关超时立刻报错。
 2. **重试幂等性分两档**：`GetTask`、`ListTasks` 和 `CancelTask` 保证幂等；但 **`SendMessage` 只保证“可能幂等”**——规范允许远端 Agent 基于 `messageId` 去重，所以客户端超时重试时**必须复用同一个 `messageId`**，绝不能重新随机生成。
 3. **任务可见性严格按调用方隔离**：服务端必须拒绝未认证调用，且 `ListTasks`（默认每页 50 条、上限 100 条）只能返回当前认证主体有权看到的任务，防止多租户串数据。
-4. **v0.3 与 v1.0 线格式彻底不兼容**：v1.0 重命名了全部方法、移除了 `kind` 鉴别字段并调整了任务状态值，老版本客户端不能直接连 v1.0 服务端，必须通过 `A2A-Version` 服务参数隔离迁移。
+4. **v0.3 与 v1.0 线格式彻底不兼容**：v1.0 重命名了全部方法、移除了 `kind` 鉴别字段并改用 `SCREAMING_SNAKE_CASE` 枚举值，老版本客户端不能直接连 v1.0 服务端，必须通过 `A2A-Version` 请求头隔离迁移（[What's New in A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)）。
+
+下面是一条面向长任务的最小 A2A v1.0.1 `SendMessage` JSON-RPC 2.0 请求示例（显式声明版本头、开启非阻塞返回，并固定 `messageId` 以支持超时重试去重）：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-20261210-01",
+  "method": "SendMessage",
+  "params": {
+    "configuration": {
+      "returnImmediately": true,
+      "acceptedOutputModes": ["application/json", "text/markdown"]
+    },
+    "message": {
+      "messageId": "msg-q4-risk-audit-001",
+      "role": "ROLE_USER",
+      "parts": [
+        { "text": "生成 Q4 财务风险分析报告，并附带核验依据 Artifact。" }
+      ]
+    }
+  }
+}
+```
+
+> 请求头需携带 `A2A-Version: 1.0`；若网关超时重试，务必保持 `messageId` 不变，后续通过返回的 `task.id` 调用 `GetTask` 轮询进度或 `CancelTask` 取消。
 
 ## 一张表看透 MCP 与 A2A 的真实分工
 
@@ -63,6 +90,6 @@
 
 ## 一手来源台账
 
-- Bifrost / Maxim AI, [A2A Specification: What It Defines and How It Works](https://www.getmaxim.ai/topics/a2a-specification) (2026-11-24)
-- PRIMO.ai, [Agent2Agent Protocol (A2A) Technical Baseline (v1.0.1)](https://primo.ai/wiki/Agent2Agent_Protocol_(A2A)) (2026-12-05)
+- Linux Foundation / AAIF A2A Project, [a2aproject/A2A (v1.0.1)](https://github.com/a2aproject/A2A), [Protocol Specification](https://github.com/a2aproject/A2A/blob/main/docs/specification.md) & [What's New in v1.0](https://a2a-protocol.org/latest/whats-new-v1/)
 - Model Context Protocol, [Official Roadmap (Six-Month Release Cycle & 2027-03-30 Target)](https://modelcontextprotocol.io/development/roadmap) (2026-11-16)
+- PRIMO.ai, [Agent2Agent Protocol (A2A) Technical Baseline (v1.0.1)](https://primo.ai/wiki/Agent2Agent_Protocol_(A2A)) (2026-12-05)

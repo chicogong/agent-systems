@@ -3,6 +3,7 @@ import { useRoute } from 'vitepress'
 import { h, nextTick, onMounted, watch } from 'vue'
 import ReaderActions from './ReaderActions.vue'
 import TracePlayer from './TracePlayer.vue'
+import ColumnAudio from './ColumnAudio.vue'
 import { inject, pageview } from '@vercel/analytics'
 import { installReaderAnalytics } from '../../scripts/reader-analytics.mjs'
 import './style.css'
@@ -271,6 +272,7 @@ export default {
   },
   enhanceApp(context) {
     DefaultTheme.enhanceApp?.(context)
+    context.app.component('ColumnAudio', ColumnAudio)
     if (typeof window !== 'undefined') {
       if (publicMode && import.meta.env.VITE_READER_ANALYTICS === '1' && window.location.hostname === 'books.aimake.cc') {
         installReaderAnalytics({

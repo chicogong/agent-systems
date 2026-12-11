@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-09（提炼自 Anthropic、Google、OpenAI 三家 2026 年官方文档与工程复盘）
 > **前置主书**：如果想先理解底层机制，可回顾 [《Model + Harness 总纲》](./model-plus-harness.md) 与主书第四部分《Agent 说“完成”时，哪些证据够用？》。
 
+<ColumnAudio src="/audio/columns/agentic-dev-harness-playbook.mp3" title="本篇音频导读" duration="01:13" summary="1 分钟速览四步 Harness 提效工作法与可以停止做的 5 件事" />
+
 很多工程师每天都在用 Claude Code、Google Antigravity 或 Codex，但体感差异极大：有人觉得“也就是个高级自动补全，经常越改越乱”，有人却能稳定做到一天合入 3–5 个高质量 PR（OpenAI 团队在 5 个月零手写代码实验里的均值是每人每天 3.5 个 PR，[OpenAI 架构复盘](https://medium.com/jin-system-architect/harness-engineering-an-architects-deep-dive-into-agent-first-software-development-ba5a39e1a7a6)）。
 
 拉开差距的，往往不是谁背的 Prompt 咒语更长，而是**是否把“单轮聊天习惯”切换成了“Harness 工程工作法”**。下面这套四步手册，不绑定特定工具，明天就能在自己的仓库落地。

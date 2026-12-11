@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-09（覆盖 Claude Code `v2.1.340`、Google Antigravity `v2.37+`、OpenAI Codex 2026）
 > **前置主书**：如果你对 Agent 循环或前缀缓存还不熟悉，建议先翻主书第一部分《模型、Harness、CLI、Skill 与 MCP》和《前缀缓存与上下文经济学》。
 
+<ColumnAudio src="/audio/columns/model-plus-harness.mp3" title="本篇音频导读" duration="01:05" summary="1 分钟速览 Model + Harness 四层边界与三大系统对比" />
+
 ## 一个让很多团队意外的对照实验
 
 2026 年初，LangChain 做过一次很干净的实验：锁定底层模型为 `gpt-5.2-codex` 一行权重不动，只改外围的上下文组织、工具和验证回路，Coding Agent 在 Terminal Bench 2.0 上的通过率就从 **52.8% 涨到了 66.5%**，排名从 30 名开外直接跳进前 5（[NxCode 实验梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。

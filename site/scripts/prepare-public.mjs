@@ -252,6 +252,16 @@ const contents = ordered.map((part) => '## ' + part.text + '\n\n' + part.items.m
 await mkdir(path.join(output, 'public', 'assets', 'share'), { recursive: true })
 await cp(path.join(site, 'assets', 'book-share.png'), path.join(output, 'public', 'assets', 'share', 'book.png'))
 await cp(path.join(repo, 'book', 'assets', 'cover-preview.png'), path.join(output, 'public', 'assets', 'share', 'cover.png'))
+const columnAudioSource = path.join(site, 'assets', 'audio', 'columns')
+try {
+  const audioStat = await stat(columnAudioSource)
+  if (audioStat.isDirectory()) {
+    await mkdir(path.join(output, 'public', 'audio', 'columns'), { recursive: true })
+    await cp(columnAudioSource, path.join(output, 'public', 'audio', 'columns'), { recursive: true })
+  }
+} catch (error) {
+  if (error?.code !== 'ENOENT') throw error
+}
 const indexNowKey = '8d470adea45f876b543ff67d291aa27f'
 await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
 const home = `---

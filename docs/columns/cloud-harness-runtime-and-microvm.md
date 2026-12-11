@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-10（覆盖 DigitalOcean Harness Runtime 2026-12-04 特性文档与 Checkpoint/Fork 实测、AWS Bedrock Claude Managed Agents 2026-12-01 预览版）
 > **前置主书**：建议先读主书第一部分《沙箱隔离执行》和《中断与恢复》。
 
+<ColumnAudio src="/audio/columns/cloud-harness-runtime-and-microvm.mp3" title="本篇音频导读" duration="00:57" summary="1 分钟速览 Firecracker MicroVM 检查点、10 秒并行 Fork 与 Bedrock 托管路线" />
+
 ## 为什么 2026 年底，云厂商开始直接卖 “Harness Runtime”？
 
 过去两年，团队想把 Coding Agent 搬到云端跑后台任务，做法大多是自己拼一台容器机：起一个 Docker，把代码拉进去，塞进 API Key，任务跑完就销毁。
@@ -38,6 +40,22 @@ DigitalOcean 这篇实测里写了一条极有价值的避坑提醒：**整机 C
 无论是新 Fork 出来的子会话，还是 Rollback 之后的父会话，模型都会从空白对话起步（它甚至会直接告诉你“这是我们会话的开始”）。
 
 **标准工程解只有一条**：在打 Checkpoint 之前的初始化回合，强制让 Agent 把仓库结构、基线耗时、校验和与约束条件写进一个落盘文件（比如 `BRIEF.md`）。这样无论后面分叉出多少路、回滚多少次，每个新会话读一眼磁盘上的 `BRIEF.md` 就能无缝接盘。这也再次印证了主书反复强调的原则——**关键状态一定要落磁盘，不要只寄存在易失的聊天窗口里。**
+
+一套可直接复用的快照交接模板如下（在执行 `checkpoint` 前落盘到仓库根目录）：
+
+```markdown
+# BRIEF.md（MicroVM Checkpoint 交接单）
+
+## 基线环境
+- Commit: `a1b2c3d`（工作区干净）
+- 验证命令: `pytest -q`（当前 15/15 通过）
+- 性能基线: `python bench.py` → `4280 ms`（输出校验和 `sha256:9f86d0...`）
+
+## 本次 Fork 约束
+- 允许修改目录: `src/parser/`
+- 禁止修改: `tests/` 中的既有断言与输出校验逻辑
+- 验收标准: 全部单测通过、输出校验和一致，并汇报耗时与新增依赖数
+```
 
 顺带注意成本边界：闲置会话可以通过超时自动 `pause` 挂起算力、保留磁盘状态省钱，但 Checkpoint 镜像按存储计费（每 GiB 每月 0.05 美元，一个 84 GB 整机快照长期不删会持续产生成本），用完记得及时清理。
 

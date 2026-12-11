@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-09（基于 Claude Code 截至 `v2.1.340` 更新日志、2026-12-08 官方最佳实践、2026-11-06 记忆架构博文及 Managed Agents 论文）
 > **前置主书**：建议搭配主书第一部分《前缀缓存与上下文经济学》《扩展能力的四个层次》及第三部分《Letta Code》《Hermes》阅读。
 
+<ColumnAudio src="/audio/columns/claude-code-guardrails-and-memory.mp3" title="本篇音频导读" duration="01:11" summary="1 分钟速览确定性 Hook 护栏、Fork 缓存账本与离线做梦记忆" />
+
 ## 一句话看懂 Anthropic 2026 年的 Agent 产品栈
 
 很多人把“Claude Agent”当成单个产品，但到了 2026 年底，Anthropic 已经把同一套核心能力拆成了三条职责非常清楚的执行路径（[Claude Agent 产品栈解析](https://dymesty.com/blogs/articles/claude-agent)、[Scaling Managed Agents](https://www.anthropic.com/research/managed-agents)）：

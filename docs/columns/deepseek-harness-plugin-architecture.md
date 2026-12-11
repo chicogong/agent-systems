@@ -3,6 +3,8 @@
 > **版本锚点**：2026-12-10（覆盖 `deepseek-ai/deepseek-harness` `0.2.2-rc.5` 架构文档与 `dsh-subagent` 源码设计说明）
 > **前置主书**：建议先读主书第二部分《Pi：把运行核心和会话外壳拆开》与第一部分《委派与交接：切分独立上下文》。
 
+<ColumnAudio src="/audio/columns/deepseek-harness-plugin-architecture.mp3" title="本篇音频导读" duration="00:51" summary="50 秒速览 Cordis 微内核、Profile/Bundle 分层与统一子代理接缝" />
+
 ## 为什么 DeepSeek 没有写另一个“大单体 CLI”，而是押注微内核？
 
 2026 年 8 月 10 日，DeepSeek 在 npm 发布 `@deepseek-ai/dsh`，三天后开源 GitHub 仓库 `deepseek-ai/deepseek-harness`（MIT 协议）。到 12 月初，这个仍标着 Developer Preview（`0.2.2-rc.5`）的仓库已经拿到约 **289,700 个 Star 和 36,300 个 Fork**（[Simular 实测梳理](https://www.simular.ai/articles/deepseek-harness)、[DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness)）。
@@ -27,6 +29,18 @@
 | **底层内核** | Cordis + `cordis.patch.yml` | 依赖注入、强类型事件总线、可逆副作用生命周期与用户级配置覆写 | 用户可在 Harness Home 用 YAML 覆写任意下层条目 |
 | **公共基座** | `dsh-base` | 模型适配器（DeepSeek / Anthropic / OpenAI / Kimi / GLM）、工具注册表、持久化、沙箱与审批策略、凭据与遥测 | `web` / `headless` / `sdk` / `acp` 共享；唯独 `dsh-sdk-minimal` 显式跳过它以实现极简嵌入 |
 | **应用外壳** | `dsh-web-app` / `dsh-headless` / `dsh-sdk-app` / `dsh-acp-app` | 分别挂载浏览器界面、无服务器单次执行器、JSON-RPC SDK 服务或纯自动化 ACP 服务 | 按需装卸，不侵入底层状态与工具逻辑 |
+
+想在不 fork 源码的前提下调整插件参数或收紧子代理并发上限，可以直接在 Harness Home 的 `cordis.patch.yml` 里做最小声明式覆写：
+
+```yaml
+# ~/.dsh/cordis.patch.yml（示意：不改核心源码，按插件键覆写运行参数）
+plugins:
+  dsh-subagent:
+    maxActiveSubagents: 4
+    defaultTimeoutMs: 180000
+  dsh-telemetry:
+    $disabled: true
+```
 
 **为什么 `dsh-sdk-minimal` 值得单独提一笔？** 做过 Agent 二次开发的人都有痛感：想把一个开源 Agent 当 SDK 嵌进自己产品，结果默认基座硬带了一整套本地凭据管理、遥测和文件系统默认工具，甩都甩不掉。`dsh` 刻意留出一个不加载 `dsh-base` 的极简 Profile，让嵌入式场景可以显式声明每一行依赖树，这种“可减法”设计在开源 Harness 里非常少见。
 
