@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -192,6 +192,13 @@ function feedbackMailto(subject, body) {
 function chapterNavigation(source) {
   return renderChapterNavigation({ source, bookPaths, bookPosition, bookTitles, route })
 }
+const columnAudioSource = path.join(site, 'assets', 'audio', 'columns')
+const availableColumnAudios = new Set(
+  await readdir(columnAudioSource).catch((error) => {
+    if (error?.code === 'ENOENT') return []
+    throw error
+  })
+)
 const pageDescriptions = new Map()
 await rm(output, { recursive: true, force: true })
 await mkdir(path.join(output, 'public', 'assets', 'figures'), { recursive: true })
@@ -208,7 +215,10 @@ for (const { source, group } of paths) {
     .map((match) => resolve(source, match[1]).resolved)
     .filter((name) => /^figures\/[^/]+\/diagram\.svg$/.test(name))
     .map((name) => name.split('/')[1])
-  let transformed = rewrite(original, source)
+  let transformed = rewrite(original, source).replace(
+    /^[ \t]*<ColumnAudio\b[^>]*\bsrc="\/audio\/columns\/([^"]+)"[^>]*\/>\r?\n?/gm,
+    (match, file) => (availableColumnAudios.has(file) ? match : '')
+  )
   for (const slug of [...new Set(usedFigures)]) {
     const readme = await readFile(path.join(repo, 'figures', slug, 'README.md'), 'utf8')
     const figTitle = figureTitle(readme, slug)
@@ -252,15 +262,9 @@ const contents = ordered.map((part) => '## ' + part.text + '\n\n' + part.items.m
 await mkdir(path.join(output, 'public', 'assets', 'share'), { recursive: true })
 await cp(path.join(site, 'assets', 'book-share.png'), path.join(output, 'public', 'assets', 'share', 'book.png'))
 await cp(path.join(repo, 'book', 'assets', 'cover-preview.png'), path.join(output, 'public', 'assets', 'share', 'cover.png'))
-const columnAudioSource = path.join(site, 'assets', 'audio', 'columns')
-try {
-  const audioStat = await stat(columnAudioSource)
-  if (audioStat.isDirectory()) {
-    await mkdir(path.join(output, 'public', 'audio', 'columns'), { recursive: true })
-    await cp(columnAudioSource, path.join(output, 'public', 'audio', 'columns'), { recursive: true })
-  }
-} catch (error) {
-  if (error?.code !== 'ENOENT') throw error
+if (availableColumnAudios.size > 0) {
+  await mkdir(path.join(output, 'public', 'audio', 'columns'), { recursive: true })
+  await cp(columnAudioSource, path.join(output, 'public', 'audio', 'columns'), { recursive: true })
 }
 const indexNowKey = '8d470adea45f876b543ff67d291aa27f'
 await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
