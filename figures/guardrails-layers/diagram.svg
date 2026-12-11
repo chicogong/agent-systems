@@ -21,7 +21,7 @@
   <rect x="918" y="112" width="260" height="170" rx="12" ry="12" fill="#fdf2f0" fill-opacity="1" stroke="#c0563b" stroke-opacity="1" stroke-width="2"/>
   <text x="936" y="147.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#c0563b" text-anchor="start">③ 工具风险分级闸口</text>
   <text x="936" y="183.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 低风险（只读）：直通</text>
-  <text x="936" y="209.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 中高风险（写入/外发）：</text>
+  <text x="936" y="209.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 中高风险（写入/外发）</text>
   <text x="936" y="235.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">  强制人工确认或沙箱隔离</text>
   <path d="M 264.0 196.0 L 314.0 196.0" fill="none" stroke="#3478e5" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <polygon points="322.0,196.0 310.0,201.4 310.0,190.6" fill="#3478e5"/>
@@ -43,7 +43,7 @@
   <rect x="28" y="354" width="520" height="152" rx="12" ry="12" fill="#eef5ff" fill-opacity="1" stroke="#3478e5" stroke-opacity="1" stroke-width="2"/>
   <text x="48" y="391.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#3478e5" text-anchor="start">安全交付或确定性拒止</text>
   <text x="48" y="427.3" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 校验全绿 → 向用户交付结构化结果</text>
-  <text x="48" y="453.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 输入/工具/输出任一闸门拦截 → 拒绝执行或转人工接管</text>
+  <text x="48" y="453.6" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 任一闸门触发拦截 → 拒绝执行或转人工接管</text>
   <text x="48" y="479.8" font-family="Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="21px" font-weight="bold" fill="#202735" text-anchor="start">• 全程记录触发规则与命中原因，供回归评测复盘</text>
   <path d="M 640.0 430.0 L 556.0 430.0" fill="none" stroke="#289e62" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <polygon points="548.0,430.0 560.0,424.6 560.0,435.4" fill="#289e62"/>

@@ -2,7 +2,7 @@
 
 [返回机制总览](README.md) · [审批、沙箱与工作目录](approval-vs-sandbox.md) · [观察、测试与评测](observation-evaluation.md)
 
-<ChapterVideo slug="explainer-guardrails" version="v1" title="38 秒看懂：把安全规则全写进提示词，为何上线还是会失守？" duration="00:38" summary="输入拦截、工具三档风险分级、输出 Schema 与脱敏校验——把安全边界焊死在模型之外。" />
+<ChapterVideo slug="explainer-guardrails" version="v1" title="34 秒看懂：把安全规则全写进提示词，为何上线还是会失守？" duration="00:34" summary="输入拦截、工具三档风险分级、输出 Schema 与脱敏校验——把安全边界焊死在模型之外。" />
 
 > [!TIP] 10 秒心智模型（Mental Model）
 > - **一句话记住**：系统提示词是贴在墙上的“安全标语”，**分层护栏才是装在门口的安检仪、门禁卡与出库复核台**。
