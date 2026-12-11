@@ -2,6 +2,8 @@
 
 [返回机制目录](README.md) · [可编辑图源](../../figures/context-vs-memory/scene.excalidraw) · [PNG 预览](../../figures/context-vs-memory/preview.png)
 
+<ChapterVideo slug="explainer-context-memory" version="v1" title="38 秒看懂：Memory 是长期仓库，Context 是本轮台面" duration="00:38" summary="把仓库和台面分开，Agent 才能既记得住又跑得轻。" />
+
 你大概遇到过这种让人血压飙升的瞬间：第 1 轮对话刚叮嘱过“这次只改前端预览组件，绝不碰 `migrations/` 下的数据库迁移脚本”，结果聊到第 30 轮调样式时，助手顺手就把迁移文件给改了。你往上翻聊天窗口，第 1 轮那句话明明还赫然留在屏幕上——既然记录没丢，它为什么像突然失忆了一样？
 
 解开这个困惑，需要立住两条底层事实：

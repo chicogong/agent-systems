@@ -2,6 +2,8 @@
 
 [返回机制目录](README.md) · [上下文与记忆](context-vs-memory.md) · [长会话压缩与记忆](session-compaction-and-memory.md) · [可编辑图源](../../figures/prefix-cache-mechanics/scene.excalidraw) · [PNG 预览](../../figures/prefix-cache-mechanics/preview.png)
 
+<ChapterVideo slug="explainer-prompt-cache" version="v1" title="37 秒看懂：Prompt Cache 命中率为什么总莫名归零？" duration="00:37" summary="静态系统指令与工具清单锁死在前，动态状态与历史统一追加到尾部。" />
+
 不少团队第一次把多步编码或网页操作 Agent 推上生产时，都会被月底账单和首字响应速度吓一跳：明明每一步模型只吐出百来个 Token 的工具调用 JSON，跑完一单 30 步的修 Bug 任务，累计消耗的输入 Token 却高达 90 万，每一步等模型吐第一个字（TTFT）还要干等好几秒。翻开代码一查，罪魁祸首往往只是一行看似无害的习惯写法——有人在 System Prompt 第一行拼了句 `当前时间：2026-11-18 22:10:32`，还在历史超长时用了“每进一条新消息，就删掉最老一条消息”的滑动窗口。
 
 在单轮问答里，这种写法无关痛痒；但在 Agent 循环里，它会直接废掉现代大模型推理底座最重要的一项硬件级红利——**前缀缓存**（Prefix Caching / Prompt Caching）。

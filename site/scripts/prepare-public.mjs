@@ -200,7 +200,7 @@ const availableColumnAudios = new Set(
   })
 )
 const pageDescriptions = new Map()
-await rm(output, { recursive: true, force: true })
+await rm(output, { recursive: true, force: true, maxRetries: 5, retryDelay: 120 })
 await mkdir(path.join(output, 'public', 'assets', 'figures'), { recursive: true })
 for (const { source, group } of paths) {
   const original = await readFile(path.join(repo, source), 'utf8')
@@ -313,6 +313,10 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
 - **想探索 AI 相关方向**：用[阅读路线](/learning-path)选择一个小问题，留下作品与修改过程，再决定下一项要学的能力；本书不承诺职位或收入。
 - **正在实现 Agent**：沿[学习路径](/learning-path)看机制，再进入 [Pi 源码导读](/systems/pi)、[Codex 源码导读](/systems/codex)等固定版本案例，核对关键代码路径。
 - **正在选型或做架构评审**：先看[运行循环与停止条件对照](/comparisons/loop-and-stop)，再按项目与问题跳转；比较的是可验证的设计取舍，不是产品排行榜。
+
+## 22 秒视频速览本书
+
+<ChapterVideo slug="agent-systems" version="v2" title="为什么 Agent 写 Demo 很惊艳，一上线就失控？" duration="00:22" summary="22 秒看懂《图解 Agent 系统》的 42+ 矢量架构图、16 套开源源码锚点与 7 组交互实验。" />
 
 ## 先用一张图建立全局认识
 
