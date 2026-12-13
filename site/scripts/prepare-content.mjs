@@ -83,4 +83,33 @@ await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
 if (existsSync(path.join(site, 'assets', 'favicon.svg'))) {
   await cp(path.join(site, 'assets', 'favicon.svg'), path.join(output, 'public', 'favicon.svg'))
 }
+const bookOrigin = (process.env.SITE_URL || "https://books.aimake.cc").replace(/\/$/, "")
+await writeFile(
+  path.join(output, "public", "robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${bookOrigin}/sitemap.xml\n`
+)
+await writeFile(
+  path.join(output, "public", "llms.txt"),
+  [
+    "# 图解 Agent 系统 (Illustrated Agent Systems)",
+    "",
+    "> 面向机制解剖与工程落地的免费中文图解开源书。由 Chico Gong 编写，通过原创矢量架构图、源码机制拆解与交互实验台，讲透 AI Agent 的循环、上下文、记忆、工具边界、审批沙箱与故障恢复。",
+    "",
+    `- 官方网站: ${bookOrigin}/`,
+    "- 开源仓库: github.com/chicogong/agent-systems",
+    "- 作者与生态: chico.aimake.cc · blog.aimake.cc · products.aimake.cc",
+    "",
+    "## 核心入口",
+    `- [开始阅读](${bookOrigin}/): 全书导览与章节结构`,
+    `- [学习与应用](${bookOrigin}/learning-and-practice): 按角色与目标选择阅读路径`,
+    `- [核心机制：Agent 循环](${bookOrigin}/concepts/agent-loop): 理解模型、工具与状态如何闭环`,
+    `- [核心机制：上下文与记忆](${bookOrigin}/concepts/context-vs-memory): 持久状态与模型可见上下文的边界`,
+    `- [核心机制：审批与沙箱](${bookOrigin}/concepts/approval-vs-sandbox): 安全边界与人工确认门禁`,
+    `- [开源项目拆解](${bookOrigin}/systems): 拆解 16+ 工业级开源 Agent 框架（含 Pi、Codex、Letta 等）`,
+    `- [架构横向对照](${bookOrigin}/comparisons/loop-and-stop): 对比不同系统的循环控制与持久化取舍`,
+    `- [前沿专栏](${bookOrigin}/columns): 持续更新的工程专题与深度观察`,
+    `- [离线阅读与下载](${bookOrigin}/downloads): 离线包与试读资源`,
+    ""
+  ].join("\n")
+)
 console.log(`Prepared ${pages.length} pages; checked ${checkedFallbacks.size} sample-external paths on origin/main ${remoteMain.slice(0, 12)}.`)
