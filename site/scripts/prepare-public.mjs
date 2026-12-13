@@ -272,6 +272,9 @@ await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
 if (existsSync(path.join(site, 'assets', 'favicon.svg'))) {
   await cp(path.join(site, 'assets', 'favicon.svg'), path.join(output, 'public', 'favicon.svg'))
 }
+if (existsSync(path.join(site, 'assets', 'apple-touch-icon.png'))) {
+  await cp(path.join(site, 'assets', 'apple-touch-icon.png'), path.join(output, 'public', 'apple-touch-icon.png'))
+}
 const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false

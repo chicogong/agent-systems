@@ -203,6 +203,7 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
     ...(publicMode
       ? [
           ['meta', { name: 'msvalidate.01', content: 'B543FF67D291AA27F8D470ADEA45F876' }],

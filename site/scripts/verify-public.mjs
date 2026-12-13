@@ -66,7 +66,7 @@ async function collect(directory) {
   }
 }
 await collect(dist)
-const allowedPng = new Set(['assets/share/book.png', 'assets/share/cover.png'].map((file) => path.join(dist, file)))
+const allowedPng = new Set(['assets/share/book.png', 'assets/share/cover.png', 'apple-touch-icon.png'].map((file) => path.join(dist, file)))
 if (allFiles.some((file) => file.endsWith('.excalidraw') ||
   (file.endsWith('.png') && !allowedPng.has(file)) ||
   (file.endsWith('.zip') && file !== (markdownPath && path.join(dist, markdownPath))) ||
