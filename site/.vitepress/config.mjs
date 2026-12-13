@@ -116,7 +116,7 @@ export default defineConfig({
       alternateName: 'Illustrated Agent Systems',
       url: `${siteUrl}/`,
       inLanguage: 'zh-CN',
-      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 42 组原创手绘 Excalidraw 矢量架构图与 7 组零依赖交互实验台。',
+      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 42 组原创手绘矢量架构图与 7 组浏览器交互实验台。',
       author: identity,
       publisher: { '@type': 'Organization', name: 'Aimake', url: 'https://aimake.cc' },
       isAccessibleForFree: true
@@ -146,7 +146,7 @@ export default defineConfig({
     sidebarMenuLabel: '目录',
     returnToTopLabel: '回到顶部',
     skipToContentLabel: '跳到正文',
-    logo: false,
+    logo: '/favicon.svg',
     nav: publicMode ? [
       { text: '开始阅读', link: '/' },
       { text: '学习与应用', link: '/learning-and-practice' },
@@ -201,10 +201,13 @@ export default defineConfig({
     },
     socialLinks: publicMode ? [{ icon: 'github', link: 'https://github.com/chicogong/agent-systems' }] : []
   },
-  head: publicMode
-    ? [
-        ['meta', { name: 'msvalidate.01', content: 'B543FF67D291AA27F8D470ADEA45F876' }],
-        ...(process.env.GOOGLE_SITE_VERIFICATION ? [['meta', { name: 'google-site-verification', content: process.env.GOOGLE_SITE_VERIFICATION }]] : [])
-      ]
-    : [['meta', { name: 'robots', content: 'noindex,nofollow' }]]
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ...(publicMode
+      ? [
+          ['meta', { name: 'msvalidate.01', content: 'B543FF67D291AA27F8D470ADEA45F876' }],
+          ...(process.env.GOOGLE_SITE_VERIFICATION ? [['meta', { name: 'google-site-verification', content: process.env.GOOGLE_SITE_VERIFICATION }]] : [])
+        ]
+      : [['meta', { name: 'robots', content: 'noindex,nofollow' }]])
+  ]
 })

@@ -80,4 +80,7 @@ if (existsSync(path.join(repo, 'book/assets/cover-preview.png'))) {
 }
 const indexNowKey = '8d470adea45f876b543ff67d291aa27f'
 await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
+if (existsSync(path.join(site, 'assets', 'favicon.svg'))) {
+  await cp(path.join(site, 'assets', 'favicon.svg'), path.join(output, 'public', 'favicon.svg'))
+}
 console.log(`Prepared ${pages.length} pages; checked ${checkedFallbacks.size} sample-external paths on origin/main ${remoteMain.slice(0, 12)}.`)
