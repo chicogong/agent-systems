@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -268,6 +269,9 @@ if (availableColumnAudios.size > 0) {
 }
 const indexNowKey = '8d470adea45f876b543ff67d291aa27f'
 await writeFile(path.join(output, 'public', `${indexNowKey}.txt`), indexNowKey)
+if (existsSync(path.join(site, 'assets', 'favicon.svg'))) {
+  await cp(path.join(site, 'assets', 'favicon.svg'), path.join(output, 'public', 'favicon.svg'))
+}
 const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
