@@ -1,3 +1,4 @@
+import { readerRoutes } from './reader-routes.mjs'
 import { createHash } from 'node:crypto'
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -92,6 +93,19 @@ for (let start = 0; start < files.length; start += 4) {
   await Promise.all(files.slice(start, start + 4).map(async ([path, file]) => {
     try { await compare(path, file) } catch (error) { failures.push(error.message) }
   }))
+}
+
+if (process.env.DEPLOY_TARGET === 'vercel') {
+  for (const { source, destination } of readerRoutes(hasPdf).redirects) {
+    const response = await fetch(new URL(source, site), {
+      method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(20000)
+    })
+    const location = response.headers.get('location')
+    if (response.status !== 307 || !location || new URL(location, site).href !== new URL(destination, site).href) {
+      failures.push(`${source}: expected temporary redirect to ${destination}`)
+    }
+  }
+  await compare('/favicon.svg', 'favicon.svg')
 }
 
 const privatePaths = [
