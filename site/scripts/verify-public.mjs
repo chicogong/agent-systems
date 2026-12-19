@@ -1,3 +1,4 @@
+import { readerRoutes } from './reader-routes.mjs'
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -26,7 +27,11 @@ if (version.analytics !== (process.env.VITE_READER_ANALYTICS === '1' ? 'vercel-a
 const markdownPath = markdownPublished ? `book/agent-systems-md-${version.markdownSourceCommit.slice(0, 12)}.zip` : null
 
 if (process.env.DEPLOY_TARGET === 'vercel') {
-  const config = { cleanUrls: true }
+  const config = readerRoutes(pdfPublished)
+  for (const { destination } of config.redirects) {
+    const target = destination === '/downloads' ? 'downloads.html' : destination.slice(1)
+    if (!(await stat(path.join(dist, target))).isFile()) throw new Error('Missing redirect target: ' + target)
+  }
   if (pdfPublished) config.headers = [{ source: '/' + pdfPath, headers: [
     { key: 'X-Robots-Tag', value: 'noindex' },
     { key: 'Content-Disposition', value: 'inline; filename="agent-systems-public-preview.pdf"' }

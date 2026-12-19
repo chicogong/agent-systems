@@ -61,7 +61,7 @@ SITE_URL=https://books.aimake.cc DEPLOY_TARGET=vercel npm run build:public
 
 Vercel 部署前须人工核对 `dist/pdf.html`、`dist/book/agent-systems-public-preview.pdf`、`dist/vercel.json` 和构建日志，再从同一份 `dist/` 部署。`verify:live` 会在 PDF 模式下连同文件字节和线上 `X-Robots-Tag` 一起检查。构建和测试通过并非权益许可或作者的公开发布决定。
 
-目前 Vercel 项目未连接 Git；部署前先从最终书稿重新构建并通过门禁，再把 `dist/` 部署到已有的 `agent-systems-reader` 项目。例如从 `site/` 执行 `vercel link --cwd .vitepress/dist --scope chico-projects --project agent-systems-reader --yes`，核对生成的 `dist/vercel.json` 和链接的项目，再执行 `vercel deploy --cwd .vitepress/dist --prod --yes`。不要让 Vercel 构建直接读取书稿仓库，也不要把推送工作树等同于网站部署。
+Vercel 项目 agent-systems-reader 已连接 Git，项目根目录为 site。Git 构建使用 site/vercel.json，默认不提供 PDF。检查部署状态，忽略构建不会发布新版。手动交付只使用通过检查的公开 dist 及其中生成的 vercel.json，不上传书稿目录。启用 PDF 时须使用生成的配置，以保留下载响应头并取消 /pdf 跳转。部署后从 site 运行 DEPLOY_TARGET=vercel npm run verify:live，检查无扩展名章节、旧图标和下载入口。
 
 部署后，在**实际部署的同一份 `dist/`** 仍在本地时运行 `LIVE_URL=https://books.aimake.cc npm run verify:live`。脚本逐一比较 sitemap 中的 HTML、所有展示 SVG、分享配图、离线包、sitemap/robots/字体说明与本地构建的 SHA-256，并检查四个私有路径仍为 404。它只读取线上公开资源，不改变部署；不要在验收前重建 `dist/`：实测同一提交的重复 VitePress 构建仍可能产生不同的前端资源哈希，新产物的 HTML 因引用改变而不能与旧部署逐字节比较。
 
