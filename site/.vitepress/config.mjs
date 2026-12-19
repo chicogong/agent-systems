@@ -100,13 +100,18 @@ export default defineConfig({
     )
     const identity = {
       '@type': 'Person',
+      '@id': 'https://chico.aimake.cc/#person',
       name: 'Chico Gong',
-      alternateName: 'chicogong',
+      alternateName: ['宫浩然', 'Haoran Gong', 'chicogong'],
+      jobTitle: 'Realtime Voice & AI Systems Engineer',
       url: 'https://chico.aimake.cc',
       sameAs: [
         'https://github.com/chicogong',
         'https://blog.aimake.cc',
-        'https://aimake.cc'
+        'https://products.aimake.cc',
+        'https://aimake.cc',
+        'https://x.com/chicogong',
+        'https://www.linkedin.com/in/chicogong/'
       ]
     }
     const book = {

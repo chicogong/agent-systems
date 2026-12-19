@@ -333,7 +333,7 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
 
 ## 关于作者
 
-本书由 **Chico Gong**（chicogong）撰写并持续维护，专注 AI Agent 工程架构、上下文与缓存经济学、分层护栏与评测回归，同时维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 与 [Aimake](https://aimake.cc/) 开源及产品矩阵。
+本书由 **Chico Gong**（宫浩然，chicogong）撰写并持续维护——实时语音与 AI 系统工程师、独立产品开发者，专注语音 AI、Agent 工程架构、上下文与缓存经济学、分层护栏与评测回归，同时维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 与 [Aimake](https://aimake.cc/) 开源及产品矩阵。
 
 [完整作者简介](/back/about-author) · [个人主页](https://chico.aimake.cc/) · [技术博客](https://blog.aimake.cc/) · [GitHub](https://github.com/chicogong) · [联系邮箱](mailto:ghr7719@gmail.com)
 
@@ -353,7 +353,7 @@ ${contents}
 
 ---
 
-原创文字与图：[Chico Gong（chicogong）](/back/about-author) 与贡献者，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供；引用的上游项目、商标和外部材料归各自权利人。网站与[源码仓](https://github.com/chicogong/agent-systems)分别发布。
+原创文字与图：[Chico Gong（宫浩然）](/back/about-author) 与贡献者，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供；引用的上游项目、商标和外部材料归各自权利人。网站与[源码仓](https://github.com/chicogong/agent-systems)分别发布。
 `
 await writeFile(path.join(output, 'index.md'), home)
 const generalFeedback = feedbackMailto('《图解 Agent 系统》阅读反馈', '章节或页面：\n阅读版本：' + sourceVersion + '\n问题或建议：\n相关证据/链接（如有）：\n')
@@ -489,7 +489,7 @@ const llmsTxt = [
   `- [更新雷达（What's New）](${origin}/whats-new): 老读者增量阅读清单与最新架构变化索引`,
   `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
   `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,
-  `- [关于作者](${origin}/back/about-author): 作者 Chico Gong（chicogong）简介、个人主页、技术博客与联系方式`,
+  `- [关于作者](${origin}/back/about-author): 作者 Chico Gong（宫浩然，chicogong，实时语音与 AI 系统工程师）简介、个人主页、技术博客与联系方式`,
   `- [版本与校验清单](${origin}/version.json): 当前站点提交号与下载文件 SHA-256`,
   '- [公开源码仓](https://github.com/chicogong/agent-systems): 正文、可编辑 Excalidraw 图源、7 组实验与生产参考脚手架',
   '',

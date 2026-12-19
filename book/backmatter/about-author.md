@@ -1,6 +1,6 @@
 # 作者简介
 
-**Chico Gong**（`chicogong`）长期从事 AI Agent 系统研究与工程实践，重点关注工具调用与协议边界、上下文与前缀缓存经济学、分层护栏（Guardrails）、评测回归以及复杂多步任务的可靠执行与协作。
+**Chico Gong**（宫浩然，`chicogong`），实时语音与 AI 系统工程师、独立产品开发者，长期从事语音 AI 与 AI Agent 系统研究与工程实践，重点关注工具调用与协议边界、上下文与前缀缓存经济学、分层护栏（Guardrails）、评测回归以及复杂多步任务的可靠执行与协作。
 
 在写作之外，维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 矢量绘图与导出工具，并持续构建 [Aimake（爱创工坊）](https://aimake.cc/) 旗下的 AI 工程与创作产品矩阵。习惯直接对照一线开源项目的固定版本源码做拆解，用可编辑架构图和零依赖实验把黑盒机制讲清楚。
 
