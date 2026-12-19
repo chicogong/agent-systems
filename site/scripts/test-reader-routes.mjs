@@ -12,3 +12,9 @@ for (const pdf of [true, false]) {
     assert.ok(config.redirects.every(r => r.permanent === false))
   })
 }
+
+test('Git build without downloadable PDF has the same routes as the public artifact', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'))
+  assert.deepEqual(config, readerRoutes(false))
+})
