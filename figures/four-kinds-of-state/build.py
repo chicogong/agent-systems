@@ -28,7 +28,7 @@ def main() -> None:
         ),
         (
             "c2",
-            572,
+            592,
             114,
             GREEN,
             "#ebfaf2",
@@ -48,7 +48,7 @@ def main() -> None:
         ),
         (
             "c4",
-            572,
+            592,
             344,
             AMBER,
             "#fff8eb",
@@ -59,12 +59,12 @@ def main() -> None:
     ]
 
     for key, x, y, color, fill, heading, sub, body in cards:
-        d.box(key, x, y, 512, 206, color, fill)
-        d.text(f"{key}-h", heading, x + 20, y + 16, 472, 21, color)
-        d.text(f"{key}-s", sub, x + 20, y + 52, 472, 19, INK)
-        d.text(f"{key}-b", body, x + 20, y + 90, 476, 19, MUTED)
+        d.box(key, x, y, 540, 206, color, fill)
+        d.text(f"{key}-h", heading, x + 18, y + 16, 504, 21, color)
+        d.text(f"{key}-s", sub, x + 18, y + 52, 504, 19, INK)
+        d.text(f"{key}-b", body, x + 18, y + 90, 504, 19, MUTED)
 
-    d.box("combo", 28, 572, 1056, 56, INK, "#f8fafc")
+    d.box("combo", 28, 572, 1104, 56, INK, "#f8fafc")
     d.text(
         "combo-t",
         "生产组合：④ 快照兜底长流程断点 + ② 常驻文件锁死红线 + ① 管当场分支 + ③ 按需补跨月背景",
