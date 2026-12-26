@@ -79,4 +79,8 @@ test('multi-theme reading palettes, zero-FOUC boot, and performance controls rem
   assert.match(themeCss, /html\[data-reader-theme='sage'\]/)
   assert.match(themeCss, /html\.dark \.trace-player-pane/)
   assert.match(themeCss, /html\.dark \.reading-position-badge\.is-lab/)
+  assert.match(themeIndex, /touchstart/)
+  assert.match(themeCss, /touch-action:\s*manipulation/)
+  assert.match(themeCss, /overscroll-behavior-y:\s*contain/)
+  assert.match(themeCss, /safe-area-inset-bottom/)
 })

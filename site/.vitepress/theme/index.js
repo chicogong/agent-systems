@@ -336,6 +336,7 @@ function installReaderControls() {
       document.head.append(hint)
     }
     document.addEventListener('pointerenter', (event) => maybePrefetch(event.target), { capture: true, passive: true })
+    document.addEventListener('touchstart', (event) => maybePrefetch(event.target), { capture: true, passive: true })
     document.addEventListener('focusin', (event) => maybePrefetch(event.target), { capture: true, passive: true })
   }
 }

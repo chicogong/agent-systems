@@ -2208,3 +2208,153 @@ html[data-reader-theme='sage'] .trace-player-pane,
 html[data-reader-theme='sage'] .trace-player-pane pre {
   background: var(--reader-paper-elevated);
 }
+
+/* ==========================================================================
+   Mobile & Touch Ergonomics, 0ms Tap Delay, Scroll Isolation & Micro-Motion
+   ========================================================================== */
+:root {
+  --reader-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a,
+button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vp-doc .reader-start:active,
+.vp-doc .topic-card:active,
+.vp-doc .figure-open:active,
+.vp-doc .figure-original:active,
+.reader-theme-swatch:active,
+.reader-back-to-top:active,
+.reader-actions button:active,
+.trace-player button:active,
+.reading-position-links a:active {
+  transform: scale(0.97);
+}
+
+.VPSidebar,
+.VPNavScreen,
+dialog.figure-viewer,
+.figure-viewer-stage {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vp-doc table,
+.vp-doc div[class*='language-'] pre {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.VPLocalNav {
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+}
+
+@keyframes reader-viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog.figure-viewer[open] {
+  animation: reader-viewer-in 0.18s var(--reader-ease);
+}
+
+.reader-back-to-top {
+  transition:
+    opacity 0.22s var(--reader-ease),
+    transform 0.22s var(--reader-ease),
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+@media (max-width: 720px) {
+  .vp-doc {
+    overflow-wrap: break-word;
+  }
+
+  .vp-doc p,
+  .vp-doc li {
+    line-height: 1.82;
+  }
+
+  .vp-doc .figure-open,
+  .vp-doc .figure-original,
+  .reading-position-links a,
+  .figure-viewer-bar button,
+  .trace-player-controls button,
+  .VPNavScreen .reader-theme-swatch {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reader-back-to-top {
+    width: 44px;
+    height: 44px;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .figure-viewer,
+  .VPNavScreen {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .VPNavScreen .reader-theme-picker {
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .VPNavScreen .reader-theme-swatch {
+    flex: 1 1 0;
+    padding: 6px 4px;
+    font-size: 0.82rem;
+  }
+
+  /* Match table horizontal scroll fade edges across Sepia & Sage themes too */
+  html[data-reader-theme='sepia'] .vp-doc table {
+    background-image:
+      linear-gradient(to right, var(--reader-paper-elevated) 30%, rgba(250, 243, 229, 0)),
+      linear-gradient(to left, var(--reader-paper-elevated) 30%, rgba(250, 243, 229, 0)) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(43, 33, 24, 0.16), rgba(43, 33, 24, 0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(43, 33, 24, 0.16), rgba(43, 33, 24, 0)) 100% 0;
+  }
+
+  html[data-reader-theme='sage'] .vp-doc table {
+    background-image:
+      linear-gradient(to right, var(--reader-paper-elevated) 30%, rgba(243, 248, 241, 0)),
+      linear-gradient(to left, var(--reader-paper-elevated) 30%, rgba(243, 248, 241, 0)) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(26, 43, 34, 0.16), rgba(26, 43, 34, 0)),
+      radial-gradient(farthest-side at 100% 50%, rgba(26, 43, 34, 0.16), rgba(26, 43, 34, 0)) 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.figure-viewer[open] {
+    animation: none !important;
+  }
+  .vp-doc .reader-start:active,
+  .vp-doc .topic-card:active,
+  .vp-doc .figure-open:active,
+  .vp-doc .figure-original:active,
+  .reader-theme-swatch:active,
+  .reader-back-to-top:active,
+  .reader-actions button:active,
+  .trace-player button:active,
+  .reading-position-links a:active {
+    transform: none !important;
+  }
+}
