@@ -92,6 +92,10 @@ def dispatch_modules(state: AuditState):
 
 随着编码与研发类 Agent 进入长程多任务阶段，生产实践已经把“派子任务”进一步细分成三种成本与隔离粒度截然不同的运行原语（详见专栏[《多 Agent 并行编排与 Worktree 隔离》](../columns/antigravity-parallel-orchestration.md)与[《Model + Harness 总纲》](../columns/model-plus-harness.md)）：
 
+![多 Agent 隔离三档位：Subagent · Fork · Git Worktree](../../figures/subagent-isolation-modes/diagram.svg)
+
+[图的文字说明](../../figures/subagent-isolation-modes/README.md) · [可编辑图源](../../figures/subagent-isolation-modes/scene.excalidraw) · [PNG 预览](../../figures/subagent-isolation-modes/preview.png) · [单独打开 SVG 放大阅读](../../figures/subagent-isolation-modes/diagram.svg)
+
 | 隔离原语 | 上下文与缓存特征 | 物理写入隔离 | 适用场景 | 常见翻车点与成本账 |
 | --- | --- | --- | --- | --- |
 | **只读 Subagent**（全新隔离窗口） | 不继承主会话全量历史，只收最小任务契约，回传结构化摘要 | 无写权限或只读工具白名单 | 翻查 20+ 文件调用链、跨源文档调研、独立安全审计 | 若把主会话几万字硬塞给子代理，既破坏隔离又浪费 Token |

@@ -61,6 +61,10 @@
 
 在 2026 年的工程演进中，分层护栏进一步沉淀为一套更系统的 **Harness Engineering（宿主工程）** 方法论（完整对照见专栏[《Model + Harness》](../columns/model-plus-harness.md)与[《Coding Agent 5 倍效率手册》](../columns/agentic-dev-harness-playbook.md)）。其核心分界线只有一条：**把“风格偏好”留在概率域（提示词 / Skill），把“不可妥协的红线”下沉到确定性域（宿主运行时代码）**：
 
+![Harness Engineering：用确定性门禁替代口头提示](../../figures/harness-engineering-loop/diagram.svg)
+
+[图的文字说明](../../figures/harness-engineering-loop/README.md) · [可编辑图源](../../figures/harness-engineering-loop/scene.excalidraw) · [PNG 预览](../../figures/harness-engineering-loop/preview.png) · [单独打开 SVG 放大阅读](../../figures/harness-engineering-loop/diagram.svg)
+
 1. **短地图 + 机械红线**：把仓库约定压缩成不超过 100 行的 `AGENTS.md` / `CLAUDE.md` 索引地图（详细规范按需读 `docs/`），而禁改路径、提交前必过类型检查与单测全部交由 `PreToolUse` / `PostToolUse` / `Stop` Hook 强制执行。
 2. **报错自带修复指令的自定义 Linter**：当静态架构检查拦截违规依赖时，在 `stderr` 里直接写明允许的导入路径与修复模板，让报错本身成为下一轮精准上下文，Agent 看一眼即可自愈。
 3. **拆开运动员与裁判（Generator vs Evaluator）**：高风险改动避免让同一个模型“既写实现又审自己”，而是引入独立验收器（真实浏览器 Playwright/CDP 实跑、异构模型 `@verifier` 交叉复核，以及人工必审测试 Diff 防止断言被偷偷放宽）。
