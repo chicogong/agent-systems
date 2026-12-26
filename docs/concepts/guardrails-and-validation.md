@@ -57,6 +57,15 @@
 1. **有界自纠重试**：把具体的 Schema 缺失字段或脱敏告警喂回模型，限制最多重生成 1–2 次；
 2. **安全降级或转人工**：超过重试上限仍不合规时，返回确定性的兜底提示并记录命中规则与上下文快照，供后续回归评测复盘。
 
+## 5. 从口头提示到 Harness 工程：把护栏焊死在运行时
+
+在 2026 年的工程演进中，分层护栏进一步沉淀为一套更系统的 **Harness Engineering（宿主工程）** 方法论（完整对照见专栏[《Model + Harness》](../columns/model-plus-harness.md)与[《Coding Agent 5 倍效率手册》](../columns/agentic-dev-harness-playbook.md)）。其核心分界线只有一条：**把“风格偏好”留在概率域（提示词 / Skill），把“不可妥协的红线”下沉到确定性域（宿主运行时代码）**：
+
+1. **短地图 + 机械红线**：把仓库约定压缩成不超过 100 行的 `AGENTS.md` / `CLAUDE.md` 索引地图（详细规范按需读 `docs/`），而禁改路径、提交前必过类型检查与单测全部交由 `PreToolUse` / `PostToolUse` / `Stop` Hook 强制执行。
+2. **报错自带修复指令的自定义 Linter**：当静态架构检查拦截违规依赖时，在 `stderr` 里直接写明允许的导入路径与修复模板，让报错本身成为下一轮精准上下文，Agent 看一眼即可自愈。
+3. **拆开运动员与裁判（Generator vs Evaluator）**：高风险改动避免让同一个模型“既写实现又审自己”，而是引入独立验收器（真实浏览器 Playwright/CDP 实跑、异构模型 `@verifier` 交叉复核，以及人工必审测试 Diff 防止断言被偷偷放宽）。
+4. **随模型升级定期给 Harness 做减法**：每换一代更强模型，主动清理为旧模型编写的繁琐步骤兜底，只保留外部确定性验收、权限边界与成本纪律，避免重型脚手架反过来变成限制模型的“牢笼”。
+
 ## 来源与边界
 
 本篇整理自行业公开工程实践（含 [OpenAI《A Practical Guide to Building AI Agents》](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) 中的 Guardrails 与工具风险分级原则），并结合本书 [审批、沙箱与工作目录](approval-vs-sandbox.md) 与 [证据契约实验](../labs/evidence-contract.md) 的控制流抽象写成；文中不针对特定商业分类器模型给出误杀率或拦截率跑分，实际阈值与脱敏规则需结合业务合规要求在本地回归集上实测校准。

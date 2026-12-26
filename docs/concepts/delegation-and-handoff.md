@@ -88,6 +88,18 @@ def dispatch_modules(state: AuditState):
 - [状态与合并规则](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/graph/state.py#L131-L145) · [示例状态与条件边](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/types.py#L751-L775) · [条件边入口](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/langgraph/graph/state.py#L982-L1030)
 - [官方 Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
+## 三种生产隔离粒度选型：只读 Subagent、共享缓存 Fork 与 Git Worktree 并行
+
+随着编码与研发类 Agent 进入长程多任务阶段，生产实践已经把“派子任务”进一步细分成三种成本与隔离粒度截然不同的运行原语（详见专栏[《多 Agent 并行编排与 Worktree 隔离》](../columns/antigravity-parallel-orchestration.md)与[《Model + Harness 总纲》](../columns/model-plus-harness.md)）：
+
+| 隔离原语 | 上下文与缓存特征 | 物理写入隔离 | 适用场景 | 常见翻车点与成本账 |
+| --- | --- | --- | --- | --- |
+| **只读 Subagent**（全新隔离窗口） | 不继承主会话全量历史，只收最小任务契约，回传结构化摘要 | 无写权限或只读工具白名单 | 翻查 20+ 文件调用链、跨源文档调研、独立安全审计 | 若把主会话几万字硬塞给子代理，既破坏隔离又浪费 Token |
+| **共享缓存 Fork**（同前缀侧边分支） | 复用主会话已建立的 KV Prefix Cache，从当前节点分叉执行 | 仅限轻量局部任务或只读侧边问询（如 `/btw`） | 刚改完主逻辑顺手补单测、查一个旁枝报错而不污染主思路 | 改动前缀或长期不分叉合并，会导致缓存失效与状态漂移 |
+| **Git Worktree 并行**（操作系统级隔离） | 每个 Worker 拥有独立工作目录、独立分支与独立构建/测试进程 | 完整目录与依赖锁隔离，通过合并队列统一合入 | 同时推进 2–3 条独立需求、跨模块大重构、并行跑异构模型方案对比 | 多个并行 Agent 若共用同一目录，会触发锁文件冲突与覆盖彼此改动 |
+
+工程选型的底线很朴素：**能用单代理 + 强验收器解决的局部改动，绝不硬拆多 Agent**。Anthropic 在长程应用开发复盘中披露过一组真实账单对比：单代理完成一个原型约耗时 20 分钟、花费 9 美元，而开启全套 Planner + Generator + Evaluator 多代理流水线跑满 6 小时则花费约 200 美元——成品完整度显著更高，但多 Agent 带来的协调通信税与 Token 放大效应真实存在，只有在“上下文明显溢出”“需要异构模型交叉验收”或“存在多条可物理并行的独立任务线”时才值得投入。
+
 ## 来源与边界
 
 本章基于固定提交的静态源码与官方文档审读编写：LangGraph Python 包固定在提交 [`bdb85b5a`](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/pyproject.toml#L5-L13)（其[项目元数据](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/pyproject.toml#L5-L13)与[许可证](https://github.com/langchain-ai/langgraph/blob/bdb85b5aa87a21de68371d2e534b81aeed398f57/libs/langgraph/LICENSE#L1-L20)标明采用 MIT 协议），本章仅提炼并链接其公开机制，配图为本书自绘架构图；未对大规模并发子图做压测或故障注入实验。
