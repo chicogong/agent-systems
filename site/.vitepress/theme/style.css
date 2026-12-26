@@ -2139,3 +2139,72 @@ html[data-reader-theme='sage'] .vp-doc img[src*='/assets/figures/'][src$='/diagr
 html[data-reader-theme='sage'] .reader-hero img {
   box-shadow: 8px 8px 0 #C5D6C0;
 }
+
+/* Exact dark-mode fixes verified via live Chrome QA on /labs/prefix-cache */
+html.dark .reading-position-badge.is-code {
+  background: rgba(212, 165, 92, 0.16);
+  color: #EBC785;
+  border-color: rgba(212, 165, 92, 0.36);
+}
+
+html.dark .reading-position-badge.is-lab {
+  background: rgba(82, 184, 134, 0.16);
+  color: #8FE0B4;
+  border-color: rgba(82, 184, 134, 0.38);
+}
+
+html.dark .reading-position-badge.is-comparison {
+  background: rgba(224, 122, 95, 0.16);
+  color: #F2A58F;
+  border-color: rgba(224, 122, 95, 0.38);
+}
+
+html.dark .trace-player-mode[aria-pressed='true'],
+html.dark .trace-player-pill[aria-current='step'],
+html.dark .reader-actions button.reader-ai-pack,
+html.dark .reader-actions button.reader-ai-pack:hover,
+html.dark .figure-viewer-bar button.figure-viewer-zoom[aria-pressed='true'] {
+  color: #0E151B;
+}
+
+html.dark .trace-player-verdict[data-tone='ok'] {
+  background: rgba(74, 173, 122, 0.15);
+  border-color: rgba(74, 173, 122, 0.38);
+  color: #B4ECCB;
+}
+
+html.dark .trace-player-verdict[data-tone='warn'] {
+  background: rgba(224, 174, 79, 0.15);
+  border-color: rgba(224, 174, 79, 0.38);
+  color: #F4D58D;
+}
+
+html.dark .trace-player-verdict[data-tone='danger'] {
+  background: rgba(224, 122, 95, 0.15);
+  border-color: rgba(224, 122, 95, 0.4);
+  color: #F5B29E;
+}
+
+html.dark .trace-player-pane,
+html.dark .trace-player-pane pre {
+  background: #141B22;
+  color: var(--reader-ink);
+  border-color: var(--reader-rule);
+}
+
+html.dark .chapter-video-kicker {
+  background: rgba(224, 122, 95, 0.16);
+  border-color: rgba(224, 122, 95, 0.38);
+  color: #F2A58F;
+}
+
+/* Also refine Sepia & Sage badges and TracePlayer panes for cohesion */
+html[data-reader-theme='sepia'] .trace-player-pane,
+html[data-reader-theme='sepia'] .trace-player-pane pre {
+  background: var(--reader-paper-elevated);
+}
+
+html[data-reader-theme='sage'] .trace-player-pane,
+html[data-reader-theme='sage'] .trace-player-pane pre {
+  background: var(--reader-paper-elevated);
+}
