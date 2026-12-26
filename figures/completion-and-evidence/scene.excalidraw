@@ -80,7 +80,7 @@
     {
       "id": "req",
       "type": "rectangle",
-      "x": 20,
+      "x": 12,
       "y": 140,
       "width": 284,
       "height": 186,
@@ -110,7 +110,7 @@
     {
       "id": "req-step",
       "type": "text",
-      "x": 38,
+      "x": 30,
       "y": 158,
       "width": 248,
       "height": 26,
@@ -147,7 +147,7 @@
     {
       "id": "req-title",
       "type": "text",
-      "x": 38,
+      "x": 30,
       "y": 190,
       "width": 248,
       "height": 27,
@@ -184,7 +184,7 @@
     {
       "id": "req-body",
       "type": "text",
-      "x": 48,
+      "x": 40,
       "y": 230,
       "width": 216,
       "height": 74,
@@ -221,7 +221,7 @@
     {
       "id": "claim",
       "type": "rectangle",
-      "x": 20,
+      "x": 12,
       "y": 378,
       "width": 284,
       "height": 168,
@@ -251,7 +251,7 @@
     {
       "id": "claim-step",
       "type": "text",
-      "x": 38,
+      "x": 30,
       "y": 396,
       "width": 248,
       "height": 26,
@@ -288,7 +288,7 @@
     {
       "id": "claim-title",
       "type": "text",
-      "x": 38,
+      "x": 30,
       "y": 428,
       "width": 248,
       "height": 27,
@@ -325,7 +325,7 @@
     {
       "id": "claim-body",
       "type": "text",
-      "x": 38,
+      "x": 30,
       "y": 468,
       "width": 248,
       "height": 49,
@@ -362,7 +362,7 @@
     {
       "id": "trap",
       "type": "rectangle",
-      "x": 394,
+      "x": 344,
       "y": 122,
       "width": 396,
       "height": 132,
@@ -392,7 +392,7 @@
     {
       "id": "trap-title",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 142,
       "width": 364,
       "height": 26,
@@ -429,7 +429,7 @@
     {
       "id": "trap-body",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 180,
       "width": 332,
       "height": 49,
@@ -466,7 +466,7 @@
     {
       "id": "gate",
       "type": "rectangle",
-      "x": 394,
+      "x": 344,
       "y": 290,
       "width": 396,
       "height": 276,
@@ -496,7 +496,7 @@
     {
       "id": "gate-step",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 310,
       "width": 364,
       "height": 27,
@@ -533,7 +533,7 @@
     {
       "id": "gate-1",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 350,
       "width": 364,
       "height": 25,
@@ -570,7 +570,7 @@
     {
       "id": "gate-2",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 394,
       "width": 364,
       "height": 25,
@@ -607,7 +607,7 @@
     {
       "id": "gate-3",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 438,
       "width": 364,
       "height": 25,
@@ -644,7 +644,7 @@
     {
       "id": "gate-note",
       "type": "text",
-      "x": 410,
+      "x": 360,
       "y": 496,
       "width": 364,
       "height": 25,
@@ -681,7 +681,7 @@
     {
       "id": "rework",
       "type": "rectangle",
-      "x": 880,
+      "x": 830,
       "y": 134,
       "width": 292,
       "height": 142,
@@ -711,7 +711,7 @@
     {
       "id": "rw-title",
       "type": "text",
-      "x": 898,
+      "x": 848,
       "y": 154,
       "width": 256,
       "height": 29,
@@ -748,7 +748,7 @@
     {
       "id": "rw-body",
       "type": "text",
-      "x": 898,
+      "x": 848,
       "y": 194,
       "width": 256,
       "height": 49,
@@ -785,7 +785,7 @@
     {
       "id": "accept",
       "type": "rectangle",
-      "x": 880,
+      "x": 830,
       "y": 338,
       "width": 292,
       "height": 228,
@@ -815,7 +815,7 @@
     {
       "id": "ac-step",
       "type": "text",
-      "x": 898,
+      "x": 848,
       "y": 358,
       "width": 256,
       "height": 26,
@@ -852,7 +852,7 @@
     {
       "id": "ac-title",
       "type": "text",
-      "x": 898,
+      "x": 848,
       "y": 390,
       "width": 256,
       "height": 29,
@@ -889,7 +889,7 @@
     {
       "id": "ac-body",
       "type": "text",
-      "x": 898,
+      "x": 848,
       "y": 434,
       "width": 260,
       "height": 74,
@@ -926,9 +926,9 @@
     {
       "id": "a-req-gate",
       "type": "arrow",
-      "x": 304,
+      "x": 296,
       "y": 250,
-      "width": 90,
+      "width": 48,
       "height": 110,
       "angle": 0,
       "strokeColor": "#3578e5",
@@ -956,7 +956,7 @@
           0
         ],
         [
-          90,
+          48,
           110
         ]
       ],
@@ -970,9 +970,9 @@
     {
       "id": "a-claim-trap",
       "type": "arrow",
-      "x": 304,
+      "x": 296,
       "y": 412,
-      "width": 90,
+      "width": 48,
       "height": -224,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1000,15 +1000,15 @@
           0
         ],
         [
-          44,
+          24,
           0
         ],
         [
-          44,
+          24,
           -224
         ],
         [
-          90,
+          48,
           -224
         ]
       ],
@@ -1022,9 +1022,9 @@
     {
       "id": "a-claim-gate",
       "type": "arrow",
-      "x": 304,
+      "x": 296,
       "y": 464,
-      "width": 90,
+      "width": 48,
       "height": 0,
       "angle": 0,
       "strokeColor": "#7c52e0",
@@ -1052,7 +1052,7 @@
           0
         ],
         [
-          90,
+          48,
           0
         ]
       ],
@@ -1066,7 +1066,7 @@
     {
       "id": "a-trap-rw",
       "type": "arrow",
-      "x": 790,
+      "x": 740,
       "y": 188,
       "width": 90,
       "height": 0,
@@ -1110,7 +1110,7 @@
     {
       "id": "a-gate-rw",
       "type": "arrow",
-      "x": 790,
+      "x": 740,
       "y": 346,
       "width": 90,
       "height": -114,
@@ -1140,11 +1140,11 @@
           0
         ],
         [
-          45,
+          50,
           0
         ],
         [
-          45,
+          50,
           -114
         ],
         [
@@ -1162,7 +1162,7 @@
     {
       "id": "a-gate-ac",
       "type": "arrow",
-      "x": 790,
+      "x": 740,
       "y": 464,
       "width": 90,
       "height": 0,
@@ -1206,8 +1206,8 @@
     {
       "id": "lbl-blind",
       "type": "text",
-      "x": 310,
-      "y": 152,
+      "x": 280,
+      "y": 96,
       "width": 82,
       "height": 25,
       "angle": 0,
@@ -1243,7 +1243,7 @@
     {
       "id": "lbl-fail",
       "type": "text",
-      "x": 796,
+      "x": 744,
       "y": 356,
       "width": 82,
       "height": 25,
@@ -1280,7 +1280,7 @@
     {
       "id": "lbl-pass",
       "type": "text",
-      "x": 796,
+      "x": 744,
       "y": 432,
       "width": 82,
       "height": 25,
