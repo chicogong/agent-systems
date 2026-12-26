@@ -279,7 +279,7 @@ const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
 socialTitle: "《图解 Agent 系统》｜从入门到应用的免费中文图解书"
-description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技术产品经理的免费开源中文图解书：用 52 组原创架构图、16 套固定 commit 开源源码与 7 组交互实验，拆透 Agent 循环、上下文与前缀缓存经济学、分层护栏与故障恢复。"
+description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技术产品经理的免费开源中文图解书：用 54 组原创架构图、16 套固定 commit 开源源码与 7 组交互实验，拆透 Agent 循环、上下文与前缀缓存经济学、分层护栏与故障恢复。"
 ---
 
 <div class="reader-hero">
@@ -287,7 +287,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
     <p class="reader-eyebrow">免费开源 AI Agent 图解书 · ${figures.size} 张矢量图 · 16 套源码 · 7 组交互实验</p>
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
-    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 52 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 10 篇前沿专栏，把 Agent 工程黑盒拆透。</p>
+    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 54 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 10 篇前沿专栏，把 Agent 工程黑盒拆透。</p>
     <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（10 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
   </div>
   <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
@@ -322,7 +322,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 ## 22 秒视频速览本书
 
-<ChapterVideo slug="agent-systems" version="v2" title="为什么 Agent 写 Demo 很惊艳，一上线就失控？" duration="00:22" summary="22 秒看懂《图解 Agent 系统》的 42+ 矢量架构图、16 套开源源码锚点与 7 组交互实验。" />
+<ChapterVideo slug="agent-systems" version="v2" title="为什么 Agent 写 Demo 很惊艳，一上线就失控？" duration="00:22" summary="22 秒看懂《图解 Agent 系统》的 44 组主书手绘矢量图 + 10 组前沿专栏图、16 套开源源码锚点与 7 组交互实验。" />
 
 ## 先用一张图建立全局认识
 

@@ -51,6 +51,7 @@ function installReaderControls() {
   const stepsText = dialog.querySelector('.figure-viewer-steps-text')
   const stepPrevButton = dialog.querySelector('.figure-viewer-step-prev')
   const stepNextButton = dialog.querySelector('.figure-viewer-step-next')
+  const viewerTitle = dialog.querySelector('.figure-viewer-title')
   const viewerStage = dialog.querySelector('.figure-viewer-stage')
   const viewerImg = dialog.querySelector('img')
   let lastTrigger = null
@@ -97,6 +98,7 @@ function installReaderControls() {
     setZoom(false)
     viewerImg.src = img.src
     viewerImg.alt = img.alt
+    if (viewerTitle) viewerTitle.textContent = img.alt || '图稿细读'
     const slug = img.src.match(/\/assets\/figures\/([^/]+)\/diagram\.svg/)?.[1]
     const details = slug ? document.getElementById('图的文字说明-' + slug) : null
     const listSteps = Array.from(details?.querySelectorAll('li') ?? [])
@@ -254,6 +256,49 @@ function installReaderControls() {
   markControls()
   revealHashFigureDetails()
   new MutationObserver(markControls).observe(document.body, { childList: true, subtree: true })
+
+  // Smooth reading progress bar + floating back-to-top button (rAF-throttled, GPU-only)
+  if (!document.querySelector('.reading-progress-bar')) {
+    const progressBar = document.createElement('div')
+    progressBar.className = 'reading-progress-bar'
+    progressBar.setAttribute('aria-hidden', 'true')
+    document.body.append(progressBar)
+
+    const backToTop = document.createElement('button')
+    backToTop.type = 'button'
+    backToTop.className = 'reader-back-to-top'
+    backToTop.setAttribute('aria-label', '回到顶部')
+    backToTop.setAttribute('title', '回到顶部')
+    backToTop.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3.5M8 3.5L3.5 8M8 3.5L12.5 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    document.body.append(backToTop)
+
+    backToTop.addEventListener('click', () => {
+      const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      window.scrollTo({ top: 0, behavior })
+    })
+
+    let rafPending = false
+    const syncScrollUI = () => {
+      rafPending = false
+      const docEl = document.documentElement
+      const scrollTop = window.scrollY || docEl.scrollTop || 0
+      const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight)
+      const ratio = maxScroll > 40 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0
+      progressBar.style.transform = `scaleX(${ratio})`
+      progressBar.classList.toggle('is-active', ratio > 0.004)
+      backToTop.classList.toggle('is-visible', scrollTop > 420)
+    }
+    const scheduleSync = () => {
+      if (!rafPending) {
+        rafPending = true
+        requestAnimationFrame(syncScrollUI)
+      }
+    }
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('resize', scheduleSync, { passive: true })
+    window.addEventListener('reader-progress-sync', scheduleSync)
+    syncScrollUI()
+  }
 }
 
 export default {
@@ -264,7 +309,10 @@ export default {
       // Add interactive controls after Vue has hydrated the server markup.
       onMounted(installReaderControls)
       watch(() => route.path, () => {
-        nextTick(() => revealHashFigureDetails())
+        nextTick(() => {
+          revealHashFigureDetails()
+          window.dispatchEvent(new Event('reader-progress-sync'))
+        })
       })
       return () => h(DefaultTheme.Layout, null, {
         'doc-footer-before': () => [h(TracePlayer), h(ReaderActions)]
