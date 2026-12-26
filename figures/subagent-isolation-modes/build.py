@@ -15,9 +15,9 @@ def main() -> None:
     d.text("title", "多 Agent 隔离三档位：Subagent · Fork · Git Worktree", 28, 22, 1140, 31, INK, 6)
     d.text("subtitle", "不是所有并行任务都要开重量级隔离；按上下文复用、KV 缓存与写文件冲突风险选型", 28, 64, 1140, 21, MUTED)
 
-    d.box("orch-box", 320, 116, 560, 96, INK, "#f4f6fa")
-    d.text("orch-tag", "主会话 Orchestrator（拆解任务 · 汇总结果）", 344, 134, 512, 21, INK)
-    d.text("orch-b", "按子任务是否需要历史上下文、是否修改本地文件决定派发档位", 344, 170, 512, 19, MUTED)
+    d.box("orch-box", 280, 116, 640, 96, INK, "#f4f6fa")
+    d.text("orch-tag", "主会话 Orchestrator（拆解任务 · 汇总结果）", 304, 134, 592, 21, INK)
+    d.text("orch-b", "按子任务是否需要历史上下文、是否修改本地文件决定派发档位", 304, 170, 592, 19, MUTED)
 
     d.box("c1-box", 28, 286, 364, 254, BLUE, "#eef5ff")
     d.text("c1-tag", "① Subagent（独立上下文窗口）", 48, 304, 324, 21, BLUE)
@@ -27,7 +27,7 @@ def main() -> None:
         48,
         344,
         324,
-        20,
+        19,
         INK,
     )
 
@@ -39,7 +39,7 @@ def main() -> None:
         438,
         344,
         324,
-        20,
+        19,
         INK,
     )
 
@@ -51,7 +51,7 @@ def main() -> None:
         828,
         344,
         352,
-        20,
+        19,
         INK,
     )
 
