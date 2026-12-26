@@ -2021,6 +2021,16 @@ html.dark .reader-back-to-top {
   }
 }
 
+/* Keep the four swatches, search and hamburger inside a 390px navbar. */
+@media (max-width: 480px) {
+  .VPNavBar .reader-theme-picker {
+    margin-left: 0;
+  }
+  .VPNavBar .content-body {
+    gap: 4px;
+  }
+}
+
 /* Performance containment on major chrome & long-scroll containers */
 .VPSidebar,
 .VPDocAside {
