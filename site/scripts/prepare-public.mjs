@@ -279,7 +279,7 @@ const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
 socialTitle: "《图解 Agent 系统》｜从入门到应用的免费中文图解书"
-description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使用者的免费中文图解书。跟着图与例子学懂 Agent，把方法用到学习和工作；想深入还能对照 Pi、Codex 等开源实现。"
+description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技术产品经理的免费开源中文图解书：用 52 组原创架构图、16 套固定 commit 开源源码与 7 组交互实验，拆透 Agent 循环、上下文与前缀缓存经济学、分层护栏与故障恢复。"
 ---
 
 <div class="reader-hero">
@@ -287,8 +287,8 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
     <p class="reader-eyebrow">免费开源 AI Agent 图解书 · ${figures.size} 张矢量图 · 16 套源码 · 7 组交互实验</p>
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
-    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用一张张职责分明的原生架构图、16 套固定 commit 开源源码与零依赖实验把黑盒拆透；零基础也可只看图与案例入门。</p>
-    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/learning-and-practice">零代码入门实践</a><a href="/downloads">下载 PDF / 离线包</a></div>
+    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 52 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 10 篇前沿专栏，把 Agent 工程黑盒拆透。</p>
+    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（10 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
   </div>
   <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
 </div>
@@ -308,18 +308,17 @@ description: "《图解 Agent 系统》是面向学生、老师和 AI 工具使�
 ## 从你想做的事情开始
 
 <div class="topic-grid">
-  <a class="topic-card" href="/learning-and-practice"><img src="/assets/figures/agent-loop/diagram.svg" width="200" height="125" alt="从资料到带出处回答的运行循环" loading="lazy"><strong>学习、备课或整理工作资料</strong><span>用同一组材料，尝试学习卡片、讨论活动或短简报。</span></a>
-  <a class="topic-card" href="/front/reading-guide#和-ai-一起读"><img src="/assets/figures/context-vs-memory/diagram.svg" width="200" height="125" alt="保存的资料与本轮实际输入的关系" loading="lazy"><strong>请 AI 帮我理解，自己检查</strong><span>解释一个关系，换个例子，留下自己的理解与疑问。</span></a>
-  <a class="topic-card" href="/learning-path"><img src="/assets/figures/pi-architecture/diagram.svg" width="200" height="125" alt="可选深入：Pi 的运行核心与会话外壳" loading="lazy"><strong>探索方向，继续深入技术</strong><span>先积累一份成果，再选应用、源码或工程路线。</span></a>
+  <a class="topic-card" href="/concepts/agent-loop"><img src="/assets/figures/agent-loop/diagram.svg" width="200" height="125" alt="从资料到带出处回答的运行循环" loading="lazy"><strong>先用图解吃透核心机制</strong><span>拆清循环、上下文预算、前缀缓存、护栏与故障恢复。</span></a>
+  <a class="topic-card" href="/columns"><img src="/assets/figures/context-vs-memory/diagram.svg" width="200" height="125" alt="2026 前沿专栏与架构演进" loading="lazy"><strong>追踪 2026 前沿 Harness 演进</strong><span>10 篇深度专栏：Claude Code、Antigravity、Codex 与 Skills 攻防。</span></a>
+  <a class="topic-card" href="/learning-path"><img src="/assets/figures/pi-architecture/diagram.svg" width="200" height="125" alt="可选深入：Pi 的运行核心与会话外壳" loading="lazy"><strong>按需深入 16 套开源源码</strong><span>固定 commit 定位核心路径，侧边栏源码导读默认折叠按需展开。</span></a>
 </div>
 
-## 按你的目标继续读
+## 按你的角色选一条最短路线
 
-- **学生、老师与好奇的读者**：从[学习与应用](/learning-and-practice)开始；跟着资料任务形成回答，再沿[行动闭环](/concepts/agent-loop)解释过程。
-- **已经在用 AI，希望提升能力**：尝试[轻量任务卡](/learning-and-practice#留下一张轻量任务卡)，练习说清目标、选择资料和核对结果。也可选用[AI 陪读](/front/reading-guide#和-ai-一起读)。
-- **想探索 AI 相关方向**：用[阅读路线](/learning-path)选择一个小问题，留下作品与修改过程，再决定下一项要学的能力；本书不承诺职位或收入。
-- **正在实现 Agent**：沿[学习路径](/learning-path)看机制，再进入 [Pi 源码导读](/systems/pi)、[Codex 源码导读](/systems/codex)等固定版本案例，核对关键代码路径。
-- **正在选型或做架构评审**：先看[运行循环与停止条件对照](/comparisons/loop-and-stop)，再按项目与问题跳转；比较的是可验证的设计取舍，不是产品排行榜。
+- **正在搭建或调优 Agent 的工程师**：沿[阅读路线](/learning-path)通读第一部分核心机制与[前缀缓存经济学](/concepts/cache-and-cost-economics)，再用 7 组零依赖实验验证边界。
+- **做技术选型与架构评审的负责人 / 技术 PM**：先读[横向对照](/comparisons/loop-and-stop)与[12 月前沿专栏](/columns)，直接对齐 2026 一线 Harness 的设计取舍与成本账。
+- **想读懂一线开源仓库的开发者**：从分层干净的 [Pi](/systems/pi) 或 [Codex](/systems/codex) 切入，首页图解看懂边界后再按需展开源码导读。
+- **非研发背景或课堂教学场景**：可直接翻阅附录中的[非技术读者导读与日常实践](/learning-and-practice)与[AI 苏格拉底陪读](/front/reading-guide#和-ai-一起读)。
 
 ## 22 秒视频速览本书
 
@@ -465,7 +464,19 @@ await writeFile(path.join(output, 'public', 'version.json'), JSON.stringify({
   markdownSourceCommit,
   analytics: analyticsEnabled ? 'vercel-aggregate-pageviews' : 'disabled'
 }, null, 2) + '\n')
-await writeFile(path.join(site, '.vitepress', 'generated-sidebar.json'), JSON.stringify(ordered, null, 2) + '\n')
+const sidebarGroups = ordered.map((part) => {
+  const mainItems = part.items.filter((item) => !item.link.endsWith('/code-walkthrough'))
+  const walkthroughItems = part.items.filter((item) => item.link.endsWith('/code-walkthrough'))
+  if (!walkthroughItems.length) return part
+  return {
+    text: part.text,
+    items: [
+      ...mainItems,
+      { text: '源码深入导读（按需展开）', collapsed: true, items: walkthroughItems }
+    ]
+  }
+})
+await writeFile(path.join(site, '.vitepress', 'generated-sidebar.json'), JSON.stringify(sidebarGroups, null, 2) + '\n')
 const llmsSections = ordered.map((part) => {
   const items = part.items.map((item) => {
     const desc = pageDescriptions.get(item.link)

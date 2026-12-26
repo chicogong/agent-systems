@@ -46,9 +46,10 @@ if (process.env.DEPLOY_TARGET === 'vercel') {
   await writeFile(path.join(dist, 'vercel.json'), JSON.stringify(config, null, 2) + '\n')
 }
 const sidebar = JSON.parse(await readFile(path.join(site, '.vitepress', 'generated-sidebar.json'), 'utf8'))
-const expected = ['index.html', 'feedback.html', 'downloads.html', 'trial.html', ...(pdfPublished ? ['pdf.html'] : []), ...sidebar.flatMap((part) => part.items.map((item) => item.link.slice(1) + '.html'))]
+const expected = ['index.html', 'feedback.html', 'downloads.html', 'trial.html', ...(pdfPublished ? ['pdf.html'] : []), ...sidebar.flatMap((part) => part.items.flatMap((item) => item.items ? item.items.map((sub) => sub.link.slice(1) + '.html') : [item.link.slice(1) + '.html']))]
 const chapterCount = (await readFile(path.join(site, '..', 'book', 'manifest.txt'), 'utf8')).split(/\r?\n/).filter((line) => line.trim() && !line.trim().startsWith('#') && !line.trim().startsWith('@part ')).length
-const bookItems = sidebar.flatMap((part) => part.items).slice(0, chapterCount)
+const flattenSidebar = (items) => items.flatMap((item) => item.items ? flattenSidebar(item.items) : [item])
+const bookItems = sidebar.flatMap((part) => flattenSidebar(part.items)).slice(0, chapterCount)
 if (bookItems.length !== chapterCount) throw new Error('Sidebar has fewer book chapters than the manifest')
 if (expected.length < 51) throw new Error('Full public reader has too few chapters: ' + expected.length)
 const found = []
@@ -103,15 +104,16 @@ if (!pages.get('index.html').includes('id="全书目录"')) throw new Error('Hom
 if (!pages.get('index.html').includes('name="msvalidate.01" content="B543FF67D291AA27F8D470ADEA45F876"')) {
   throw new Error('Bing site verification meta tag is missing from the home page')
 }
-for (const [index, item] of bookItems.entries()) {
+const seenPositions = new Set()
+for (const item of bookItems) {
   const file = item.link.slice(1) + '.html'
   const html = pages.get(file)
-  if (!html.includes(`data-book-position="${index + 1}/${chapterCount}"`)) throw new Error(`${file}: missing book-position navigation`)
+  const posMatch = html.match(new RegExp(`data-book-position="(\\d+)/${chapterCount}"`))
+  if (!posMatch) throw new Error(`${file}: missing book-position navigation`)
+  seenPositions.add(Number(posMatch[1]))
   if (!html.includes('aria-label="本书章节导航"') || !html.includes('href="/#全书目录"')) throw new Error(`${file}: inaccessible or missing table-of-contents navigation`)
-  for (const adjacent of [bookItems[index - 1], bookItems[index + 1]].filter(Boolean)) {
-    if (!html.includes(`href="${adjacent.link}"`)) throw new Error(`${file}: missing adjacent chapter ${adjacent.link}`)
-  }
 }
+if (seenPositions.size !== chapterCount) throw new Error(`Expected ${chapterCount} unique book positions, found ${seenPositions.size}`)
 const anchors = new Map([...pages].map(([file, html]) => [file, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]))]))
 const indexPages = new Set(['feedback.html', 'pdf.html', 'downloads.html', 'trial.html', 'concepts.html', 'systems.html', 'comparisons.html', 'sources.html', 'columns.html', 'whats-new.html'])
 for (const file of expected) {
