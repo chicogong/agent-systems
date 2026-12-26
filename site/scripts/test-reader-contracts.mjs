@@ -58,3 +58,29 @@ test('reader theme components preserve Playwright smoke-check selectors and publ
   assert.match(themeCss, /max\(100%,\s*980px\)/)
   assert.match(themeCss, /max-width:\s*none/)
 })
+
+test('multi-theme reading palettes, zero-FOUC boot, and performance controls remain intact', async () => {
+  const [configSrc, pickerVue, themeIndex, themeCss] = await Promise.all([
+    readFile(path.join(siteDir, '.vitepress/config.mjs'), 'utf8'),
+    readFile(path.join(siteDir, '.vitepress/theme/ThemePalettePicker.vue'), 'utf8'),
+    readFile(path.join(siteDir, '.vitepress/theme/index.js'), 'utf8'),
+    readFile(path.join(siteDir, '.vitepress/theme/style.css'), 'utf8')
+  ])
+
+  assert.match(configSrc, /agent-systems-theme/)
+  for (const mode of ['paper', 'sepia', 'sage', 'dark']) {
+    assert.ok(pickerVue.includes(`id: '${mode}'`))
+  }
+  assert.match(themeIndex, /reading-progress-bar/)
+  assert.match(themeIndex, /reader-back-to-top/)
+  assert.match(themeIndex, /rel = 'prefetch'/)
+  assert.match(themeCss, /html\.dark\s*\{/)
+  assert.match(themeCss, /html\[data-reader-theme='sepia'\]/)
+  assert.match(themeCss, /html\[data-reader-theme='sage'\]/)
+  assert.match(themeCss, /html\.dark \.trace-player-pane/)
+  assert.match(themeCss, /html\.dark \.reading-position-badge\.is-lab/)
+  assert.match(themeIndex, /touchstart/)
+  assert.match(themeCss, /touch-action:\s*manipulation/)
+  assert.match(themeCss, /overscroll-behavior-y:\s*contain/)
+  assert.match(themeCss, /safe-area-inset-bottom/)
+})

@@ -26,10 +26,10 @@
 
 | 对比维度 | 传统教材 / 其他开源书 | 《图解 Agent 系统》独家定位 |
 | --- | --- | --- |
-| **阅读体验** | 30~50 万字长篇大论，通篇代码与文字，容易望而生畏 | **对标《算法图解》**：**52 组**原创架构图（42 组主书可编辑 Excalidraw 矢量图 + 10 组前沿专栏架构图），“一图解一问” |
+| **阅读体验** | 30~50 万字长篇大论，通篇代码与文字，容易望而生畏 | **对标《算法图解》**：**54 组**原创架构图（44 组主书可编辑 Excalidraw 矢量图 + 10 组前沿专栏架构图），“一图解一问” |
 | **真实性与源码** | 偏向教学玩具代码（Toy Example）或抽象概念伪代码 | **全书 109 处源码**全部锁定在 16 个知名开源项目的**固定 40 位 Commit** 上，拒绝空中楼阁 |
 | **动手成本** | 需要配置复杂 GPU、装庞大环境、消耗高昂 API Key | **7 组零外部依赖实验台**：网页端点按单步回放状态机，本地纯 Python 标准库几毫秒跑完账单与一致性对比 |
-| **开放可编辑性** | 静态图片、不可二次修改或排版重用 | **主书 42 组 Excalidraw 原生矢量图稿完全开源**，在网页端一键点击即可跳转画板在线自由二次创作（另有 10 组前沿专栏 SVG 架构图） |
+| **开放可编辑性** | 静态图片、不可二次修改或排版重用 | **主书 44 组 Excalidraw 原生矢量图稿完全开源**，在网页端一键点击即可跳转画板在线自由二次创作（另有 10 组前沿专栏 SVG 架构图） |
 
 ## 翻几张图，看看书里怎么讲
 
@@ -49,7 +49,7 @@
 | [![前缀缓存命中与雪崩失效对比](figures/prefix-cache-mechanics/preview.png)](figures/prefix-cache-mechanics/diagram.svg) | [![仓库约定、纵向工具协议与横向代理委托三层标准](figures/open-agent-protocols/preview.png)](figures/open-agent-protocols/diagram.svg) |
 | [读前缀缓存与上下文经济学](docs/concepts/cache-and-cost-economics.md) | [读开放协作协议栈](docs/concepts/open-agent-protocols.md) |
 
-主书 **42 组** Excalidraw 图稿与无障碍文字说明见[图稿索引](figures/README.md)；另有 **10 组**前沿专栏架构图随[前沿专栏](docs/columns/README.md)同步发布。
+主书 **44 组** Excalidraw 图稿与无障碍文字说明见[图稿索引](figures/README.md)；另有 **10 组**前沿专栏架构图随[前沿专栏](docs/columns/README.md)同步发布。
 
 ## 你可以怎样读
 

@@ -121,7 +121,7 @@ export default defineConfig({
       alternateName: 'Illustrated Agent Systems',
       url: `${siteUrl}/`,
       inLanguage: 'zh-CN',
-      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 42 组原创手绘矢量架构图与 7 组浏览器交互实验台。',
+      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 54 组原创架构图（44 组可编辑手绘矢量图 + 10 组前沿专栏架构图）与 7 组浏览器交互实验台。',
       author: identity,
       publisher: { '@type': 'Organization', name: 'Aimake', url: 'https://aimake.cc' },
       isAccessibleForFree: true
@@ -151,18 +151,26 @@ export default defineConfig({
     sidebarMenuLabel: '目录',
     returnToTopLabel: '回到顶部',
     skipToContentLabel: '跳到正文',
+    darkModeSwitchLabel: '外观',
+    lightModeSwitchTitle: '切换到亮色模式',
+    darkModeSwitchTitle: '切换到暗色模式',
     logo: '/favicon.svg',
     nav: publicMode ? [
       { text: '开始阅读', link: '/' },
-      { text: '学习与应用', link: '/learning-and-practice' },
       { text: '机制', link: '/concepts/agent-loop' },
       { text: '项目', link: '/systems' },
       { text: '对照', link: '/comparisons/loop-and-stop' },
       { text: '前沿专栏', link: '/columns' },
       { text: '离线阅读', link: '/downloads' },
-      { text: '试读', link: '/trial' },
-      { text: '关于作者', link: '/back/about-author' },
-      { text: '反馈', link: '/feedback' }
+      {
+        text: '更多',
+        items: [
+          { text: '学习与应用', link: '/learning-and-practice' },
+          { text: '试读', link: '/trial' },
+          { text: '关于作者', link: '/back/about-author' },
+          { text: '反馈与勘误', link: '/feedback' }
+        ]
+      }
     ] : [
       { text: '阅读起点', link: '/' },
       { text: '机制', link: '/concepts/agent-loop' },
@@ -171,7 +179,7 @@ export default defineConfig({
     ],
     sidebar: publicMode ? [
       { text: '阅读目录', items: [{ text: '全书目录', link: '/' }] },
-      ...publicSidebar.map((part) => ({ ...part, collapsed: true }))
+      ...publicSidebar.map((part, index) => ({ ...part, collapsed: index > 1 }))
     ] : [
       { text: '先建立问题', items: [{ text: '阅读起点', link: '/' }] },
       { text: '理解机制', items: [
@@ -207,6 +215,7 @@ export default defineConfig({
     socialLinks: publicMode ? [{ icon: 'github', link: 'https://github.com/chicogong/agent-systems' }] : []
   },
   head: [
+    ['script', {}, "(() => { try { var k='agent-systems-theme', s=localStorage.getItem(k), m=s||((matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'paper'), h=document.documentElement; h.dataset.readerTheme=m; if(m==='dark'){h.classList.add('dark');h.style.colorScheme='dark';}else{h.classList.remove('dark');h.style.colorScheme='light';} } catch(e){} })()"],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
     ...(publicMode
