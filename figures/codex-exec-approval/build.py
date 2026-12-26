@@ -45,7 +45,7 @@ def build():
 
     d.text("stage-1", "01  进入工具", 69, 148, 250, 22, TEAL, 8)
     d.text("stage-2", "02  作出审批决定", 379, 148, 250, 22, VIOLET, 8)
-    d.text("stage-3", "03  执行与返回", 935, 550, 275, 22, GREEN, 8)
+    d.text("stage-3", "03  执行与返回", 305, 552, 250, 22, GREEN, 8)
 
     tile(d, "model", 65, 182, 260, 112, TEAL, "#c9f4f4",
          "提出运行命令", "exec_command(cmd)", detail_size=21)

@@ -77,7 +77,7 @@ def main() -> None:
     d.text("lbl-g3-out", "通过校验", 554, 396, 86, 21, GREEN)
     d.arrow("arr-g1-block", [(452, 282), (452, 354)], RED)
     d.elements[-1]["strokeStyle"] = "dashed"
-    d.text("lbl-g1-block", "越界直接拦截（不进模型）", 232, 308, 214, 21, RED)
+    d.text("lbl-g1-block", "越界直接拦截（不进模型）", 152, 308, 282, 21, RED)
 
     for element in d.elements:
         if element["type"] in {"rectangle", "arrow"}:

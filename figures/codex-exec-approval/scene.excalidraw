@@ -154,9 +154,9 @@
     {
       "id": "stage-3",
       "type": "text",
-      "x": 935,
-      "y": 550,
-      "width": 275,
+      "x": 305,
+      "y": 552,
+      "width": 250,
       "height": 29,
       "angle": 0,
       "strokeColor": "#16a34a",

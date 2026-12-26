@@ -1123,9 +1123,9 @@
     {
       "id": "lbl-g1-block",
       "type": "text",
-      "x": 232,
+      "x": 152,
       "y": 308,
-      "width": 214,
+      "width": 282,
       "height": 27,
       "angle": 0,
       "strokeColor": "#c0563b",
