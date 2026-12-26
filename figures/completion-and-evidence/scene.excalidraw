@@ -362,7 +362,7 @@
     {
       "id": "trap",
       "type": "rectangle",
-      "x": 368,
+      "x": 394,
       "y": 122,
       "width": 396,
       "height": 132,
@@ -392,7 +392,7 @@
     {
       "id": "trap-title",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 142,
       "width": 364,
       "height": 26,
@@ -429,7 +429,7 @@
     {
       "id": "trap-body",
       "type": "text",
-      "x": 398,
+      "x": 410,
       "y": 180,
       "width": 332,
       "height": 49,
@@ -466,7 +466,7 @@
     {
       "id": "gate",
       "type": "rectangle",
-      "x": 368,
+      "x": 394,
       "y": 290,
       "width": 396,
       "height": 276,
@@ -496,7 +496,7 @@
     {
       "id": "gate-step",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 310,
       "width": 364,
       "height": 27,
@@ -533,7 +533,7 @@
     {
       "id": "gate-1",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 350,
       "width": 364,
       "height": 25,
@@ -570,7 +570,7 @@
     {
       "id": "gate-2",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 394,
       "width": 364,
       "height": 25,
@@ -607,7 +607,7 @@
     {
       "id": "gate-3",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 438,
       "width": 364,
       "height": 25,
@@ -644,7 +644,7 @@
     {
       "id": "gate-note",
       "type": "text",
-      "x": 384,
+      "x": 410,
       "y": 496,
       "width": 364,
       "height": 25,
@@ -681,9 +681,9 @@
     {
       "id": "rework",
       "type": "rectangle",
-      "x": 844,
+      "x": 880,
       "y": 134,
-      "width": 284,
+      "width": 292,
       "height": 142,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -711,9 +711,9 @@
     {
       "id": "rw-title",
       "type": "text",
-      "x": 866,
+      "x": 898,
       "y": 154,
-      "width": 240,
+      "width": 256,
       "height": 29,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -748,9 +748,9 @@
     {
       "id": "rw-body",
       "type": "text",
-      "x": 866,
+      "x": 898,
       "y": 194,
-      "width": 240,
+      "width": 256,
       "height": 49,
       "angle": 0,
       "strokeColor": "#526071",
@@ -785,9 +785,9 @@
     {
       "id": "accept",
       "type": "rectangle",
-      "x": 844,
+      "x": 880,
       "y": 338,
-      "width": 284,
+      "width": 292,
       "height": 228,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -815,9 +815,9 @@
     {
       "id": "ac-step",
       "type": "text",
-      "x": 866,
+      "x": 898,
       "y": 358,
-      "width": 240,
+      "width": 256,
       "height": 26,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -852,9 +852,9 @@
     {
       "id": "ac-title",
       "type": "text",
-      "x": 866,
+      "x": 898,
       "y": 390,
-      "width": 240,
+      "width": 256,
       "height": 29,
       "angle": 0,
       "strokeColor": "#202735",
@@ -889,9 +889,9 @@
     {
       "id": "ac-body",
       "type": "text",
-      "x": 866,
+      "x": 898,
       "y": 434,
-      "width": 244,
+      "width": 260,
       "height": 74,
       "angle": 0,
       "strokeColor": "#526071",
@@ -928,7 +928,7 @@
       "type": "arrow",
       "x": 304,
       "y": 250,
-      "width": 64,
+      "width": 90,
       "height": 110,
       "angle": 0,
       "strokeColor": "#3578e5",
@@ -956,7 +956,7 @@
           0
         ],
         [
-          64,
+          90,
           110
         ]
       ],
@@ -972,7 +972,7 @@
       "type": "arrow",
       "x": 304,
       "y": 412,
-      "width": 64,
+      "width": 90,
       "height": -224,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1000,15 +1000,15 @@
           0
         ],
         [
-          30,
+          44,
           0
         ],
         [
-          30,
+          44,
           -224
         ],
         [
-          64,
+          90,
           -224
         ]
       ],
@@ -1024,7 +1024,7 @@
       "type": "arrow",
       "x": 304,
       "y": 464,
-      "width": 64,
+      "width": 90,
       "height": 0,
       "angle": 0,
       "strokeColor": "#7c52e0",
@@ -1052,7 +1052,7 @@
           0
         ],
         [
-          64,
+          90,
           0
         ]
       ],
@@ -1066,9 +1066,9 @@
     {
       "id": "a-trap-rw",
       "type": "arrow",
-      "x": 764,
+      "x": 790,
       "y": 188,
-      "width": 80,
+      "width": 90,
       "height": 0,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1096,7 +1096,7 @@
           0
         ],
         [
-          80,
+          90,
           0
         ]
       ],
@@ -1110,9 +1110,9 @@
     {
       "id": "a-gate-rw",
       "type": "arrow",
-      "x": 764,
+      "x": 790,
       "y": 346,
-      "width": 80,
+      "width": 90,
       "height": -114,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1140,15 +1140,15 @@
           0
         ],
         [
-          40,
+          45,
           0
         ],
         [
-          40,
+          45,
           -114
         ],
         [
-          80,
+          90,
           -114
         ]
       ],
@@ -1162,9 +1162,9 @@
     {
       "id": "a-gate-ac",
       "type": "arrow",
-      "x": 764,
+      "x": 790,
       "y": 464,
-      "width": 80,
+      "width": 90,
       "height": 0,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -1192,7 +1192,7 @@
           0
         ],
         [
-          80,
+          90,
           0
         ]
       ],
@@ -1206,9 +1206,9 @@
     {
       "id": "lbl-blind",
       "type": "text",
-      "x": 292,
-      "y": 156,
-      "width": 84,
+      "x": 310,
+      "y": 152,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1243,9 +1243,9 @@
     {
       "id": "lbl-fail",
       "type": "text",
-      "x": 752,
+      "x": 796,
       "y": 356,
-      "width": 84,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1280,9 +1280,9 @@
     {
       "id": "lbl-pass",
       "type": "text",
-      "x": 756,
-      "y": 434,
-      "width": 84,
+      "x": 796,
+      "y": 432,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#289e62",
