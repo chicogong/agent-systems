@@ -68,3 +68,24 @@ class Scene:
             "appState": {"viewBackgroundColor": "#ffffff"}, "files": {},
         }
         filename.write_text(json.dumps(scene, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def estimate_text_width(text: str, size: float, font: int = 8) -> float:
+    """Empirical Excalidraw rendered width (Comic Shanns / Nunito + PingFang SC CJK)."""
+    import unicodedata
+    max_w = 0.0
+    for line in (text or "").splitlines() or [""]:
+        w = 0.0
+        for ch in line:
+            ea = unicodedata.east_asian_width(ch)
+            if ea in ("W", "F"):
+                w += size * 1.03
+            elif ch == " ":
+                w += size * 0.42
+            elif ch in "•·":
+                w += size * 0.65
+            else:
+                w += size * (0.62 if font == 8 else 0.56)
+        if w > max_w:
+            max_w = w
+    return max_w

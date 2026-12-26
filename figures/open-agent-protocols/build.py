@@ -23,7 +23,7 @@ def main() -> None:
 
     # Center Host & Primary Agent (Left-Center)
     d.box("host-box", 28, 286, 424, 178, BLUE, "#eef5ff")
-    d.text("host-tag", "本地宿主与主 Agent（Host + Harness）", 48, 304, 384, 21, BLUE)
+    d.text("host-tag", "本地宿主与主 Agent（Host / Harness）", 42, 304, 396, 20, BLUE)
     d.text("host-h", "负责上下文组装、审批门禁与状态对账", 48, 338, 384, 20, INK)
     d.text(
         "host-b",
