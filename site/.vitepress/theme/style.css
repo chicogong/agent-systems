@@ -1947,3 +1947,195 @@ html.dark .reader-back-to-top {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   4-Mode Reading Theme Picker (暖纸 / 羊皮 / 护眼 / 暗色)
+   ========================================================================== */
+.reader-theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 12px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--reader-rule-strong);
+  background: var(--reader-surface);
+  contain: layout style;
+}
+
+.reader-theme-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--reader-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.reader-theme-swatch:hover {
+  color: var(--reader-ink);
+  background: var(--reader-paper-elevated);
+}
+
+.reader-theme-swatch.is-active {
+  background: var(--reader-paper-elevated);
+  border-color: var(--swatch-ring);
+  color: var(--reader-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.reader-theme-swatch:focus-visible {
+  outline: 2px solid var(--reader-blueprint);
+  outline-offset: 2px;
+}
+
+.reader-theme-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--swatch-bg);
+  border: 1.5px solid var(--swatch-ring);
+  flex: none;
+}
+
+.VPNavScreen .reader-theme-picker {
+  margin: 16px 0 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (max-width: 1180px) {
+  .VPNavBar .reader-theme-text {
+    display: none;
+  }
+  .VPNavBar .reader-theme-swatch {
+    padding: 4px;
+  }
+}
+
+/* Performance containment on major chrome & long-scroll containers */
+.VPSidebar,
+.VPDocAside {
+  contain: layout style;
+}
+
+/* ==========================================================================
+   Sepia Parchment Reading Mode (羊皮纸护眼)
+   ========================================================================== */
+html[data-reader-theme='sepia'] {
+  --reader-paper: #F4EBD9;
+  --reader-paper-elevated: #FAF3E5;
+  --reader-sidebar: #EAE0CC;
+  --reader-surface: #EFE5D2;
+  --reader-ink: #2B2118;
+  --reader-ink-muted: #5C4B3B;
+  --reader-blueprint: #1B5A68;
+  --reader-blueprint-deep: #13424D;
+  --reader-blueprint-tint: #E0ECEE;
+  --reader-cinnabar: #A84A2A;
+  --reader-cinnabar-ink: #85361B;
+  --reader-rule: #D8C9B0;
+  --reader-rule-strong: #C5B396;
+
+  --vp-c-bg: var(--reader-paper);
+  --vp-c-bg-soft: var(--reader-sidebar);
+  --vp-c-bg-alt: var(--reader-sidebar);
+  --vp-c-bg-elv: var(--reader-paper-elevated);
+  --vp-c-text-1: var(--reader-ink);
+  --vp-c-text-2: var(--reader-ink-muted);
+  --vp-c-text-3: #786552;
+  --vp-c-brand-1: var(--reader-blueprint);
+  --vp-c-brand-2: var(--reader-blueprint);
+  --vp-c-brand-3: var(--reader-blueprint-deep);
+  --vp-c-brand-soft: rgba(27, 90, 104, 0.11);
+  --vp-c-border: var(--reader-rule);
+  --vp-c-divider: #DECFAF;
+  --vp-c-gutter: #DECFAF;
+  --vp-code-bg: #E8DCC5;
+  --vp-code-color: #164B57;
+  --vp-code-block-bg: #ECE1CC;
+  --vp-nav-bg-color: rgba(244, 235, 217, 0.92);
+  --vp-local-nav-bg-color: rgba(244, 235, 217, 0.92);
+  --vp-sidebar-bg-color: var(--reader-sidebar);
+}
+
+html[data-reader-theme='sepia'] .vp-doc th {
+  background: #E6D9C0;
+}
+
+html[data-reader-theme='sepia'] .vp-doc tr:nth-child(2n) {
+  background: #EFE6D3;
+}
+
+html[data-reader-theme='sepia'] .vp-doc img[src*='/assets/figures/'][src$='/diagram.svg'] {
+  background: #FAF5EA;
+  filter: sepia(0.08) contrast(1.01);
+}
+
+html[data-reader-theme='sepia'] .reader-hero img {
+  box-shadow: 8px 8px 0 #D8C8AE;
+}
+
+/* ==========================================================================
+   Botanical Sage Eye-Care Reading Mode (豆沙护眼绿)
+   ========================================================================== */
+html[data-reader-theme='sage'] {
+  --reader-paper: #EAF1E7;
+  --reader-paper-elevated: #F3F8F1;
+  --reader-sidebar: #DFEAD9;
+  --reader-surface: #E3EDE0;
+  --reader-ink: #1A2B22;
+  --reader-ink-muted: #435B4E;
+  --reader-blueprint: #185B4A;
+  --reader-blueprint-deep: #104336;
+  --reader-blueprint-tint: #D9ECE5;
+  --reader-cinnabar: #B85238;
+  --reader-cinnabar-ink: #913C26;
+  --reader-rule: #C7D7C2;
+  --reader-rule-strong: #B1C5AB;
+
+  --vp-c-bg: var(--reader-paper);
+  --vp-c-bg-soft: var(--reader-sidebar);
+  --vp-c-bg-alt: var(--reader-sidebar);
+  --vp-c-bg-elv: var(--reader-paper-elevated);
+  --vp-c-text-1: var(--reader-ink);
+  --vp-c-text-2: var(--reader-ink-muted);
+  --vp-c-text-3: #5D7567;
+  --vp-c-brand-1: var(--reader-blueprint);
+  --vp-c-brand-2: var(--reader-blueprint);
+  --vp-c-brand-3: var(--reader-blueprint-deep);
+  --vp-c-brand-soft: rgba(24, 91, 74, 0.11);
+  --vp-c-border: var(--reader-rule);
+  --vp-c-divider: #CEDCCB;
+  --vp-c-gutter: #CEDCCB;
+  --vp-code-bg: #DCE8D8;
+  --vp-code-color: #134A3C;
+  --vp-code-block-bg: #E0EBDC;
+  --vp-nav-bg-color: rgba(234, 241, 231, 0.92);
+  --vp-local-nav-bg-color: rgba(234, 241, 231, 0.92);
+  --vp-sidebar-bg-color: var(--reader-sidebar);
+}
+
+html[data-reader-theme='sage'] .vp-doc th {
+  background: #D7E5D3;
+}
+
+html[data-reader-theme='sage'] .vp-doc tr:nth-child(2n) {
+  background: #E2ECE0;
+}
+
+html[data-reader-theme='sage'] .vp-doc img[src*='/assets/figures/'][src$='/diagram.svg'] {
+  background: #F4F9F2;
+}
+
+html[data-reader-theme='sage'] .reader-hero img {
+  box-shadow: 8px 8px 0 #C5D6C0;
+}

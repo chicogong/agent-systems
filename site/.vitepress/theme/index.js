@@ -5,6 +5,7 @@ import ReaderActions from './ReaderActions.vue'
 import TracePlayer from './TracePlayer.vue'
 import ColumnAudio from './ColumnAudio.vue'
 import ChapterVideo from './ChapterVideo.vue'
+import ThemePalettePicker from './ThemePalettePicker.vue'
 import { inject, pageview } from '@vercel/analytics'
 import { installReaderAnalytics } from '../../scripts/reader-analytics.mjs'
 import './style.css'
@@ -298,6 +299,44 @@ function installReaderControls() {
     window.addEventListener('resize', scheduleSync, { passive: true })
     window.addEventListener('reader-progress-sync', scheduleSync)
     syncScrollUI()
+
+    // Alt+1..4 instant reading theme switching
+    const themeHotkeys = { '1': 'paper', '2': 'sepia', '3': 'sage', '4': 'dark' }
+    window.addEventListener('keydown', (event) => {
+      if (!event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+      const nextTheme = themeHotkeys[event.key]
+      if (!nextTheme) return
+      event.preventDefault()
+      const html = document.documentElement
+      html.dataset.readerTheme = nextTheme
+      html.classList.toggle('dark', nextTheme === 'dark')
+      html.style.colorScheme = nextTheme === 'dark' ? 'dark' : 'light'
+      try { window.localStorage.setItem('agent-systems-theme', nextTheme) } catch {}
+      window.dispatchEvent(new CustomEvent('reader-theme-change', { detail: nextTheme }))
+    })
+
+    // Zero-latency hover/focus prefetch for internal chapter links
+    const prefetched = new Set()
+    const maybePrefetch = (target) => {
+      const link = target?.closest?.('a[href]')
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return
+      if (navigator.connection?.saveData) return
+      let url
+      try { url = new URL(link.getAttribute('href'), window.location.href) } catch { return }
+      if (url.origin !== window.location.origin) return
+      if (url.pathname === window.location.pathname) return
+      if (/\.(svg|png|pdf|zip|mp3|mp4|excalidraw)$/i.test(url.pathname)) return
+      const key = url.pathname
+      if (prefetched.has(key) || prefetched.size >= 40) return
+      prefetched.add(key)
+      const hint = document.createElement('link')
+      hint.rel = 'prefetch'
+      hint.as = 'document'
+      hint.href = url.href
+      document.head.append(hint)
+    }
+    document.addEventListener('pointerenter', (event) => maybePrefetch(event.target), { capture: true, passive: true })
+    document.addEventListener('focusin', (event) => maybePrefetch(event.target), { capture: true, passive: true })
   }
 }
 
@@ -315,6 +354,8 @@ export default {
         })
       })
       return () => h(DefaultTheme.Layout, null, {
+        'nav-bar-content-after': () => h(ThemePalettePicker),
+        'nav-screen-content-after': () => h(ThemePalettePicker),
         'doc-footer-before': () => [h(TracePlayer), h(ReaderActions)]
       })
     }

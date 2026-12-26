@@ -139,7 +139,7 @@ export default defineConfig({
   },
   // VitePress treats this source extension as a page, although it is copied to public/.
   ignoreDeadLinks: [/\/assets\/figures\/[^/]+\/scene\.excalidraw$/],
-  appearance: true,
+  appearance: false,
   lastUpdated: false,
   vite: {
     build: {
@@ -215,6 +215,7 @@ export default defineConfig({
     socialLinks: publicMode ? [{ icon: 'github', link: 'https://github.com/chicogong/agent-systems' }] : []
   },
   head: [
+    ['script', {}, "(() => { try { var k='agent-systems-theme', s=localStorage.getItem(k), m=s||((matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'paper'), h=document.documentElement; h.dataset.readerTheme=m; if(m==='dark'){h.classList.add('dark');h.style.colorScheme='dark';}else{h.classList.remove('dark');h.style.colorScheme='light';} } catch(e){} })()"],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
     ...(publicMode
