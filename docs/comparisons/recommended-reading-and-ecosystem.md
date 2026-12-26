@@ -17,7 +17,7 @@
 | [《Building Effective Agents》](https://www.anthropic.com/research/building-effective-agents) | Anthropic 工程团队 | 区分预定义控制流（Workflow）与自主循环（Agent） | 官方工程长文，总结 5 种常见编排模式与工具设计原则 | 方案评审阶段决定“该不该上自主 Agent”的技术负责人 |
 | [《A Practical Guide to Building AI Agents》](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)（[PDF](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)） | OpenAI 工程与业务团队 | 单 Agent 与多 Agent（Manager / Handoff）编排及分层安全护栏（Guardrails） | 官方实战白皮书，覆盖工具风险分级与人工介入触发器 | 需要制定工具风险评级、PII/提示注入防线与多 Agent 交接规范的团队 |
 | [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction) & [Google ADK 文档](https://adk.dev/) | Hugging Face / Google | 从 Think-Act-Observe 入门（含 `Agent Skills` 上下文课）到企业级 Graph Workflows 与多语言框架落地 | 免费互动课程（带认证）与多语言开源框架（Python/TS/Go/Java） | 希望一边写代码练手、一边对照企业级编排框架生态的开发者 |
-| **《图解 Agent 系统》**（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 42 组可编辑 Excalidraw 矢量图、16 套开源源码剖面、7 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
+| 《**图解 Agent 系统**》（本书） | chicogong | 对标《算法图解》：一图讲清一个工程边界，源码锚定固定 commit | 52 组架构图（42 组主书可编辑 Excalidraw + 10 组前沿专栏）、16 套开源源码剖面、7 组零依赖实验台 | 想用图解看清机制，并顺着固定版本源码核对真实实现的读者 |
 
 ## 逐篇拆解：各自解决了什么问题
 

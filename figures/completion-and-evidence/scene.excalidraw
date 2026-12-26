@@ -80,9 +80,9 @@
     {
       "id": "req",
       "type": "rectangle",
-      "x": 28,
+      "x": 12,
       "y": 140,
-      "width": 256,
+      "width": 284,
       "height": 186,
       "angle": 0,
       "strokeColor": "#3578e5",
@@ -110,9 +110,9 @@
     {
       "id": "req-step",
       "type": "text",
-      "x": 48,
+      "x": 30,
       "y": 158,
-      "width": 216,
+      "width": 248,
       "height": 26,
       "angle": 0,
       "strokeColor": "#3578e5",
@@ -147,10 +147,10 @@
     {
       "id": "req-title",
       "type": "text",
-      "x": 48,
+      "x": 30,
       "y": 190,
-      "width": 216,
-      "height": 29,
+      "width": 248,
+      "height": 27,
       "angle": 0,
       "strokeColor": "#202735",
       "backgroundColor": "transparent",
@@ -172,7 +172,7 @@
       "link": null,
       "locked": false,
       "text": "既要改对，也要守边界",
-      "fontSize": 22,
+      "fontSize": 21,
       "fontFamily": 8,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -184,7 +184,7 @@
     {
       "id": "req-body",
       "type": "text",
-      "x": 48,
+      "x": 40,
       "y": 230,
       "width": 216,
       "height": 74,
@@ -221,9 +221,9 @@
     {
       "id": "claim",
       "type": "rectangle",
-      "x": 28,
+      "x": 12,
       "y": 378,
-      "width": 256,
+      "width": 284,
       "height": 168,
       "angle": 0,
       "strokeColor": "#7c52e0",
@@ -251,9 +251,9 @@
     {
       "id": "claim-step",
       "type": "text",
-      "x": 48,
+      "x": 30,
       "y": 396,
-      "width": 216,
+      "width": 248,
       "height": 26,
       "angle": 0,
       "strokeColor": "#7c52e0",
@@ -288,10 +288,10 @@
     {
       "id": "claim-title",
       "type": "text",
-      "x": 48,
+      "x": 30,
       "y": 428,
-      "width": 216,
-      "height": 29,
+      "width": 248,
+      "height": 27,
       "angle": 0,
       "strokeColor": "#202735",
       "backgroundColor": "transparent",
@@ -313,7 +313,7 @@
       "link": null,
       "locked": false,
       "text": "声称「已改好且测试过」",
-      "fontSize": 22,
+      "fontSize": 21,
       "fontFamily": 8,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -325,9 +325,9 @@
     {
       "id": "claim-body",
       "type": "text",
-      "x": 48,
+      "x": 30,
       "y": 468,
-      "width": 216,
+      "width": 248,
       "height": 49,
       "angle": 0,
       "strokeColor": "#526071",
@@ -362,9 +362,9 @@
     {
       "id": "trap",
       "type": "rectangle",
-      "x": 376,
+      "x": 344,
       "y": 122,
-      "width": 372,
+      "width": 396,
       "height": 132,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -392,10 +392,10 @@
     {
       "id": "trap-title",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 142,
-      "width": 332,
-      "height": 27,
+      "width": 364,
+      "height": 26,
       "angle": 0,
       "strokeColor": "#c24135",
       "backgroundColor": "transparent",
@@ -417,7 +417,7 @@
       "link": null,
       "locked": false,
       "text": "假完成陷阱：局部测试掩盖连带破坏",
-      "fontSize": 21,
+      "fontSize": 20,
       "fontFamily": 8,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -429,7 +429,7 @@
     {
       "id": "trap-body",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 180,
       "width": 332,
       "height": 49,
@@ -466,9 +466,9 @@
     {
       "id": "gate",
       "type": "rectangle",
-      "x": 376,
+      "x": 344,
       "y": 290,
-      "width": 372,
+      "width": 396,
       "height": 276,
       "angle": 0,
       "strokeColor": "#d97706",
@@ -496,9 +496,9 @@
     {
       "id": "gate-step",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 310,
-      "width": 332,
+      "width": 364,
       "height": 27,
       "angle": 0,
       "strokeColor": "#d97706",
@@ -533,9 +533,9 @@
     {
       "id": "gate-1",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 350,
-      "width": 336,
+      "width": 364,
       "height": 25,
       "angle": 0,
       "strokeColor": "#202735",
@@ -570,9 +570,9 @@
     {
       "id": "gate-2",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 394,
-      "width": 336,
+      "width": 364,
       "height": 25,
       "angle": 0,
       "strokeColor": "#202735",
@@ -607,9 +607,9 @@
     {
       "id": "gate-3",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 438,
-      "width": 336,
+      "width": 364,
       "height": 25,
       "angle": 0,
       "strokeColor": "#202735",
@@ -644,9 +644,9 @@
     {
       "id": "gate-note",
       "type": "text",
-      "x": 398,
+      "x": 360,
       "y": 496,
-      "width": 336,
+      "width": 364,
       "height": 25,
       "angle": 0,
       "strokeColor": "#526071",
@@ -681,9 +681,9 @@
     {
       "id": "rework",
       "type": "rectangle",
-      "x": 844,
+      "x": 830,
       "y": 134,
-      "width": 284,
+      "width": 292,
       "height": 142,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -711,9 +711,9 @@
     {
       "id": "rw-title",
       "type": "text",
-      "x": 866,
+      "x": 848,
       "y": 154,
-      "width": 240,
+      "width": 256,
       "height": 29,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -748,9 +748,9 @@
     {
       "id": "rw-body",
       "type": "text",
-      "x": 866,
+      "x": 848,
       "y": 194,
-      "width": 240,
+      "width": 256,
       "height": 49,
       "angle": 0,
       "strokeColor": "#526071",
@@ -785,9 +785,9 @@
     {
       "id": "accept",
       "type": "rectangle",
-      "x": 844,
+      "x": 830,
       "y": 338,
-      "width": 284,
+      "width": 292,
       "height": 228,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -815,9 +815,9 @@
     {
       "id": "ac-step",
       "type": "text",
-      "x": 866,
+      "x": 848,
       "y": 358,
-      "width": 240,
+      "width": 256,
       "height": 26,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -852,9 +852,9 @@
     {
       "id": "ac-title",
       "type": "text",
-      "x": 866,
+      "x": 848,
       "y": 390,
-      "width": 240,
+      "width": 256,
       "height": 29,
       "angle": 0,
       "strokeColor": "#202735",
@@ -889,9 +889,9 @@
     {
       "id": "ac-body",
       "type": "text",
-      "x": 866,
+      "x": 848,
       "y": 434,
-      "width": 244,
+      "width": 260,
       "height": 74,
       "angle": 0,
       "strokeColor": "#526071",
@@ -926,9 +926,9 @@
     {
       "id": "a-req-gate",
       "type": "arrow",
-      "x": 284,
+      "x": 296,
       "y": 250,
-      "width": 92,
+      "width": 48,
       "height": 110,
       "angle": 0,
       "strokeColor": "#3578e5",
@@ -956,7 +956,7 @@
           0
         ],
         [
-          92,
+          48,
           110
         ]
       ],
@@ -970,9 +970,9 @@
     {
       "id": "a-claim-trap",
       "type": "arrow",
-      "x": 284,
+      "x": 296,
       "y": 412,
-      "width": 92,
+      "width": 48,
       "height": -224,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1000,15 +1000,15 @@
           0
         ],
         [
-          38,
+          24,
           0
         ],
         [
-          38,
+          24,
           -224
         ],
         [
-          92,
+          48,
           -224
         ]
       ],
@@ -1022,9 +1022,9 @@
     {
       "id": "a-claim-gate",
       "type": "arrow",
-      "x": 284,
+      "x": 296,
       "y": 464,
-      "width": 92,
+      "width": 48,
       "height": 0,
       "angle": 0,
       "strokeColor": "#7c52e0",
@@ -1052,7 +1052,7 @@
           0
         ],
         [
-          92,
+          48,
           0
         ]
       ],
@@ -1066,9 +1066,9 @@
     {
       "id": "a-trap-rw",
       "type": "arrow",
-      "x": 748,
+      "x": 740,
       "y": 188,
-      "width": 96,
+      "width": 90,
       "height": 0,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1096,7 +1096,7 @@
           0
         ],
         [
-          96,
+          90,
           0
         ]
       ],
@@ -1110,9 +1110,9 @@
     {
       "id": "a-gate-rw",
       "type": "arrow",
-      "x": 748,
+      "x": 740,
       "y": 346,
-      "width": 96,
+      "width": 90,
       "height": -114,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1140,15 +1140,15 @@
           0
         ],
         [
-          56,
+          50,
           0
         ],
         [
-          56,
+          50,
           -114
         ],
         [
-          96,
+          90,
           -114
         ]
       ],
@@ -1162,9 +1162,9 @@
     {
       "id": "a-gate-ac",
       "type": "arrow",
-      "x": 748,
+      "x": 740,
       "y": 464,
-      "width": 96,
+      "width": 90,
       "height": 0,
       "angle": 0,
       "strokeColor": "#289e62",
@@ -1192,7 +1192,7 @@
           0
         ],
         [
-          96,
+          90,
           0
         ]
       ],
@@ -1206,9 +1206,9 @@
     {
       "id": "lbl-blind",
       "type": "text",
-      "x": 292,
-      "y": 156,
-      "width": 84,
+      "x": 280,
+      "y": 96,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1243,9 +1243,9 @@
     {
       "id": "lbl-fail",
       "type": "text",
-      "x": 752,
+      "x": 744,
       "y": 356,
-      "width": 84,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#c24135",
@@ -1280,9 +1280,9 @@
     {
       "id": "lbl-pass",
       "type": "text",
-      "x": 756,
-      "y": 434,
-      "width": 84,
+      "x": 744,
+      "y": 432,
+      "width": 82,
       "height": 25,
       "angle": 0,
       "strokeColor": "#289e62",

@@ -35,9 +35,13 @@
 
 ## 2. 溢出换窗：前置开关绕过、分项预算与边界投影
 
-5. **溢出入口的双开关前置条件与限时等待**：窗口告警进入 `rebuildEnsuringCheckpoint` 时，**第一道门槛就是同时检查 `checkpoint` 开关与 `memory write` 开关**——只要其中任意一个被关闭，函数立刻短路返回，哪怕磁盘上已有旧检查点文件也一概不用。双开关开启后，程序同时核查文件内容与有效 `watermark`：已就绪则直接尝试插入重建边界（若插入动作本身出错则返回 `insert-failed`）；尚未就绪则现场启动或等待已在跑的后台 `writer`（自动溢出最多等 180 秒，手动触发最多等 300 秒；超时返回后后台 `writer` 仍可继续跑完）。[`prompt.ts` 844–1055](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/prompt.ts#L844-L1055)
+5. **溢出入口的双开关前置条件与限时等待**：窗口告警进入 `rebuildEnsuringCheckpoint` 时，按两步裁决（[`prompt.ts` 844–1055](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/prompt.ts#L844-L1055)）：
+   - **双开关短路门禁**：同时检查 `checkpoint` 开关与 `memory write` 开关——只要任意一个关闭，立刻短路返回，哪怕磁盘已有旧检查点文件也一概不用。
+   - **就绪核查与限时等待**：双开关开启后，同时核查文件内容与有效 `watermark`：已就绪则直接尝试插入重建边界（插入出错返回 `insert-failed`）；未就绪则现场启动或等待后台 `writer`（自动溢出最多等 180 秒，手动触发最多等 300 秒；超时返回后后台 `writer` 仍可继续跑完）。
 6. **分项预算防挤压**：`renderRebuildContext` 不会把所有文件一股脑塞进去，而是给任务状态、会话 `checkpoint.md`、最近用户原话、项目与全局记忆、`notes.md`、索引以及近期活动分别划定容量预算，按优先级裁剪拼装成重建文本。[`checkpoint.ts` 1252–1595](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/checkpoint.ts#L1252-L1595)
-7. **写入边界消息与谨慎折叠尾部**：`insertRebuildBoundary` 把拼好的交接文本写成一条携带 `checkpoint` 片段（part）的特殊 `user` 消息。注意一处极细致的防丢数据保护：**只有当本次确实成功生成了水位线之后的尾部活动摘要时，才会记录 `digestUpTo` 标记**，从而绝不会把还没来得及摘要的尾部增量消息误折叠掉。到了下一轮请求模型时，`filterCompacted` 从最新的 `checkpoint` 或 `compaction` 标记位开始向后截取窗口，底层会话表里的历史记录依然完整保留。[`checkpoint.ts` 1644–1740](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/checkpoint.ts#L1644-L1740) · [`message-v2.ts` 1270–1294](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/message-v2.ts#L1270-L1294)
+7. **写入边界消息与谨慎折叠尾部**：`insertRebuildBoundary` 把拼好的交接文本写成一条携带 `checkpoint` 片段（part）的特殊 `user` 消息（[`checkpoint.ts` 1644–1740](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/checkpoint.ts#L1644-L1740) · [`message-v2.ts` 1270–1294](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/message-v2.ts#L1270-L1294)）：
+   - **防丢尾部保护**：只有当本次确实成功生成了水位线之后的尾部活动摘要时，才记录 `digestUpTo` 标记，避免把未摘要的尾部增量消息误折叠。
+   - **只换投影不删库**：下一轮请求模型时，`filterCompacted` 从最新的 `checkpoint` 或 `compaction` 标记位向后截取窗口，底层会话表的完整历史仍保留在磁盘。
 8. **兜底退化与末档重试门槛**：当任一开关关闭，或双开关开启但无可用检查点且等待 `writer` 失败/超时时，自动溢出逻辑会退化插入常规 `compaction` 压缩边界来保住会话不断裂；唯独「已有可用检查点、却在插入边界时失败（`insert-failed`）」不会盲目走这条退路。另外，如果最后一档阈值的后台 `writer` 执行失败，只有当错误属于可重试类型且剩余窗口空间还够用时，系统才会补设下一道恢复重试门槛。[`prompt.ts` 4871–4941](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/prompt.ts#L4871-L4941) · [`prune.ts` 350–416](https://github.com/XiaomiMiMo/MiMo-Code/blob/a273d3450ee05ba5163320eae59d7716b778e480/packages/opencode/src/session/prune.ts#L350-L416)
 
 ## 来源与边界
