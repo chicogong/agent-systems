@@ -1953,52 +1953,56 @@ html.dark .reader-back-to-top {
 }
 
 /* ==========================================================================
-   4-Mode Reading Theme Picker (暖纸 / 羊皮 / 护眼 / 暗色)
+   4-Mode Reading Theme Picker (Folded Popover Dropdown: 暖纸 / 羊皮 / 护眼 / 暗色)
    ========================================================================== */
 .reader-theme-picker {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  margin-left: 12px;
-  padding: 3px;
+  margin-left: 10px;
+}
+
+.reader-theme-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 9px;
   border-radius: 999px;
   border: 1px solid var(--reader-rule-strong);
   background: var(--reader-surface);
-  contain: layout style;
-}
-
-.reader-theme-swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 8px 3px 6px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--reader-ink-muted);
-  font-size: 0.74rem;
+  color: var(--reader-ink);
+  font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
-.reader-theme-swatch:hover {
-  color: var(--reader-ink);
+.reader-theme-trigger:hover,
+.reader-theme-picker.is-open .reader-theme-trigger {
   background: var(--reader-paper-elevated);
+  border-color: var(--reader-blueprint);
 }
 
-.reader-theme-swatch.is-active {
-  background: var(--reader-paper-elevated);
-  border-color: var(--swatch-ring);
-  color: var(--reader-ink);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-}
-
-.reader-theme-swatch:focus-visible {
+.reader-theme-trigger:focus-visible {
   outline: 2px solid var(--reader-blueprint);
   outline-offset: 2px;
+}
+
+.reader-theme-trigger:active {
+  transform: scale(0.97);
+}
+
+.reader-theme-chevron {
+  color: var(--reader-ink-muted);
+  transition: transform 0.16s ease;
+  flex: none;
+}
+
+.reader-theme-picker.is-open .reader-theme-chevron {
+  transform: rotate(180deg);
 }
 
 .reader-theme-dot {
@@ -2010,28 +2014,145 @@ html.dark .reader-back-to-top {
   flex: none;
 }
 
-.VPNavScreen .reader-theme-picker {
-  margin: 16px 0 0;
-  width: 100%;
-  justify-content: space-between;
+.reader-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  min-width: 178px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--reader-rule-strong);
+  background: var(--reader-paper-elevated);
+  box-shadow: 0 14px 36px rgba(15, 23, 32, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: reader-theme-menu-in 0.14s var(--reader-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-@media (max-width: 1180px) {
+html.dark .reader-theme-menu {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+}
+
+@keyframes reader-theme-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reader-theme-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 6px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--reader-rule);
+  font-size: 0.72rem;
+  font-weight: 640;
+  color: var(--reader-ink-muted);
+}
+
+.reader-theme-menu-header kbd {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.68rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--reader-rule);
+  background: var(--reader-surface);
+  color: var(--reader-ink-muted);
+}
+
+.reader-theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--reader-ink);
+  font-size: 0.84rem;
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.reader-theme-swatch:hover {
+  background: var(--reader-surface);
+}
+
+.reader-theme-swatch.is-active {
+  background: var(--reader-blueprint-tint);
+  border-color: var(--swatch-ring);
+  color: var(--reader-ink);
+  font-weight: 660;
+}
+
+.reader-theme-swatch:focus-visible {
+  outline: 2px solid var(--reader-blueprint);
+  outline-offset: 1px;
+}
+
+.reader-theme-option-label {
+  flex: 1 1 auto;
+}
+
+.reader-theme-check {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--reader-blueprint);
+}
+
+.VPNavScreen .reader-theme-picker {
+  display: block;
+  margin: 16px 0 0;
+  width: 100%;
+}
+
+.VPNavScreen .reader-theme-trigger {
+  width: 100%;
+  height: 44px;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.VPNavScreen .reader-theme-menu {
+  position: static;
+  margin-top: 8px;
+  width: 100%;
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .VPNavBar .reader-theme-picker {
+    margin-left: 2px;
+  }
   .VPNavBar .reader-theme-text {
     display: none;
   }
-  .VPNavBar .reader-theme-swatch {
-    padding: 4px;
-  }
-}
-
-/* Keep the four swatches, search and hamburger inside a 390px navbar. */
-@media (max-width: 480px) {
-  .VPNavBar .reader-theme-picker {
-    margin-left: 0;
-  }
-  .VPNavBar .content-body {
+  .VPNavBar .reader-theme-trigger {
+    height: 34px;
+    padding: 0 8px;
     gap: 4px;
+  }
+  .reader-theme-swatch {
+    min-height: 44px;
+  }
+  .reader-theme-menu-header kbd {
+    display: none;
   }
 }
 
@@ -2307,8 +2428,7 @@ dialog.figure-viewer[open] {
   .vp-doc .figure-original,
   .reading-position-contents,
   .figure-viewer-bar button,
-  .trace-player-controls button,
-  .VPNavScreen .reader-theme-swatch {
+  .trace-player-controls button {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -2349,16 +2469,7 @@ dialog.figure-viewer[open] {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .VPNavScreen .reader-theme-picker {
-    padding: 4px;
-    gap: 4px;
-  }
 
-  .VPNavScreen .reader-theme-swatch {
-    flex: 1 1 0;
-    padding: 6px 4px;
-    font-size: 0.82rem;
-  }
 
   /* Match table horizontal scroll fade edges across Sepia & Sage themes too */
   html[data-reader-theme='sepia'] .vp-doc table {
