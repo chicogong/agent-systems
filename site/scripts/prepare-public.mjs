@@ -27,9 +27,15 @@ function artifactCommit(value) {
 const pdfSourceCommit = pdfFile ? artifactCommit(process.env.PUBLIC_PDF_COMMIT) : null
 const markdownSourceCommit = markdownFile ? artifactCommit(process.env.PUBLIC_MARKDOWN_COMMIT) : null
 const markdownName = markdownFile ? `agent-systems-md-${markdownSourceCommit.slice(0, 12)}.zip` : null
+const isVercelBuild = process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV)
 const sourceStatusLines = execFileSync('git', ['-C', repo, 'status', '--porcelain', '--untracked-files=normal'], { encoding: 'utf8' })
   .split(/\r?\n/)
-  .filter((line) => line.trim() && !/^\?\? (?:.*\/)?\.vercel(?:\/.*)?$/.test(line))
+  .filter((line) => {
+    if (!line.trim()) return false
+    if (/^\?\? (?:.*\/)?\.vercel(?:\/.*)?$/.test(line)) return false
+    if (isVercelBuild && line === '?? vercel.json') return false
+    return true
+  })
 const sourceDirty = sourceStatusLines.length > 0
 if (sourceDirty) {
   console.warn('[prepare-public] sourceDirty entries:', JSON.stringify(sourceStatusLines.slice(0, 20)))
