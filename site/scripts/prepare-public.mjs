@@ -31,6 +31,9 @@ const sourceStatusLines = execFileSync('git', ['-C', repo, 'status', '--porcelai
   .split(/\r?\n/)
   .filter((line) => line.trim() && !/^\?\? (?:.*\/)?\.vercel(?:\/.*)?$/.test(line))
 const sourceDirty = sourceStatusLines.length > 0
+if (sourceDirty) {
+  console.warn('[prepare-public] sourceDirty entries:', JSON.stringify(sourceStatusLines.slice(0, 20)))
+}
 if (process.env.SITE_RELEASE === '1' && sourceDirty) throw new Error('SITE_RELEASE requires a clean book source worktree')
 const sourceVersion = sourceDirty
   ? `本地未提交稿（基于 ${sourceCommit.slice(0, 12)}，不能仅凭提交号还原）`
