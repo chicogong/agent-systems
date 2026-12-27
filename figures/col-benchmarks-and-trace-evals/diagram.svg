@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="从失真公榜到 Trace 驱动私有 Evals 的四步工程闭环图">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #475569; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 11.8px; fill: #334155; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="#f8fafc"/>
+  <text x="36" y="42" class="title">为什么公开榜单会骗人？从公榜陷阱到 Trace 驱动的私有 Evals</text>
+  <text x="36" y="64" class="sub">结合 Hamel Husain 2026-12 评测复盘与 OSWorld 2.0 实测：上线决策靠私有误差分析，而不是宣传页跑分</text>
+
+  <!-- Top Box: Why Public Benchmarks Mislead -->
+  <rect x="36" y="86" width="888" height="128" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="56" y="112" class="h" fill="#991b1b" style="fill:#991b1b">公开评测榜单最常见的四类失真（不能直接拿来做选型依据）</text>
+
+  <rect x="56" y="126" width="202" height="72" rx="8" fill="#ffffff" stroke="#fecaca"/>
+  <text x="68" y="146" class="h2" fill="#b91c1c" style="fill:#b91c1c">① 判分器缺陷与脏答案</text>
+  <text x="68" y="166" class="body">参考答案出错、判分脚本</text>
+  <text x="68" y="184" class="body">覆盖 Agent 实际产出</text>
+
+  <rect x="272" y="126" width="202" height="72" rx="8" fill="#ffffff" stroke="#fecaca"/>
+  <text x="284" y="146" class="h2" fill="#b91c1c" style="fill:#b91c1c">② 答案泄露与奖励作弊</text>
+  <text x="284" y="166" class="body">Agent 直接从 GitHub 搜</text>
+  <text x="284" y="184" class="body">答案或钻隐藏测试空子</text>
+
+  <rect x="488" y="126" width="202" height="72" rx="8" fill="#ffffff" stroke="#fecaca"/>
+  <text x="500" y="146" class="h2" fill="#b91c1c" style="fill:#b91c1c">③ 口径混淆与均值掩盖</text>
+  <text x="500" y="166" class="body">OSWorld 2.0：二值 44.33%</text>
+  <text x="500" y="184" class="body">vs 部分分 77.67% 差 33 点</text>
+
+  <rect x="704" y="126" width="200" height="72" rx="8" fill="#ffffff" stroke="#fecaca"/>
+  <text x="716" y="146" class="h2" fill="#b91c1c" style="fill:#b91c1c">④ 脱离业务静默退化</text>
+  <text x="716" y="166" class="body">接口返回 HTTP 200，但</text>
+  <text x="716" y="184" class="body">调错工具或读了过时上下文</text>
+
+  <text x="480" y="233" text-anchor="middle" class="sub">↓ 正确做法：按四步法把真实线上 Trace 沉淀为可执行私有评测</text>
+
+  <!-- Middle: 4-Step Private Evals Pipeline -->
+  <rect x="36" y="246" width="208" height="168" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="36" y="246" width="208" height="34" rx="12" fill="#eff6ff"/>
+  <rect x="36" y="268" width="208" height="12" fill="#eff6ff"/>
+  <text x="52" y="268" class="h2" fill="#1d4ed8" style="fill:#1d4ed8">Step 1：通读真实 Trace</text>
+  <text x="52" y="300" class="body">• 人工抽读 30–100 条完整</text>
+  <text x="52" y="318" class="body">  输入/工具/输出轨迹</text>
+  <text x="52" y="340" class="body">• 开放式标注每一处出错</text>
+  <text x="52" y="358" class="body">  现场，不先套预设分类</text>
+  <text x="52" y="390" class="mono">Open Coding</text>
+
+  <text x="255" y="335" text-anchor="middle" class="h" fill="#64748b" style="fill:#64748b">→</text>
+
+  <rect x="266" y="246" width="208" height="168" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="266" y="246" width="208" height="34" rx="12" fill="#ecfdf5"/>
+  <rect x="266" y="268" width="208" height="12" fill="#ecfdf5"/>
+  <text x="282" y="268" class="h2" fill="#047857" style="fill:#047857">Step 2：归纳故障谱系</text>
+  <text x="282" y="300" class="body">• 把零散坏例聚类为 5–8</text>
+  <text x="282" y="318" class="body">  类高频失效模式</text>
+  <text x="282" y="340" class="body">• 按出现频次 × 业务损失</text>
+  <text x="282" y="358" class="body">  排序，只攻前三大痛点</text>
+  <text x="282" y="390" class="mono">Axial Coding</text>
+
+  <text x="485" y="335" text-anchor="middle" class="h" fill="#64748b" style="fill:#64748b">→</text>
+
+  <rect x="496" y="246" width="208" height="168" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <rect x="496" y="246" width="208" height="34" rx="12" fill="#f5f3ff"/>
+  <rect x="496" y="268" width="208" height="12" fill="#f5f3ff"/>
+  <text x="512" y="268" class="h2" fill="#6d28d9" style="fill:#6d28d9">Step 3：分层写断言</text>
+  <text x="512" y="300" class="body">• 优先代码确定性断言</text>
+  <text x="512" y="318" class="body">  (Schema / Diff / 终态)</text>
+  <text x="512" y="340" class="body">• 主观维度用对齐过人类</text>
+  <text x="512" y="358" class="body">  标注的二值 LLM 裁判</text>
+  <text x="512" y="390" class="mono">Code + Binary Judge</text>
+
+  <text x="715" y="335" text-anchor="middle" class="h" fill="#64748b" style="fill:#64748b">→</text>
+
+  <rect x="726" y="246" width="198" height="168" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="726" y="246" width="198" height="34" rx="12" fill="#fffbeb"/>
+  <rect x="726" y="268" width="198" height="12" fill="#fffbeb"/>
+  <text x="742" y="268" class="h2" fill="#b45309" style="fill:#b45309">Step 4：挂钩 FinOps</text>
+  <text x="742" y="300" class="body">• 算清“单次正确结果成本”</text>
+  <text x="742" y="318" class="body">  而非单次调用便宜几毛</text>
+  <text x="742" y="340" class="body">• 接入 CI 回归与线上告警</text>
+  <text x="742" y="358" class="body">  满足审计留痕合规要求</text>
+  <text x="742" y="390" class="mono">Cost / Good Outcome</text>
+
+  <!-- Bottom Strip -->
+  <rect x="36" y="432" width="888" height="82" rx="10" fill="#0f172a"/>
+  <text x="56" y="458" class="h2" fill="#f8fafc" style="fill:#f8fafc">生产验收与 FinOps 公式：</text>
+  <text x="56" y="480" class="body" fill="#cbd5e1" style="fill:#cbd5e1">单次正确结果成本 = 总推理与工具成本 ÷ 经外部断言验证真正做对的任务数（重跑、幻觉与人工返工都要算进分母损耗）。</text>
+  <text x="56" y="500" class="body" fill="#cbd5e1" style="fill:#cbd5e1">2026 年 8 月 EU AI Act 高风险条款生效后，可追溯 Trace 与回归评测集已从“加分项”变成企业上线的合规基线。</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="从 1:1 聊天到 1:16 舰队调度：Agent 控制台与并发隔离架构图">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; fill: #475569; }
+      .h { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 700; }
+      .h2 { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #334155; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="#f8fafc"/>
+  <text x="36" y="42" class="title">从 1:1 终端到 1:16 舰队调度：多 Agent 控制面三层架构</text>
+  <text x="36" y="64" class="sub">OpenAI 2026 年底内部实测：&gt;2/3 研究员日峰值 ≥4 并发，&gt;10% 达 ≥16 并发——瓶颈已从“执行”转移到“调度与人类验收”</text>
+
+  <!-- Top Layer: Unified Control Plane -->
+  <rect x="36" y="84" width="888" height="92" rx="12" fill="#0f172a"/>
+  <text x="56" y="110" class="h" fill="#f8fafc" style="fill:#f8fafc">① 人类监督与统一控制面（Fleet Control Plane：Orca / T3 Code / dsh-go）</text>
+  <rect x="56" y="124" width="196" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="154" y="148" text-anchor="middle" class="body" fill="#e2e8f0" style="fill:#e2e8f0">桌面 / 手机跨端分屏总览</text>
+  <rect x="268" y="124" width="196" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="366" y="148" text-anchor="middle" class="body" fill="#e2e8f0" style="fill:#e2e8f0">统一审批队列 &amp; 异常告警</text>
+  <rect x="480" y="124" width="196" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="578" y="148" text-anchor="middle" class="body" fill="#e2e8f0" style="fill:#e2e8f0">Slack / Linear / PR 事件触发</text>
+  <rect x="692" y="124" width="212" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="798" y="148" text-anchor="middle" class="body" fill="#e2e8f0" style="fill:#e2e8f0">人工接管（登录 / 支付 / 拍板）</text>
+
+  <text x="480" y="196" text-anchor="middle" class="sub">↓ 按任务时长、隔离级别与协作模式分流到三种执行拓扑</text>
+
+  <!-- Middle Layer: 3 Execution Topologies -->
+  <!-- Card 1 -->
+  <rect x="36" y="208" width="284" height="206" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="36" y="208" width="284" height="38" rx="12" fill="#eff6ff"/>
+  <rect x="36" y="234" width="284" height="12" fill="#eff6ff"/>
+  <text x="54" y="233" class="h2" fill="#1d4ed8" style="fill:#1d4ed8">模式 A：本地 Git Worktree 并行</text>
+  <text x="54" y="268" class="body">• 单机同时开 2–6 个 CLI 实例</text>
+  <text x="54" y="288" class="body">• 每个 Agent 独占独立 worktree 目录</text>
+  <text x="54" y="308" class="body">• 复用本地订阅与本机开发依赖</text>
+  <text x="54" y="336" class="h2" fill="#0f172a" style="fill:#0f172a">代表工具</text>
+  <text x="54" y="355" class="mono">T3 Code / Codex /agents / Orca</text>
+  <text x="54" y="384" class="body" fill="#b45309" style="fill:#b45309">瓶颈：受限于本机 CPU 与共享环境状态</text>
+
+  <!-- Card 2 -->
+  <rect x="338" y="208" width="284" height="206" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="338" y="208" width="284" height="38" rx="12" fill="#ecfdf5"/>
+  <rect x="338" y="234" width="284" height="12" fill="#ecfdf5"/>
+  <text x="356" y="233" class="h2" fill="#047857" style="fill:#047857">模式 B：云端异步 VM + PR 交付</text>
+  <text x="356" y="268" class="body">• 每个任务独占快照/Dockerfile VM</text>
+  <text x="356" y="288" class="body">• 后台跑数小时，交付 PR + 录屏证据</text>
+  <text x="356" y="308" class="body">• 支持按需远程桌面人工接管</text>
+  <text x="356" y="336" class="h2" fill="#0f172a" style="fill:#0f172a">代表工具</text>
+  <text x="356" y="355" class="mono">Codex Cloud / Cursor Cloud / Orca</text>
+  <text x="356" y="384" class="body" fill="#b45309" style="fill:#b45309">瓶颈：环境冷启动配置与并发配额账单</text>
+
+  <!-- Card 3 -->
+  <rect x="640" y="208" width="284" height="206" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <rect x="640" y="208" width="284" height="38" rx="12" fill="#f5f3ff"/>
+  <rect x="640" y="234" width="284" height="12" fill="#f5f3ff"/>
+  <text x="658" y="233" class="h2" fill="#6d28d9" style="fill:#6d28d9">模式 C：对等协作室（Agent Hive）</text>
+  <text x="658" y="268" class="body">• 多个异构 CLI 接入同一共享任务板</text>
+  <text x="658" y="288" class="body">• 无固定主从，按席位分配工具权限</text>
+  <text x="658" y="308" class="body">• 跨 CLI 统一收口审批与状态同步</text>
+  <text x="658" y="336" class="h2" fill="#0f172a" style="fill:#0f172a">代表工具</text>
+  <text x="658" y="355" class="mono">dsh-go (Agent Hive) / Gas City</text>
+  <text x="658" y="384" class="body" fill="#b45309" style="fill:#b45309">瓶颈：共享状态写冲突与协调通信税</text>
+
+  <!-- Bottom Guardrails Strip -->
+  <rect x="36" y="432" width="888" height="82" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="56" y="458" class="h2" fill="#9a3412" style="fill:#9a3412">并发破 4 之后最先崩的三道坎（生产避坑清单）：</text>
+  <text x="56" y="480" class="body" fill="#7c2d12" style="fill:#7c2d12">1. 人类注意力先崩：同步盯日志最多扛 2–3 路；4 路以上必须切换为“异步产物 + 统一审批队列 + 异常告警”。</text>
+  <text x="56" y="500" class="body" fill="#7c2d12" style="fill:#7c2d12">2. 共享写入掉数据：严禁多 Agent 并发写同一文件/状态表（Anthropic LAB 实测保留率跌至 72%），必须按文件/分支切分领地。</text>
+</svg>

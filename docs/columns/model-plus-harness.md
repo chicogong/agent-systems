@@ -11,7 +11,7 @@
 
 几个月后，OpenAI 在 [Codex as a platform](https://developers.openai.com/blog/codex-as-a-platform) 里又公开了另一组数据：仅靠在宿主层改进推理状态保留和上下文压缩，GPT-5.6 Sol 在 ARC-AGI-3 上的得分就从 **13.3% 升到 38.3%**，同时输出 Token 反而减少了 6 倍。
 
-这些结果把 2026 年整个 Agent 工程界推向了一个共识：**Agent = Model + Harness**。模型是你向 Anthropic、Google 或 OpenAI 租来的通用大脑；真正决定它能不能在复杂仓库里持续干活、不把线上环境改炸、又不把账单烧穿的，是外围那套宿主系统，也就是业内所说的 **Harness（马具/宿主工程）**（[Agentastic 综述](https://www.agentastic.dev/harness-engineering)）。
+这些结果把 2026 年整个 Agent 工程界推向了一个共识：**Agent = Model + Harness**。模型是你向 Anthropic、Google 或 OpenAI 租来的通用大脑；真正决定它能不能在复杂仓库里持续工作、不改坏线上环境、又不让调用费用失控的，是外围那套宿主系统，也就是业内所说的 **Harness（马具/宿主工程）**（[Agentastic 综述](https://www.agentastic.dev/harness-engineering)）。
 
 “Harness Engineering”这个说法在 2026 年 2 月 5 日由 Mitchell Hashimoto 命名，六天后 OpenAI 的 Ryan Lopopolo 发表 [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)，披露团队用 5 个月、0 行手写代码交付了约 100 万行生产代码和 1,500 个 PR，这个概念随之成为全年最核心的工程话题（[Opsera 梳理](https://opsera.ai/blog/harness-engineering)）。
 
@@ -32,7 +32,7 @@
 
 写 Harness 很容易陷入一个误区，以为脚手架堆得越厚越好。2026 年 11 月底，[r/LLMDevs 上一篇梳理了 874 篇 2026 年论文的热帖](https://www.reddit.com/r/LLMDevs/comments/1y5ef95/is_harness_engineering_dead_for_big_models_i_had/) 提出了一个很尖锐的问题：前沿模型已经越来越会规划和自检，重型 Harness 是不是快过时了？
 
-把论文结论和 Anthropic、Google、Vercel 的一线实践放在一起看，答案其实很清楚：**问题不是“需不需要 Harness”，而是“裸模型在这个任务上本来就有多高成功率”。**
+把论文结论和 Anthropic、Google、Vercel 的一线实践放在一起看，答案其实很清楚：**关键在于“裸模型在这个任务上本来就有多高成功率”，而不是笼统地争论“需不需要 Harness”。**
 
 ### 哪些设计正在过时，甚至沦为“牢笼”？
 

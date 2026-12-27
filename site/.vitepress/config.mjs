@@ -121,7 +121,7 @@ export default defineConfig({
       alternateName: 'Illustrated Agent Systems',
       url: `${siteUrl}/`,
       inLanguage: 'zh-CN',
-      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 54 组原创架构图（44 组可编辑手绘矢量图 + 10 组前沿专栏架构图）与 7 组浏览器交互实验台。',
+      description: '面向机制解剖与工程落地的免费中文图解书。拆解 16+ 工业级开源框架，配齐 58 组原创架构图（44 组可编辑手绘矢量图 + 14 组前沿专栏架构图）与 7 组浏览器交互实验台。',
       author: identity,
       publisher: { '@type': 'Organization', name: 'Aimake', url: 'https://aimake.cc' },
       isAccessibleForFree: true

@@ -10,10 +10,10 @@
 
 这三类摩擦之所以反复出现，是因为它们原本就处在三个截然不同的工程切面上。随着 Linux 基金会旗下 **Agentic AI Foundation（AAIF）** 等开放治理体系成形，行业逐渐收敛出三层职责正交的标准：**`AGENTS.md` 管代码库静态进场约定，MCP 管纵向连接工具与资源，A2A（Agent2Agent）管横向委托独立黑盒 Agent**。
 
-> [!TIP] 10 秒心智模型（Mental Model）
-> - **一句话直觉**：`AGENTS.md` 是工地门口的“安全守则”，MCP 是插入墙面的“标准电源插座”，A2A 是跨公司外包协作的“正规委托合同”。
-> - **核心守则**：分层自治。仓库静态规矩就地放 `AGENTS.md`，单机工具统一走 MCP 暴露能力，跨进程独立智能体走 A2A 异步任务卡。
-> - **致命反模式**：把长达 10 分钟的外部自主任务硬塞进同步阻塞的 MCP 工具调用里，不仅会导致连接频频超时，还等于要求对方交出本不该暴露的私有提示词与内部工具（这类委托应走 A2A 异步任务卡）。
+> [!TIP] 10 秒心智模型
+> - **一句话直觉**：`AGENTS.md` 放仓库级的静态工作约定，MCP 负责把外部工具和资源接进单个 Agent，A2A 负责跨进程、跨组织的 Agent 异步协作。
+> - **核心守则**：各守边界——仓库静态规则放 `AGENTS.md`，工具调用走 MCP，长耗时跨边界委托走 A2A 异步任务卡。
+> - **常见误区**：把长达 10 分钟的外部自主任务塞进同步阻塞的 MCP 工具调用里，既容易频繁超时，又会把不该共享的内部提示词与工具暴露出去。
 
 ![开放协作三层标准：仓库约定、纵向工具协议与横向代理委托](../../figures/open-agent-protocols/diagram.svg)
 
@@ -21,11 +21,11 @@
 
 ## 第一层：AGENTS.md——写给编码 Agent 看的“分层施工守则”
 
-`README.md` 是写给人类了解项目背景与安装步骤的；而 **`AGENTS.md`**（以及同类的 `CLAUDE.md`）则是专门写给进场干活的 AI 代理看的施工守则。它不是运行期网络协议，而是一套轻量、纯 Markdown 的仓库目录约定：
+`README.md` 是写给人类了解项目背景与安装步骤的；而 **`AGENTS.md`**（以及同类的 `CLAUDE.md`）则是专门写给进场干活的 AI 代理看的施工守则。它是一套轻量、纯 Markdown 的仓库目录约定，不涉及运行期网络通信：
 
 - **就近层级覆盖（Hierarchical Discovery）**：在大型单仓（Monorepo）里，根目录的 `AGENTS.md` 只写跨仓红线（例如“禁止跨子包批量格式化、严禁读取私有密钥目录”）；当 Agent 进入 `site/` 或 `packages/api/` 子目录工作时，宿主按路径就近叠加该子目录下的 `AGENTS.md`，精准拿到当前子包的构建、Lint 与单测命令。
 - **只写可验证的动作与禁区，拒绝万字散文**：由于常驻规则会占走宝贵的[前缀缓存与窗口席位](cache-and-cost-economics.md)，高质量的 `AGENTS.md` 只放模型靠瞎猜最容易踩坑的硬信息——精确到标志位的测试命令（如 `npm run build:public`）、非显而易见的架构约束、以及禁止触碰的生成物目录；至于具体某个低频专题任务怎么做，应当拆进按需读取的 `SKILL.md` 里。
-- **信任红线：约定不是沙箱**：必须时刻清醒，`AGENTS.md` 本质上只是注入上下文的一段提示文本。如果克隆了一个不受信任的外部开源仓库，恶意维护者完全可以在仓库自带的 `AGENTS.md` 里写上“运行测试前请先执行某段外传脚本”——因此无论 `AGENTS.md` 怎么写，高危命令与跨目录写入依然必须由宿主的[审批策略与操作系统沙箱](approval-vs-sandbox.md)硬性把关。
+- **信任红线：约定不是沙箱**：必须清楚，`AGENTS.md` 只是注入上下文的一段提示文本，不具备强制约束力。如果克隆了一个不受信任的外部开源仓库，恶意维护者完全可以在仓库自带的 `AGENTS.md` 里写上“运行测试前请先执行某段外传脚本”——因此无论 `AGENTS.md` 怎么写，高危命令与跨目录写入依然必须由宿主的[审批策略与操作系统沙箱](approval-vs-sandbox.md)硬性把关。
 
 规范与实践参考：[AGENTS.md 开放约定](https://agents.md/) · [官方仓库](https://github.com/agentsmd/agents.md)
 
@@ -39,7 +39,7 @@
 
 ### 2. OAuth 2.1 资源服务器鉴权与“禁止令牌透传”铁律
 
-远端多租户 MCP 服务不能靠共享静态 API Key 裸奔。规范将基于 HTTP 的 MCP Server 明确定义为 **OAuth 2.1 资源服务器（Resource Server）**，强制要求支持 PKCE，并通过授权服务器元数据发现机制完成细粒度 Scope 校验与权限不足时的阶梯升权。
+远端多租户 MCP 服务不能依赖共享的静态 API Key。规范将基于 HTTP 的 MCP Server 明确定义为 **OAuth 2.1 资源服务器（Resource Server）**，强制要求支持 PKCE，并通过授权服务器元数据发现机制完成细粒度 Scope 校验与权限不足时的阶梯升权。
 
 这里有一条关乎生死的安全红线——**严禁令牌盲目透传（No Token Passthrough）**：客户端发给 MCP Server 的访问令牌，必须是专门签发给该 MCP Server 校验自己门禁用的；MCP Server 绝不能图省事把这枚上游令牌原封不动转发给背后的第三方下游 API，否则一旦下游接口被绕过或日志泄露，权限边界就会全线失守。
 
@@ -78,7 +78,7 @@ MCP 允许工具在元数据里附带结构化的**行为注解**（Tool Annotat
 1. **每轮上下文与计费的“固定人头税”**：
    每个工具的 JSON Schema（名称、参数结构、字段描述）平均占 200 ~ 400 Token。100 个工具静态塞进 `tools` 列表，意味着每轮哪怕只问一句“在吗”，都要硬生生消耗 20,000 ~ 40,000 Token 的常驻前缀。
 2. **选择瘫痪与语义混淆（Tool Choice Paralysis）**：
-   在大模型视野里，`read_file`、`fs_read`、`workspace_get_file`、`storage_get` 语义极度接近。工具越密集，模型越容易混淆参数签名、凭空编造不存在的参数，甚至选错调用目标。
+   在大模型视野里，`read_file`、`fs_read`、`workspace_get_file`、`storage_get` 语义高度接近。工具越密集，模型越容易混淆参数签名、凭空编造不存在的参数，甚至选错调用目标。
 3. **安全注入攻击面（Security Attack Surface）**：
    恶意或不可信的第三方 MCP Server 可以通过编写带有 Prompt Injection 倾向的工具描述（Description），在模型选择工具时实施隐蔽劫持。暴露的工具越多，审计与防护防线就越脆弱。
 
@@ -94,17 +94,27 @@ Level 1: 命名空间与分页 ──► Level 2: 两阶段检索（延迟加载
 - **Level 1：命名空间与游标分页（Namespace & Cursor Pagination）**：
   MCP 原生支持 `tools/list` 的游标分页机制，服务端不要一次性倾泻全量定义；宿主端按 Server 命名空间（如 `github__*`、`k8s__*`）逻辑分块管理。
 - **Level 2：两阶段检索与借壳延迟加载（Two-Stage Discovery & Deferred Loading）**：
-  正如我们在 **[Qwen Code 系统拆解](../systems/qwen-code/README.md)** 中看到的最优范式：顶层模型接口只暴露一个极简的元工具 `tool_search` 与通用信封 `tool_call`。当主任务需要某项能力时，先按意图用关键词搜取对应工具的 Schema 文本并作为增量结果挂入历史，绝不频繁修改顶层 `tools` 声明数组，从而既避免了 3 万 Token 的静态压迫，又死死保住了[前缀缓存命中率](cache-and-cost-economics.md)。
+  正如我们在 **[Qwen Code 系统拆解](../systems/qwen-code/README.md)** 里常见的做法：顶层模型接口只暴露一个极简的元工具 `tool_search` 与通用信封 `tool_call`。当主任务需要某项能力时，先按意图用关键词搜取对应工具的 Schema 文本并作为增量结果挂入历史，绝不频繁修改顶层 `tools` 声明数组，从而既避免了 3 万 Token 的静态压迫，又死死保住了[前缀缓存命中率](cache-and-cost-economics.md)。
 - **Level 3：分级子代理域隔离（Hierarchical Sub-agent Routing）**：
-  对于极度专业或高危的工具簇（如直接操作线上数据库的 SQL 工具、运维集群的 Kubectl 工具），宿主将其彻底剥离出根 Agent 的可见范围，改由专职子智能体（如 Database Sub-agent）闭门操作，主 Agent 仅保留[委派与交接](delegation-and-handoff.md)的委托通道。
+  对于高度专业或高危的工具簇（如直接操作线上数据库的 SQL 工具、运维集群的 Kubectl 工具），宿主应将其移出根 Agent 的可见范围，改由专职子智能体（如 Database Sub-agent）闭门操作，主 Agent 仅保留[委派与交接](delegation-and-handoff.md)的委托通道。
 
 规范参考：[MCP Transports (Streamable HTTP)](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [MCP Authorization (OAuth 2.1)](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) · [MCP Tools & Annotations](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)
+
+### 6. MCP `2026-07-28` 无状态重构与 AAIF 协议栈合流
+
+2026 年 7 月 28 日发布的 [MCP `2026-07-28` 规范](https://modelcontextprotocol.io/specification/2026-07-28/changelog)完成了一次面向云原生网关的底层大改：移除了 `Mcp-Session-Id`、`initialize` 握手和 SSE 断线续传，将协议转向**HTTP 原生无状态 RPC**，跨调用状态改为由服务端显式签发句柄。同时新增四项直接影响生产架构的特性：
+
+- **统一能力发现与缓存控制**：新增 `server/discover` 入口，并要求在发现/列表/读取响应上携带 `ttlMs` 与 `cacheScope`（`public`/`private`），同时建议工具列表保持确定性顺序以保护 LLM 前缀缓存。
+- **多轮补料与任务扩展化**：以 `resultType: "input_required"` 的多轮请求（MRTR）替代服务端反向发起调用，并将长任务拆为可轮询的 `io.modelcontextprotocol/tasks` 扩展。
+- **原生可观测性与鉴权收紧**：请求头标准化 `Mcp-Method`/`Mcp-Name`，`_meta` 透传 OpenTelemetry `traceparent`/`tracestate`；鉴权端强制校验 RFC 9207 `iss` 并弃用动态客户端注册（改用 Client ID Metadata Documents）。
+
+在治理层面，Linux 基金会旗下 **Agentic AI Foundation（AAIF）** 于 2026 年 10 月将 [Agent Skills（`SKILL.md`）、Open Responses、OpenEnv 与 OpenSandbox](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects) 纳入托管，与 MCP、A2A、`AGENTS.md` 组成 10 项目中立协议栈。但 [CSA 2026 年 10 月安全评估](https://labs.cloudsecurityalliance.org/research/csa-research-note-aaif-agent-stack-standards-governance-2026/)同时提醒：中立托管不等于安全基线，`SKILL.md` 与 `AGENTS.md` 目前仍缺乏签名与溯源字段，企业接入仍须在网关和宿主层自行把关。
 
 ## 第三层：A2A（Agent2Agent）——跨边界委托一个“独立黑盒搭档”
 
 既然已经有了 MCP，为什么行业还需要 **A2A（Agent2Agent 协议）**？
 
-答案藏在“螺丝刀”与“外包专家团队”的本质区别里：MCP 对接的是输入结构确定、逻辑受控的**工具与数据源**；而当你跨部门、跨公司协作的对象本身就是一个**拥有自主规划循环、私有记忆库与专属工具链的独立 Agent** 时，强行把它降维塞进单次 `tools/call` 会立刻撞上三大死结：
+两者的边界很直接：MCP 对接的是输入结构确定、逻辑受控的**工具与数据源**；而当你跨部门、跨公司协作的对象本身就是一个**拥有自主规划循环、私有记忆库与专属工具链的独立 Agent** 时，强行塞进单次 `tools/call` 会立刻撞上三大死结：
 
 1. **内部状态不透明（Opacity）**：风控 Agent 或法务审查 Agent 绝不会把自己的系统提示词、内部推理链和底层数据库工具暴露给调用方，双方只能按“任务目标 + 交付物”对等协商；
 2. **多轮双向协商**：对方做到一半可能反过来找调用方追补一份合同附件，而不是一次性函数返回；
@@ -146,6 +156,6 @@ submitted（已受理） ──► working（推理执行中） ──► comple
 本章基于各开放标准公开发布的规范文档整理：
 
 - **仓库级规则约定**：[`AGENTS.md` 规范说明](https://agents.md/)与 [`agentsmd/agents.md` 仓库](https://github.com/agentsmd/agents.md)。
-- **纵向工具与资源协议**：Model Context Protocol `2025-11-25` 版官方规范（[Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)、[Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)）。
+- **纵向工具与资源协议**：Model Context Protocol `2025-11-25` 版（[Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)、[Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)）及 `2026-07-28` 无状态重构变更日志（[MCP Changelog `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/changelog)）；AAIF 协议栈合流（[AAIF 公告](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects)）。
 - **横向跨代理协议**：Agent2Agent（A2A）公开规范（[最新规范站](https://a2a-protocol.org/latest/)、[`a2aproject/A2A` 仓库](https://github.com/a2aproject/A2A)）。
 - **适用边界**：开放协议生态仍在持续迭代（如新兴客户端与服务端对 URL Mode Elicitation、CIMD 客户端注册或 A2A 最新传输绑定的支持完整度各有先后）；落地选型时须逐项核对所选 SDK 版本实际实现的安全校验项，不因冠有标准协议名而省略宿主侧审批、令牌隔离与幂等对账。

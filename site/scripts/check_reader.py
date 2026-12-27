@@ -67,7 +67,7 @@ def check_reader(origin: str, output: Path, live: bool, channel: str | None) -> 
                 expect(search_input).not_to_be_visible()
                 expect(search_button).to_be_focused()
             expect(page.get_by_role("link", name="从一张图开始读 →")).to_be_visible()
-            expect(page.get_by_role("link", name="前沿专栏（10 篇）", exact=True)).to_be_visible()
+            expect(page.get_by_role("link", name="前沿专栏（14 篇）", exact=True)).to_be_visible()
             expect(page.get_by_role("link", name="非技术读者导读与日常实践", exact=True)).to_be_visible()
             assert page.locator('.topic-card').count() == 3
             assert page.locator('meta[property="og:image"]').get_attribute("content").endswith('/assets/share/book.png')

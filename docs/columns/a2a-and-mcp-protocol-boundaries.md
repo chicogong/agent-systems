@@ -39,7 +39,7 @@
 1. **`SendMessage` 默认是阻塞的**：除非请求里显式设置 `returnImmediately: true`，否则服务端必须等到任务进入终态或需要人工介入的中断态才会返回。长任务如果漏设这个字段，网关超时立刻报错。
 2. **重试幂等性分两档**：`GetTask`、`ListTasks` 和 `CancelTask` 保证幂等；但 **`SendMessage` 只保证“可能幂等”**——规范允许远端 Agent 基于 `messageId` 去重，所以客户端超时重试时**必须复用同一个 `messageId`**，绝不能重新随机生成。
 3. **任务可见性严格按调用方隔离**：服务端必须拒绝未认证调用，且 `ListTasks`（默认每页 50 条、上限 100 条）只能返回当前认证主体有权看到的任务，防止多租户串数据。
-4. **v0.3 与 v1.0 线格式彻底不兼容**：v1.0 重命名了全部方法、移除了 `kind` 鉴别字段并改用 `SCREAMING_SNAKE_CASE` 枚举值，老版本客户端不能直接连 v1.0 服务端，必须通过 `A2A-Version` 请求头隔离迁移（[What's New in A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)）。
+4. **v0.3 与 v1.0 线格式互不兼容**：v1.0 重命名了全部方法、移除了 `kind` 鉴别字段并改用 `SCREAMING_SNAKE_CASE` 枚举值，老版本客户端不能直接连 v1.0 服务端，必须通过 `A2A-Version` 请求头隔离迁移（[What's New in A2A v1.0](https://a2a-protocol.org/latest/whats-new-v1/)）。
 
 下面是一条面向长任务的最小 A2A v1.0.1 `SendMessage` JSON-RPC 2.0 请求示例（显式声明版本头、开启非阻塞返回，并固定 `messageId` 以支持超时重试去重）：
 

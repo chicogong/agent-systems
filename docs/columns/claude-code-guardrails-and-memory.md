@@ -15,11 +15,11 @@
 
 把这三层放在一起看，就能理解 Anthropic 过去一年做过的四项最值得学习的架构设计。
 
-## 设计一：把“非确定性建议”和“确定性护栏”彻底拆开
+## 设计一：把“非确定性建议”和“确定性护栏”拆开
 
 Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) 里，把给 Agent 的一切指令划成两条不可混用的轨道：
 
-- **非确定性指令（模型读完自己判断）**：对话 Prompt、`CLAUDE.md`、`SKILL.md`（已发布为跨工具开放标准 `agentskills.io`）。模型大多数时候会照做，但本质上仍是概率行为，无法保证零例外。
+- **非确定性指令（模型读完自己判断）**：对话 Prompt、`CLAUDE.md`、`SKILL.md`（已发布为跨工具开放标准 `agentskills.io`）。模型大多数时候会照做，但仍是概率行为，无法保证零例外。
 - **确定性指令（宿主运行时强制执行）**：Hooks（`PreToolUse`、`PostToolUse`、`Stop`）、沙箱策略和企业权限配置（例如 `v2.1.314` 引入的 `permissions.blockWritesOutsideWorkingDirectories`，以及 `v2.1.340` 的 `lockedEffortLevel` 与 `managed.require_loaded_settings`，[Claude Code 更新日志](https://code.claude.com/docs/en/changelog)、[11 月版本汇总](https://claude-world.com/articles/claude-code-november-2026-whats-new/)）。
 
 由此可以提炼出一个极好记的四件套分工（[Skills vs Hooks vs Subagents](https://www.totalum.app/blog/claude-code-skills-totalum)）：
@@ -38,7 +38,7 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 ![Claude Code 三种派发模式的上下文与成本对比图](../../figures/col-claude-dispatch-cost/diagram.svg)
 
 1. **新鲜 Subagent（默认模式，如内置的 `Explore`、`Plan`）**：
-   - **核心目的不是并行，而是上下文隔离**。主会话 200K 窗口填到三分之二时，推理质量往往会肉眼可见地下降。把“找所有调用方、翻 40 个文件、看 300 行测试报错”交给独立子代理，中间噪音全留在子窗口里，最后只把一段干净摘要交回主会话。
+   - **首要目的是上下文隔离，而不只是并行提速**。主会话 200K 窗口填到三分之二时，推理质量往往会肉眼可见地下降。把“找所有调用方、翻 40 个文件、看 300 行测试报错”交给独立子代理，中间噪音全留在子窗口里，最后只把一段干净摘要交回主会话。
    - 并发上限默认 20，支持 `isolation: worktree` 在临时工作树里安全改代码，`/batch` Skill 甚至能把一次大改动拆成 5–30 个隔离 worktree 子代理并行推进。
 2. **Fork 模式（共享前缀缓存的“便宜子代理”）**：
    - 如果子任务强依赖当前主会话已经读过的文件和讨论过的决策，起一个全新 Subagent 反而要重新把文件读一遍，既慢又费钱。
@@ -53,6 +53,8 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 不要把业务状态、执行容器和模型推理焊死在同一个进程里，而是围绕模型定义两类极简、稳定的接口：**Session（持久状态）** 和 **Sandbox（隔离计算）**。
 
 这样做有两个长远收益：第一，当新模型变强时，上层可以随时卸掉过时的 Prompt 兜底，底层状态和沙箱接口保持不动；第二，同一个“大脑”可以按需挂载多只“手”（多个沙箱、多个子代理），从单机交互平滑扩到云端多小时无人值守运行。
+
+2026 年 12 月，Anthropic 又在 [Claude Platform 发布说明](https://platform.claude.com/docs/en/release-notes/overview)中补齐了长程异步运行最关键的两块控制流原语：一是 **Async Tools（12 月 9 日）**——客户端可以对耗时工具返回 `status: "running"`，Agent 无需阻塞等待，可以继续推进其他子任务，空闲时再调用 `wait` 原语汇合；二是 **Resumable Messages（12 月 22 日 Beta）**——触发 `max_tokens`、超时或 `pause_turn` 时返回续跑令牌，避免长回合从头重算。
 
 ## 设计四：离线“做梦（Dreaming）”记忆——为什么纯向量 RAG 撑不起长程 Agent？
 
@@ -74,6 +76,7 @@ Anthropic 给出的解法是借鉴 Letta 与 UC Berkeley 的 sleep-time compute 
 - 在 CL-Bench 1.0 数据库任务上，加上持久化记忆目录后，Opus 5 的平均奖励从 **0.564 升到 0.828**；提示 Sonnet 4.6 先读记忆目录，得分从 **0.364 升到 0.641**。
 - 在约 35 万个文件的 Stainless 代码库上，“Claude 自己维护的知识 Wiki + 搜索”达到 **61%** 评分标准（纯搜索只有 53%），而且**每个问题平均省下约 20,000 个 Token**。
 - 在《宝可梦》长程实验里，堆了 413 个杂乱文件的记忆目录反而把 Agent 卡死了，而整理精简成 9 个文件的目录一口气拿下了 4 枚徽章。
+- 在多 Agent 并发写入实验（LAB 合同任务）中，4 个并发 Agent 往同一张共享表写入最终只保住了 **41/57（72%）** 条事实，而改为每份合同独占一个文件并原样摘录后，保留率直接回到 **57/57（100%）**——并发记忆的写入隔离与整理同样关键。
 
 > **与主书第三部分联动**：如果你读过主书第三部分的 **Letta Code（分层记忆文件系统 MemFS）**、**Hermes（后台复盘沉淀排障经验）** 和 **Mem0（外挂事实提炼层）**，就会发现 Anthropic 这篇论文等于是从一线大模型厂商的视角，正式确认了「文件系统 + 离线整理编译」正在取代「无脑塞向量库」，成为长程 Agent 记忆的主流方向。
 

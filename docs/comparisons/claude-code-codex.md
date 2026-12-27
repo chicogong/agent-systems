@@ -26,13 +26,13 @@
 
 假设本地已经配好了读取工单系统的 MCP 服务，以及一份约束“测试驱动修复（先红后绿）”步骤的 Skill。顺着这条工作流走一遍，就能看清两套工具在五个关键节点上的异同：
 
-1. **启动入口与读取项目指令**：交互式终端直接用 `claude` 或 `codex` 启动；写进 CI 脚本或批处理流水线时，两边分别提供非交互入口 [`claude -p`](https://code.claude.com/docs/en/headless) 与 [`codex exec`](https://developers.openai.com/codex/noninteractive)。启动后，Claude Code 将工作目录、Git 状态与 `CLAUDE.md` 纳入上下文，Codex 则按目录层级读取 `AGENTS.md`。**关键体感差异不在文件名，而在边界认知**：这两份文件本质上都是喂给模型的“行事指南（软约束）”，它们能引导模型先写测试、少走弯路，但**绝不会自动赋予或剥夺底层工具的执行权限**。[Claude Code 工作方式](https://code.claude.com/docs/en/how-claude-code-works) · [Codex `AGENTS.md` 指南](https://developers.openai.com/codex/guides/agents-md)
+1. **启动入口与读取项目指令**：交互式终端直接用 `claude` 或 `codex` 启动；写进 CI 脚本或批处理流水线时，两边分别提供非交互入口 [`claude -p`](https://code.claude.com/docs/en/headless) 与 [`codex exec`](https://developers.openai.com/codex/noninteractive)。启动后，Claude Code 将工作目录、Git 状态与 `CLAUDE.md` 纳入上下文，Codex 则按目录层级读取 `AGENTS.md`。**关键体感差异不在文件名，而在边界认知**：这两份文件都是给模型的“行事指南（软约束）”，它们能引导模型先写测试、少走弯路，但**绝不会自动赋予或剥夺底层工具的执行权限**。[Claude Code 工作方式](https://code.claude.com/docs/en/how-claude-code-works) · [Codex `AGENTS.md` 指南](https://developers.openai.com/codex/guides/agents-md)
 2. **拉取外部工单与按需加载做法**（MCP 与 Skill）：模型通过 MCP 工具拉取 `#731` 工单详情，同时按需读取 TDD Skill 里的测试编写规范。为什么要把 Skill 与 `CLAUDE.md` / `AGENTS.md` 分开？因为项目主指令每轮常驻窗口，塞太多专项流程会白白烧掉上下文预算；Skill 则是“用到这类任务时才翻开的专项手册”。至于 MCP，它能读到哪张工单、能不能改工单状态，完全取决于你给该 MCP Server 配置的凭据与工具许可；如果连接失败，正确的处理是把“工单正文待核对”明确记入交付缺口，而不是靠猜需求硬写代码。[Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills) · [Codex MCP](https://developers.openai.com/codex/mcp) · [Codex Skills](https://developers.openai.com/codex/skills)
 3. **模型提出工具动作提案**：拿到复现条件后，模型依次提议搜索代码、修改测试文件、执行 `npm test -- orders`。在 Claude Code 官方文档中，这一闭环被归纳为“收集上下文 → 采取行动 → 验证结果”；而在 Codex 的开源 Rust 核心里，一条 Shell 命令提案会精确进入 `exec_command` 通道：先由 Handler 解析参数，再交给 Unified Exec 查询策略判定，最后由 `ToolOrchestrator`（执行编排器）串联审批与沙箱运行。[Claude Code 循环](https://code.claude.com/docs/en/how-claude-code-works) · [Codex 代码导读](../systems/codex/code-walkthrough.md)
 4. **过审批闸口与进 OS 沙箱执行**：这是日常实操体感差异最明显的一步！
    - 在 **Claude Code** 中，当前权限模式、`allow / ask / deny` 规则、可选 Hook 与沙箱开关共同决定命令命运。为什么很多人开了沙箱后觉得弹窗变少了？因为启用沙箱且 `autoAllowBashIfSandboxed` 生效时，系统用“OS 级文件系统与网络隔离”兜住了爆炸半径，从而省掉一部分笼统的整工具 Bash 询问；但针对特定高危命令内容的 `ask` 规则和显式 `deny` 黑名单依然生效，绝不会被沙箱开关绕过。**特别需要注意的是：Claude Code 沙箱默认的文件只读权限（read permissions）仍包含用户主目录下的敏感凭据，包括 `~/.ssh` 与 `~/.aws/credentials`**；沙箱主要拦截未放行的写操作和网络外联，若要阻断敏感文件读取，必须在权限配置中显式添加 deny 规则。
    - 在 **Codex** 的固定源码路径中，策略层先对普通命令给出三选一裁决：`Skip`（免除常规人工询问）、`NeedsApproval`（挂起请求你拍板）或 `Forbidden`（直接拦截拒绝）。**注意 `Skip` 的精细行为差异**：常规 `Skip` 跳过的只是人工弹窗，而不是沙箱隔离——获准放行后，`ToolOrchestrator` 依然会为进程挑选首次执行沙箱；**但当 `ExecPolicy` 规则显式将所有命令段均裁决为 `Allow` 时，`bypass_sandbox` 计算为 true，此时 Codex 在首次尝试时将直接绕过沙箱执行，除非策略中另外配置了 `deny-read`（此时仍受沙箱约束以保护读安全）**。若首次运行因沙箱限制失败且满足严格重试条件，才会进入受控的升级询问或二次尝试分支。[Claude Code 权限与沙箱交互](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing) · [Codex 策略映射](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/exec_policy.rs#L394-L460) · [Codex 首次沙箱约束](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/sandboxing.rs#L239-L279) · [Codex 编排器执行](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/orchestrator.rs#L151-L309)
-5. **依据测试回执迭代并收口交付**：第一次跑 `npm test -- orders` 应当如期失败（证明回归测试真能抓到重复建单 Bug），改完幂等校验逻辑后再跑一次应当变绿。最终交付物不是一句“修好了”，而是工作区真实 diff、测试命令原始输出，以及“未执行 `commit` / `push`、远端工单未改动”的边界确认。
+5. **依据测试回执迭代并收口交付**：第一次跑 `npm test -- orders` 应当如期失败（证明回归测试真能抓到重复建单 Bug），改完幂等校验逻辑后再跑一次应当变绿。最终交付物应当是工作区真实 diff、测试命令原始输出，而不只是一句“修好了”，以及“未执行 `commit` / `push`、远端工单未改动”的边界确认。
 
 ## 多级子 Agent 编排：探索、规划与执行的上下文分水岭
 
@@ -58,7 +58,7 @@
 
 这种多级编排带来了两大核心工程确定性：
 - **上下文预算与 KV 缓存保护**：以一个教学用假想示例切片说明（注：此处 50,000 Token 与 95% 命中率仅为阐释架构机制的**教学假想示例**，非端到端实测跑分基准）：Explorer 在排查 Bug 时执行 30 次文件读取，产生约 50,000 Token 的过程垃圾。子 Agent 任务结束后，这 50,000 Token **随子会话直接销毁**，只给 Coordinator 交回一份两百字的结构化 JSON 证据包。Coordinator 的历史前缀得以保持纯净递增，在假想的理想稳定前缀下可维持高达 **95% 以上的前缀缓存命中率**。
-- **工具权限降级与防踩踏**：在派发子 Agent 时，宿主从协议层实施权限裁剪——给 Explorer 注册的工具集彻底剔除 `Bash` 和 `Write`，杜绝其在搜索过程中意外改动文件；多个 Coder 并发时，通过工作区目录前缀进行领地切分，或统一以 `git diff` 补丁提议交由 Coordinator 汇总结算，从根源消除并发写入覆盖冲突。
+- **工具权限降级与防踩踏**：在派发子 Agent 时，宿主从协议层实施权限裁剪——给 Explorer 注册的工具集直接剔除 `Bash` 和 `Write`，杜绝其在搜索过程中意外改动文件；多个 Coder 并发时，通过工作区目录前缀进行领地切分，或统一以 `git diff` 补丁提议交由 Coordinator 汇总结算，从根源消除并发写入覆盖冲突。
 
 ## 一张表对齐两边的控制边界
 

@@ -36,7 +36,7 @@
 
 ## 两条源码路径对比：Pi 与 Letta Code 怎样跨越这道鸿沟？
 
-把 [Pi](../systems/pi/README.md) 的会话树路径与 [Letta Code](../systems/letta/README.md) 的本地文件记忆（local MemFS v1）路径放在一起对比，能极其鲜明地看出第 2 关和第 3 关的机制差异：
+把 [Pi](../systems/pi/README.md) 的会话树路径与 [Letta Code](../systems/letta/README.md) 的本地文件记忆（local MemFS v1）路径放在一起对比，能很清楚地看出第 2 关和第 3 关的机制差异：
 
 | 对照维度 | Pi（会话树投影 + 调用前转换） | Letta Code（local MemFS v1 分层文件 + 提示重编译） |
 | --- | --- | --- |
