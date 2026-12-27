@@ -100,6 +100,16 @@ Level 1: 命名空间与分页 ──► Level 2: 两阶段检索（延迟加载
 
 规范参考：[MCP Transports (Streamable HTTP)](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [MCP Authorization (OAuth 2.1)](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) · [MCP Tools & Annotations](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)
 
+### 6. MCP `2026-07-28` 无状态重构与 AAIF 协议栈合流
+
+2026 年 7 月 28 日发布的 [MCP `2026-07-28` 规范](https://modelcontextprotocol.io/specification/2026-07-28/changelog)完成了一次面向云原生网关的底层大改：移除了 `Mcp-Session-Id`、`initialize` 握手和 SSE 断线续传，将协议转向**HTTP 原生无状态 RPC**，跨调用状态改为由服务端显式签发句柄。同时新增四项直接影响生产架构的特性：
+
+- **统一能力发现与缓存控制**：新增 `server/discover` 入口，并要求在发现/列表/读取响应上携带 `ttlMs` 与 `cacheScope`（`public`/`private`），同时建议工具列表保持确定性顺序以保护 LLM 前缀缓存。
+- **多轮补料与任务扩展化**：以 `resultType: "input_required"` 的多轮请求（MRTR）替代服务端反向发起调用，并将长任务拆为可轮询的 `io.modelcontextprotocol/tasks` 扩展。
+- **原生可观测性与鉴权收紧**：请求头标准化 `Mcp-Method`/`Mcp-Name`，`_meta` 透传 OpenTelemetry `traceparent`/`tracestate`；鉴权端强制校验 RFC 9207 `iss` 并弃用动态客户端注册（改用 Client ID Metadata Documents）。
+
+在治理层面，Linux 基金会旗下 **Agentic AI Foundation（AAIF）** 于 2026 年 10 月将 [Agent Skills（`SKILL.md`）、Open Responses、OpenEnv 与 OpenSandbox](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects) 纳入托管，与 MCP、A2A、`AGENTS.md` 组成 10 项目中立协议栈。但 [CSA 2026 年 10 月安全评估](https://labs.cloudsecurityalliance.org/research/csa-research-note-aaif-agent-stack-standards-governance-2026/)同时提醒：中立托管不等于安全基线，`SKILL.md` 与 `AGENTS.md` 目前仍缺乏签名与溯源字段，企业接入仍须在网关和宿主层自行把关。
+
 ## 第三层：A2A（Agent2Agent）——跨边界委托一个“独立黑盒搭档”
 
 既然已经有了 MCP，为什么行业还需要 **A2A（Agent2Agent 协议）**？
@@ -146,6 +156,6 @@ submitted（已受理） ──► working（推理执行中） ──► comple
 本章基于各开放标准公开发布的规范文档整理：
 
 - **仓库级规则约定**：[`AGENTS.md` 规范说明](https://agents.md/)与 [`agentsmd/agents.md` 仓库](https://github.com/agentsmd/agents.md)。
-- **纵向工具与资源协议**：Model Context Protocol `2025-11-25` 版官方规范（[Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)、[Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)）。
+- **纵向工具与资源协议**：Model Context Protocol `2025-11-25` 版（[Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)、[Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)）及 `2026-07-28` 无状态重构变更日志（[MCP Changelog `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/changelog)）；AAIF 协议栈合流（[AAIF 公告](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects)）。
 - **横向跨代理协议**：Agent2Agent（A2A）公开规范（[最新规范站](https://a2a-protocol.org/latest/)、[`a2aproject/A2A` 仓库](https://github.com/a2aproject/A2A)）。
 - **适用边界**：开放协议生态仍在持续迭代（如新兴客户端与服务端对 URL Mode Elicitation、CIMD 客户端注册或 A2A 最新传输绑定的支持完整度各有先后）；落地选型时须逐项核对所选 SDK 版本实际实现的安全校验项，不因冠有标准协议名而省略宿主侧审批、令牌隔离与幂等对账。

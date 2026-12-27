@@ -54,6 +54,8 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 
 这样做有两个长远收益：第一，当新模型变强时，上层可以随时卸掉过时的 Prompt 兜底，底层状态和沙箱接口保持不动；第二，同一个“大脑”可以按需挂载多只“手”（多个沙箱、多个子代理），从单机交互平滑扩到云端多小时无人值守运行。
 
+2026 年 12 月，Anthropic 又在 [Claude Platform 发布说明](https://platform.claude.com/docs/en/release-notes/overview)中补齐了长程异步运行最关键的两块控制流原语：一是 **Async Tools（12 月 9 日）**——客户端可以对耗时工具返回 `status: "running"`，Agent 无需阻塞等待，可以继续推进其他子任务，空闲时再调用 `wait` 原语汇合；二是 **Resumable Messages（12 月 22 日 Beta）**——触发 `max_tokens`、超时或 `pause_turn` 时返回续跑令牌，避免长回合从头重算。
+
 ## 设计四：离线“做梦（Dreaming）”记忆——为什么纯向量 RAG 撑不起长程 Agent？
 
 2026 年 11 月 6 日，Anthropic 工程博客发表了 Lance Martin 执笔的重磅文章 [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)，直接点破了一个困扰无数团队的现象：静态文档库用向量 RAG 很好使，但一旦拿纯向量检索做**跨会话的 Agent 记忆**，准确率经常卡在 50%–60% 上不去（[向记忆架构演进解读](https://medium.com/towardsdev/agent-memory-beyond-vector-rag-anthropics-dreaming-and-temporal-graphs-1bfd06426938)）。
@@ -74,6 +76,7 @@ Anthropic 给出的解法是借鉴 Letta 与 UC Berkeley 的 sleep-time compute 
 - 在 CL-Bench 1.0 数据库任务上，加上持久化记忆目录后，Opus 5 的平均奖励从 **0.564 升到 0.828**；提示 Sonnet 4.6 先读记忆目录，得分从 **0.364 升到 0.641**。
 - 在约 35 万个文件的 Stainless 代码库上，“Claude 自己维护的知识 Wiki + 搜索”达到 **61%** 评分标准（纯搜索只有 53%），而且**每个问题平均省下约 20,000 个 Token**。
 - 在《宝可梦》长程实验里，堆了 413 个杂乱文件的记忆目录反而把 Agent 卡死了，而整理精简成 9 个文件的目录一口气拿下了 4 枚徽章。
+- 在多 Agent 并发写入实验（LAB 合同任务）中，4 个并发 Agent 往同一张共享表写入最终只保住了 **41/57（72%）** 条事实，而改为每份合同独占一个文件并原样摘录后，保留率直接回到 **57/57（100%）**——并发记忆的写入隔离与整理同样关键。
 
 > **与主书第三部分联动**：如果你读过主书第三部分的 **Letta Code（分层记忆文件系统 MemFS）**、**Hermes（后台复盘沉淀排障经验）** 和 **Mem0（外挂事实提炼层）**，就会发现 Anthropic 这篇论文等于是从一线大模型厂商的视角，正式确认了「文件系统 + 离线整理编译」正在取代「无脑塞向量库」，成为长程 Agent 记忆的主流方向。
 

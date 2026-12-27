@@ -107,7 +107,10 @@
 
 阅读这类基准源码时也要留意验证器边界：例如在本书核对的 BrowserGym 版本中，`OpenEndedTask.validate()` 面向开放式任务仅在用户输入 `exit` 时结束，且返回奖励恒为 `0`，并不会自动评判任意开放任务的完成质量——把它用于自己的业务回归前，必须按具体目标补写明确的状态验收函数（详见[观察与评测](observation-evaluation.md)）。
 
-评测基准参考：[OSWorld 论文](https://arxiv.org/abs/2404.07972) · [BrowserGym 项目](https://github.com/ServiceNow/BrowserGym/tree/9e779f087de9a65668b6974d11f9ce9816026e96) · [对应实现](https://github.com/ServiceNow/BrowserGym/blob/9e779f087de9a65668b6974d11f9ce9816026e96/browsergym/core/src/browsergym/core/task.py#L101-L111)
+> [!NOTE] 读榜避坑：`OSWorld-Verified` 与 `OSWorld 2.0` 的分数不能直接混看
+> 2026 年 6 月发布的 **`OSWorld 2.0`**（9 月更新至 v2.1，见 [OSWorld Leaderboard](https://leaderboard.steel.dev/leaderboards/osworld/)）将测试难度拉升至 108 个跨站点、跨专业桌面应用的长程工作流——单任务平均需要约 **318 次工具调用**（人类中位耗时 1.6 小时，预算上限 500 步）。尽管前沿模型在旧版 `OSWorld-Verified`（369 题）上已超过人类 72.36% 基线，但在 `OSWorld 2.0` 上最强模型的**二值完整完成率仍仅 44.33%**（部分得分 77.67%）。看厂商发布图时，务必先核对口径是二值全对还是部分得分，以及任务步数上限。
+
+评测基准参考：[OSWorld 论文](https://arxiv.org/abs/2404.07972) · [OSWorld 2.0 榜单](https://leaderboard.steel.dev/leaderboards/osworld/) · [BrowserGym 项目](https://github.com/ServiceNow/BrowserGym/tree/9e779f087de9a65668b6974d11f9ce9816026e96) · [对应实现](https://github.com/ServiceNow/BrowserGym/blob/9e779f087de9a65668b6974d11f9ce9816026e96/browsergym/core/src/browsergym/core/task.py#L101-L111)
 
 ## 来源与边界
 
