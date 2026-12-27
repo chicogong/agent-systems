@@ -21,7 +21,7 @@
 
 这句口号真正反对的，不是建设通用 Harness，而是**每来一个业务场景就从零重造一个孤岛式 Agent**。OpenAI 退役 Custom GPTs 的底层逻辑完全一致：
 
-| 维度 | 旧范式：Custom GPT / 专用小 Agent | 新范式：通用 Harness + Agent Skills |
+| 维度 | 旧做法：Custom GPT / 专用小 Agent | 新做法：通用 Harness + Agent Skills |
 | :--- | :--- | :--- |
 | **协作入口** | 独立目的地（“去打开合同审查 GPT”），团队很快堆出五个只用两个 | 能力按需注入当前会话，同一个 Skill 可同时跑在 ChatGPT、Codex 或 Claude Code |
 | **知识复用** | 指令与参考文档绑死在单个机器人配置里，难以版本管理 | 标准目录结构（`SKILL.md` + `scripts/` + `references/`），直接进 Git 做评审与回滚 |
