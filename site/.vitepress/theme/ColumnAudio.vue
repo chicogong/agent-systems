@@ -68,7 +68,7 @@ function onError() {
       ref="audioEl"
       class="column-audio-player"
       controls
-      preload="metadata"
+      preload="none"
       :src="props.src"
       @loadedmetadata="onLoadedMetadata"
       @error="onError"

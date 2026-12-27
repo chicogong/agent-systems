@@ -1509,7 +1509,8 @@ body {
     gap: 1.15rem;
   }
 
-  .reader-hero > img {
+  .reader-hero > img,
+  .reader-hero > picture {
     display: none;
   }
 

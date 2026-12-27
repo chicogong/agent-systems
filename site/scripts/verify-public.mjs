@@ -33,10 +33,13 @@ if (process.env.DEPLOY_TARGET === 'vercel') {
     const target = destination === '/downloads' ? 'downloads.html' : destination.slice(1)
     if (!(await stat(path.join(dist, target))).isFile()) throw new Error('Missing redirect target: ' + target)
   }
-  if (pdfPublished) config.headers = [{ source: '/' + pdfPath, headers: [
-    { key: 'X-Robots-Tag', value: 'noindex' },
-    { key: 'Content-Disposition', value: 'inline; filename="agent-systems-public-preview.pdf"' }
-  ] }]
+  if (pdfPublished) {
+    config.headers ??= []
+    config.headers.push({ source: '/' + pdfPath, headers: [
+      { key: 'X-Robots-Tag', value: 'noindex' },
+      { key: 'Content-Disposition', value: 'inline; filename="agent-systems-public-preview.pdf"' }
+    ] })
+  }
   if (markdownPublished) {
     config.headers ??= []
     config.headers.push({ source: '/' + markdownPath, headers: [

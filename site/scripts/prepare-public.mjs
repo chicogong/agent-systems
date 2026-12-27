@@ -272,6 +272,7 @@ const contents = ordered.map((part) => '## ' + part.text + '\n\n' + part.items.m
 await mkdir(path.join(output, 'public', 'assets', 'share'), { recursive: true })
 await cp(path.join(site, 'assets', 'book-share.png'), path.join(output, 'public', 'assets', 'share', 'book.png'))
 await cp(path.join(repo, 'book', 'assets', 'cover-preview.png'), path.join(output, 'public', 'assets', 'share', 'cover.png'))
+await cp(path.join(site, 'assets', 'cover-home.webp'), path.join(output, 'public', 'assets', 'share', 'cover-home.webp'))
 if (availableColumnAudios.size > 0) {
   await mkdir(path.join(output, 'public', 'audio', 'columns'), { recursive: true })
   await cp(columnAudioSource, path.join(output, 'public', 'audio', 'columns'), { recursive: true })
@@ -299,7 +300,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
     <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 58 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 14 篇前沿专栏，把 Agent 的工程边界讲清楚。</p>
     <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
   </div>
-  <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
+  <picture><source srcset="/assets/share/cover-home.webp" type="image/webp"><img src="/assets/share/cover.png" width="160" height="226" alt="图解 Agent 系统封面" fetchpriority="high" decoding="async"></picture>
 </div>
 
 全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组原创架构图**（含 44 组可二次编辑的 Excalidraw 矢量图与 14 组前沿专栏图，CC BY 4.0 署名即可免费进 PPT）与 **7 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
@@ -318,7 +319,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 <div class="topic-grid">
   <a class="topic-card" href="/concepts/agent-loop"><img src="/assets/figures/agent-loop/diagram.svg" width="200" height="125" alt="从资料到带出处回答的运行循环" loading="lazy"><strong>先用图解吃透核心机制</strong><span>拆清循环、上下文预算、前缀缓存、护栏与故障恢复。</span></a>
-  <a class="topic-card" href="/columns"><img src="/assets/figures/context-vs-memory/diagram.svg" width="200" height="125" alt="2026 前沿专栏与架构演进" loading="lazy"><strong>追踪 2026 前沿 Harness 演进</strong><span>14 篇深度专栏：Harness 演进、多 Agent 舰队、供应链安全与私有 Evals。</span></a>
+  <a class="topic-card" href="/columns"><img src="/assets/figures/col-agent-fleet-control-planes/diagram.svg" width="200" height="125" alt="2026 前沿专栏与架构演进" loading="lazy"><strong>追踪 2026 前沿 Harness 演进</strong><span>14 篇深度专栏：Harness 演进、多 Agent 舰队、供应链安全与私有 Evals。</span></a>
   <a class="topic-card" href="/learning-path"><img src="/assets/figures/pi-architecture/diagram.svg" width="200" height="125" alt="可选深入：Pi 的运行核心与会话外壳" loading="lazy"><strong>按需深入 16 套开源源码</strong><span>固定 commit 定位核心路径，侧边栏源码导读默认折叠按需展开。</span></a>
 </div>
 

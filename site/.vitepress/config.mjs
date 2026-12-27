@@ -198,6 +198,13 @@ export default defineConfig({
     ],
     outline: { level: [2, 3], label: '本页路径' },
     docFooter: { prev: '上一页', next: '下一页' },
+    notFound: {
+      code: '404',
+      title: '页面未找到',
+      quote: '这个地址暂时没有对应的章节。可以返回首页重新进入、按 ⌘K 搜索全书，或检查链接末尾是否误带了中文标点（如 ？、。）。',
+      linkLabel: '返回首页',
+      linkText: '回到《图解 Agent 系统》首页'
+    },
     search: {
       provider: 'local',
       options: {
