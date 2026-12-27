@@ -1,7 +1,7 @@
 # 拆解 Google Antigravity（上）：Project、Git Worktree 与多 Agent 并行编排
 
 > **版本锚点**：2026-12-09（基于 Google Antigravity 官方文档、I/O 2026 深度博客及 2026 年 11–12 月更新至 `v2.37+`）
-> **前置主书**：建议先读主书第一部分《委派与交接》与《审批、沙箱与工作目录》。
+> **前置主书**：建议先读主书第一部分 [《委派与交接》](../concepts/delegation-and-handoff.md) 与 [《审批、沙箱与工作目录》](../concepts/approval-vs-sandbox.md)。
 
 <ColumnAudio src="/audio/columns/antigravity-parallel-orchestration.mp3" title="本篇音频导读" duration="01:09" summary="1 分钟速览 Project、Git Worktree 与异步多 Agent 并行编排" />
 

@@ -1,7 +1,7 @@
 # 拆解 Google Antigravity（下）：Visual Artifacts、异构模型复核与 Knowledge Work
 
 > **版本锚点**：2026-12-09（覆盖 Google Antigravity Artifacts、验证与护栏文档及 `v2.30+` Knowledge Work 界面）
-> **前置主书**：建议先读主书第四部分《Agent 说“完成”时，哪些证据够用？》。
+> **前置主书**：建议先读主书第四部分 [《Agent 说“完成”时，哪些证据够用？》](../comparisons/completion-and-evidence.md)。
 
 <ColumnAudio src="/audio/columns/antigravity-artifacts-and-knowledge-work.mp3" title="本篇音频导读" duration="01:11" summary="1 分钟速览 Visual Artifacts、异构复核与 Knowledge Work 双外壳" />
 

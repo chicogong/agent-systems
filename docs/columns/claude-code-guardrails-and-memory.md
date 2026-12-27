@@ -1,7 +1,7 @@
 # 拆解 Claude Code 与 Managed Agents：确定性护栏、Fork 缓存与“做梦”记忆
 
 > **版本锚点**：2026-12-09（基于 Claude Code 截至 `v2.1.340` 更新日志、2026-12-08 官方最佳实践、2026-11-06 记忆架构博文及 Managed Agents 论文）
-> **前置主书**：建议搭配主书第一部分《前缀缓存与上下文经济学》《扩展能力的四个层次》及第三部分《Letta Code》《Hermes》阅读。
+> **前置主书**：建议搭配主书第一部分 [《前缀缓存与上下文经济学》](../concepts/cache-and-cost-economics.md)、[《扩展能力的四个层次》](../concepts/extensibility-layers.md) 及第三部分 [《Letta Code》](../systems/letta/README.md)、[《Hermes》](../systems/hermes/README.md) 阅读。
 
 <ColumnAudio src="/audio/columns/claude-code-guardrails-and-memory.mp3" title="本篇音频导读" duration="01:11" summary="1 分钟速览确定性 Hook 护栏、Fork 缓存账本与离线做梦记忆" />
 

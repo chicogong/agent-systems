@@ -1,7 +1,7 @@
 # 自主编码工作流三派之争：Spec Kit（SDD）、Superpowers 与 Ralph Loop
 
 > **版本锚点**：2026-12-27（覆盖 `github/spec-kit`、`obra/superpowers`、Ralph Loop 及 AI Engineer 2026 *The Great Loops Debate*）
-> **前置主书**：如果你对上下文腐化、Git Worktree 隔离或验收断言还不熟悉，建议先翻主书《上下文与记忆》《观察、测试与评测》以及专栏《把 Coding Agent 用出 5 倍效率》。
+> **前置主书**：如果你对上下文腐化、Git Worktree 隔离或验收断言还不熟悉，建议先翻主书 [《上下文与记忆》](../concepts/context-vs-memory.md)、[《观察、测试与评测》](../concepts/observation-evaluation.md) 以及专栏 [《把 Coding Agent 用出 5 倍效率》](./agentic-dev-harness-playbook.md)。
 
 2026 年下半年，围绕“怎么让 Coding Agent 在真实项目里稳定交付”，开发社区不再满足于讨论单条 Prompt 技巧，而是分化出了三条路线非常鲜明的工作流派：
 

@@ -1,7 +1,7 @@
 # 从 1:1 聊天到 1:16 舰队调度：Agent 控制台（Orca / T3 Code / dsh-go）与异步并发架构
 
 > **版本锚点**：2026-12-27（覆盖 OpenAI *The jagged frontier* 12 月数据、`stablyai/orca`、`pingdotgg/t3code`、`ccch1mneyyy/dsh-go`、Cursor/Codex Cloud Agents）
-> **前置主书**：如果你对上下文隔离或 Git Worktree 还不熟悉，建议先翻主书《委派与交接》和专栏《拆解 Google Antigravity（上）》。
+> **前置主书**：如果你对上下文隔离或 Git Worktree 还不熟悉，建议先翻主书 [《委派与交接》](../concepts/delegation-and-handoff.md) 和专栏 [《拆解 Google Antigravity（上）》](./antigravity-parallel-orchestration.md)。
 
 2025 年，绝大多数工程师和 Coding Agent 的协作方式还是 **1:1 串行对话**：开一个终端，发一个指令，盯着屏幕等它改完再发下一句。
 
