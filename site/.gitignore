@@ -4,3 +4,4 @@ content/
 .vitepress/dist/
 .vitepress/generated-sidebar.json
 review/
+.vercel/
