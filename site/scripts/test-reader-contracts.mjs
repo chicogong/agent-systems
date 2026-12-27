@@ -84,3 +84,11 @@ test('multi-theme reading palettes, zero-FOUC boot, and performance controls rem
   assert.match(themeCss, /overscroll-behavior-y:\s*contain/)
   assert.match(themeCss, /safe-area-inset-bottom/)
 })
+
+test('mobile reading-position links stack label above title instead of row-squeezing', async () => {
+  const style = await readFile(path.join(siteDir, '.vitepress/theme/style.css'), 'utf8');
+  assert.match(style, /\.reading-position-previous,\s*\.reading-position-next\s*\{[\s\S]*?flex-direction:\s*column/);
+  assert.match(style, /\.reading-position-previous span,\s*\.reading-position-next span\s*\{[\s\S]*?white-space:\s*nowrap/);
+  assert.match(style, /html\.dark \.vp-doc \.reading-position-heading/);
+  assert.match(style, /html\.dark \.vp-doc \.reading-position-skip/);
+});

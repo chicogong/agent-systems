@@ -1810,8 +1810,12 @@ html.dark .vp-doc .reading-position {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
-html.dark .vp-doc .reading-position-head {
+html.dark .vp-doc .reading-position-heading {
   border-bottom-color: var(--reader-rule);
+}
+
+html.dark .vp-doc .reading-position-skip {
+  border-top-color: var(--reader-rule);
 }
 
 html.dark .vp-doc .reading-track-core {
@@ -2301,7 +2305,7 @@ dialog.figure-viewer[open] {
 
   .vp-doc .figure-open,
   .vp-doc .figure-original,
-  .reading-position-links a,
+  .reading-position-contents,
   .figure-viewer-bar button,
   .trace-player-controls button,
   .VPNavScreen .reader-theme-swatch {
@@ -2309,6 +2313,28 @@ dialog.figure-viewer[open] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .reading-position-previous,
+  .reading-position-next {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+  }
+
+  .reading-position-previous {
+    align-items: flex-start;
+  }
+
+  .reading-position-next {
+    align-items: flex-end;
+  }
+
+  .reading-position-previous span,
+  .reading-position-next span {
+    white-space: nowrap;
   }
 
   .reader-back-to-top {
