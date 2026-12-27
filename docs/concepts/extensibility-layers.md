@@ -4,12 +4,12 @@
 
 刚给团队搭好编码 Agent 时，最省事的做法是把所有规矩往一份系统提示词里塞：代码规范、数据库迁移口诀、发版核对单、内部工单查询写法……不到两周，这份提示词膨胀到两万多 Token，每轮对话还没开始干活先烧掉一大截上下文预算，模型还顾头不顾尾；有人干脆走向另一个极端，随手把社区找来的扩展脚本装进宿主进程，结果脚本在后台顺手读走了终端环境变量里的云账号密钥。
 
-这两个坑本质上是一回事：**没有看清扩展机制的能力层级与信任代价**。给 Agent 增加本领，沿着一条“控制力越强，权限与隔离负担也越重”的阶梯展开——依次是**提示词约定**、**Skill 文件包**、**协议级 MCP 服务**与**宿主进程内 Extension 代码钩子**。理解这四层阶梯，再加上原子执行单元 **Tool** 与分发载体 **Package**，面对任何新需求都能一秒选对位置。
+这两个坑指向同一个问题：**没有分清不同扩展机制的能力层级和信任代价**。给 Agent 增加本领，沿着一条“控制力越强，权限与隔离负担也越重”的阶梯展开——依次是**提示词约定**、**Skill 文件包**、**协议级 MCP 服务**与**宿主进程内 Extension 代码钩子**。理解这四层阶梯，再加上原子执行单元 **Tool** 与分发载体 **Package**，面对任何新需求都能一秒选对位置。
 
 > [!TIP] 10 秒心智模型
-> - **一句话直觉**：扩展能力就像装备外挂：Prompt 是贴在显示器旁的便签，Skill 是按需翻阅的操作手册，MCP 是外接拓展坞，Extension 是直接插进主板的芯片。越深入底层，威力越大，爆炸风险越高。
-> - **核心守则**：按最小特权阶梯提升：`Prompt → Skill (On-Demand SOP) → MCP (Isolated Protocol) → Extension (In-Process Hook)`。
-> - **常见误区**：把可以用 Skill 说明书解决的活，随便写成 Extension 加载进宿主进程，造成内存脏写与密钥被窃。
+> - **一句话直觉**：Prompt 是常驻约束，Skill 是按需读取的操作手册，MCP 是进程外工具接口，Extension 是直接运行在宿主进程里的钩子代码。越往下层，控制力越强，安全审查成本也越高。
+> - **核心守则**：按最小权限原则逐级选用：`Prompt → Skill（按需 SOP）→ MCP（进程外协议）→ Extension（进程内钩子）`。
+> - **常见误区**：把一份 Skill 就能说清的流程写成 Extension 直接加载进宿主进程，把宿主内存和凭据暴露给第三方代码。
 
 ![Pi 的 Skill、Extension 与 Package 分工](../../figures/pi-extensions/diagram.svg)
 
@@ -47,7 +47,7 @@
 
 再看 **Extension 为什么拥有宿主级控制力**。在 `extensions/loader.ts` 中，Pi 的加载器会直接在宿主 Node/TypeScript 运行时里动态载入扩展模块，并把宿主的核心 `ExtensionAPI` 实例传给扩展入口函数。拿到这个句柄后，Extension 不仅可以调用 `registerTool` 新增原生工具，还能挂载事件监听器——在模型发请求前裁剪消息，或在工具真正落盘前拦截参数。
 
-正因如此，Pi 把两者合入 **Package** 分发时，安全审查的颗粒度截然不同：纯 Skill 包本质上是一组文档与待审脚本（脚本还得过宿主工具门禁才能跑）；而带有 Extension 的 Package 一旦加载，代码就已经跑在你的宿主进程里了，必须像审计 `npm` 生产依赖一样核查源码来源与锁定版本。
+正因如此，Pi 把两者合入 **Package** 分发时，安全审查的颗粒度截然不同：纯 Skill 包只是一组文档和待审脚本（脚本仍要过宿主工具门禁才能跑）；而带有 Extension 的 Package 一旦加载，代码就已经跑在你的宿主进程里了，必须像审计 `npm` 生产依赖一样核查源码来源与锁定版本。
 
 源码参考：
 - [Skill 发现与描述](https://github.com/earendil-works/pi/blob/898ab804050730e9dcefb4443875d5a932aa6a32/packages/coding-agent/src/core/skills.ts#L277-L382)
@@ -58,7 +58,7 @@
 
 如果每接一个外部系统（GitHub、Sentry、企业知识库、Postgres）都要给不同 Agent 宿主各写一套进程内 Extension，不仅每个生态要重复造轮子，任何一个第三方 SDK 崩溃或依赖冲突还会直接拖垮宿主进程。
 
-**MCP**（Model Context Protocol）正是为了把第三层能力从宿主进程里彻底解耦出来。按照 [2025-11-25 版协议架构](https://modelcontextprotocol.io/specification/2025-11-25/architecture)，整个连接分成三方职责：
+**MCP**（Model Context Protocol）正是为了把第三层能力从宿主进程里解耦出来。按照 [2025-11-25 版协议架构](https://modelcontextprotocol.io/specification/2025-11-25/architecture)，整个连接分成三方职责：
 
 - **Host**（宿主应用，如 IDE 或 CLI 运行器）：管理整体会话生命周期、聚合多路连接，并握住最终的用户授权与审批门禁。
 - **MCP Client**（宿主内部的协议连接器）：与单个服务端维持一对一连接，负责能力协商与消息收发。

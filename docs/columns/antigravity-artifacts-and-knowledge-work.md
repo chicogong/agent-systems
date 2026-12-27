@@ -21,7 +21,7 @@
 - **多维度代码 Diff**：支持按“全部改动 / 单轮改动 / Commit 树”切换审阅；在 CLI 里跑 `/diff`，光标停在任意一行按 `c` 就能直接把行级反馈挂进下一轮提示词（[验证与护栏文档](https://antigravity.google/docs/learn/verification-and-guardrails/)）。
 - **架构图、浏览器录屏与 `/generative_ui` 交互式 HTML 组件**：Agent 跑完前端或端到端流程，不只是贴一段文字报告，而是直接交出操作录屏或可搜索、可交互的 HTML 面板（`v2.35` 后已支持全页 HTML 产物 `Cmd+F` 搜索，[Releasebot 更新记录](https://releasebot.io/updates/google/antigravity)）。
 
-**为什么这么设计？** 同步看工具日志是线性消耗人类注意力的，一旦并行开 3 个任务就会彻底崩盘；而里程碑级的 Artifact 把人机接口压缩成了“读方案 → 审 Diff → 看运行证据”三个异步检查点，人类只在方向和结果上拍板。
+**为什么这么设计？** 同步看工具日志是线性消耗人类注意力的，一旦并行开 3 个任务就很难跟进；而里程碑级的 Artifact 把人机接口压缩成了“读方案 → 审 Diff → 看运行证据”三个异步检查点，人类只在方向和结果上拍板。
 
 ## 设计二：分层验证闭环与“异构模型 `@verifier`”
 
@@ -34,7 +34,7 @@ Antigravity 在 [Verification and guardrails 文档](https://antigravity.google/
 3. **跨模型独立复核（`/swarm` + `@verifier`）**：对高风险改动，可以在 `/swarm` 里配一个独立的 `@verifier`，**并且明确建议把它固定到与干活的 Worker 不同的模型上**。原因很现实：同一个模型往往有相同的盲区，而换一个模型做独立审查，能显著揪出被放宽的测试断言、漏掉的边界条件和顺手多改的无关代码。
 4. **分层权限护栏**：桌面端提供 `Request Review` / `Auto` / `Turbo` 三档预设（CLI 对应 `default` / `accept-edits` / `auto` / `plan`），允许用户在“每步严审”和“安全沙箱内自动放行”之间平滑调节。
 
-这套设计最值得抄走的不是某个命令名，而是一条反直觉习惯：**验收时要把测试 Diff 和实现 Diff 并排审**，防止 Agent 通过修改考题来拿满分。
+这套设计最值得借鉴的是一条工程习惯：**验收时把测试 Diff 和实现 Diff 并排审查**，防止 Agent 通过改弱测试来通过检查。
 
 ## 设计三：从 Coding 溢出到 Knowledge Work——“换壳不换芯”的架构验证
 

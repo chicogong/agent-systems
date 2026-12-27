@@ -15,11 +15,11 @@
 
 把这三层放在一起看，就能理解 Anthropic 过去一年做过的四项最值得学习的架构设计。
 
-## 设计一：把“非确定性建议”和“确定性护栏”彻底拆开
+## 设计一：把“非确定性建议”和“确定性护栏”拆开
 
 Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) 里，把给 Agent 的一切指令划成两条不可混用的轨道：
 
-- **非确定性指令（模型读完自己判断）**：对话 Prompt、`CLAUDE.md`、`SKILL.md`（已发布为跨工具开放标准 `agentskills.io`）。模型大多数时候会照做，但本质上仍是概率行为，无法保证零例外。
+- **非确定性指令（模型读完自己判断）**：对话 Prompt、`CLAUDE.md`、`SKILL.md`（已发布为跨工具开放标准 `agentskills.io`）。模型大多数时候会照做，但仍是概率行为，无法保证零例外。
 - **确定性指令（宿主运行时强制执行）**：Hooks（`PreToolUse`、`PostToolUse`、`Stop`）、沙箱策略和企业权限配置（例如 `v2.1.314` 引入的 `permissions.blockWritesOutsideWorkingDirectories`，以及 `v2.1.340` 的 `lockedEffortLevel` 与 `managed.require_loaded_settings`，[Claude Code 更新日志](https://code.claude.com/docs/en/changelog)、[11 月版本汇总](https://claude-world.com/articles/claude-code-november-2026-whats-new/)）。
 
 由此可以提炼出一个极好记的四件套分工（[Skills vs Hooks vs Subagents](https://www.totalum.app/blog/claude-code-skills-totalum)）：
@@ -38,7 +38,7 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 ![Claude Code 三种派发模式的上下文与成本对比图](../../figures/col-claude-dispatch-cost/diagram.svg)
 
 1. **新鲜 Subagent（默认模式，如内置的 `Explore`、`Plan`）**：
-   - **核心目的不是并行，而是上下文隔离**。主会话 200K 窗口填到三分之二时，推理质量往往会肉眼可见地下降。把“找所有调用方、翻 40 个文件、看 300 行测试报错”交给独立子代理，中间噪音全留在子窗口里，最后只把一段干净摘要交回主会话。
+   - **首要目的是上下文隔离，而不只是并行提速**。主会话 200K 窗口填到三分之二时，推理质量往往会肉眼可见地下降。把“找所有调用方、翻 40 个文件、看 300 行测试报错”交给独立子代理，中间噪音全留在子窗口里，最后只把一段干净摘要交回主会话。
    - 并发上限默认 20，支持 `isolation: worktree` 在临时工作树里安全改代码，`/batch` Skill 甚至能把一次大改动拆成 5–30 个隔离 worktree 子代理并行推进。
 2. **Fork 模式（共享前缀缓存的“便宜子代理”）**：
    - 如果子任务强依赖当前主会话已经读过的文件和讨论过的决策，起一个全新 Subagent 反而要重新把文件读一遍，既慢又费钱。

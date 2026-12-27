@@ -11,7 +11,7 @@
 
 具体会出三类事故：文件互相覆盖导致 Git 状态一团糟；一个 `npm install` 或测试命令卡住十几分钟，整条对话就冻住了；你想顺手问个小问题，又怕插话打断正在跑的长任务或污染当前上下文。
 
-Google Antigravity 在 2026 年的演进（从 5 月 I/O 2.0 独立桌面端、`agy` CLI、SDK，到 11–12 月连续发布的 Project 模型、动态多模型编排和并行新界面），本质上就是冲着这三个痛点重新画了一套 **多 Agent 调度台架构**（[Google Antigravity 文档](https://antigravity.google/docs/overview/)、[Antigravity 12 月更新](https://releasebot.io/updates/google/antigravity)）。
+Google Antigravity 在 2026 年的演进（从 5 月 I/O 2.0 独立桌面端、`agy` CLI、SDK，到 11–12 月连续发布的 Project 模型、动态多模型编排和并行新界面），正是围绕这三个瓶颈重新设计了一套 **多 Agent 调度台架构**（[Google Antigravity 文档](https://antigravity.google/docs/overview/)、[Antigravity 12 月更新](https://releasebot.io/updates/google/antigravity)）。
 
 ![Google Antigravity 多 Agent 并行编排与 Worktree 隔离架构图](../../figures/col-antigravity-worktree/diagram.svg)
 
@@ -37,7 +37,7 @@ Antigravity 把底层组织单元从单目录 Workspace 升级成了 **Project**
 
 ## 设计三：异步后台任务 + 动态 Subagents，怎么做到不卡死主循环？
 
-很多早期 Agent 框架把工具调用和子代理做成同步阻塞：主循环发一个 `run_tests` 或派一个子代理，在它跑完前的 5 分钟里，主对话彻底假死，用户既不能追问也不能派别的活。
+很多早期 Agent 框架把工具调用和子代理做成同步阻塞：主循环发一个 `run_tests` 或派一个子代理，在它跑完前的 5 分钟里，主对话完全阻塞，用户既不能追问也不能派发其他任务。
 
 Antigravity 在 2.0 之后把 **异步任务管理** 和 **动态 Subagents** 做进了 Harness 核心原语（[Antigravity I/O 2026 深度拆解](https://antigravity.google/blog/google-io-2026-feature-deep-dive/)）：
 
@@ -53,7 +53,7 @@ Antigravity 在 2.0 之后把 **异步任务管理** 和 **动态 Subagents** �
 - **同一工作流里按轮次混用模型与推理深度**：在 `v2.31`–`v2.35` 中，Antigravity 引入了 **Dynamic Workflows 与 Orchestrator**，把擅长复杂架构规划的强模型（如 Gemini 4 Carbon）和高速执行的编码模型（如 Gemini 4 Hydrogen / 3.8 Flash，支持 4 档推理深度）动态配合，甚至允许在**一轮对话运行中途切换下一轮使用的模型**（[Releasebot 更新记录](https://releasebot.io/updates/google/antigravity)）。
 - **`/btw` 多轮只读侧边线程**：主 Agent 正在吭哧吭哧改重构时，你想顺便查一下另一个模块怎么实现，以前要么等它跑完，要么硬插嘴打断它的思路。`v2.32` 加入的多轮 `/btw` 标签页（以及 12 月新界面里的停靠侧边线程）**自带只读工具权限，可以任选模型随时提问，完全不打断、也不污染主任务的上下文窗口**（[Releasebot 更新记录](https://releasebot.io/updates/google/antigravity)、[12 月并行新界面](https://pasqualepillitteri.it/en/news/39297/antigravity-new-ui-parallel-agents)）。
 
-这其实是一条很值得所有 Agent 开发者偷师的原则：**把“查资料/临时发问”和“改状态/推进主任务”在交互和上下文层面彻底拆开**，既保护了主会话的缓存与注意力，又让人类在等待长任务时能无缝并行思考。
+这其实是一条很值得所有 Agent 开发者偷师的原则：**把“查资料/临时发问”和“改状态/推进主任务”在交互和上下文层面分开**，既保护了主会话的缓存与注意力，又让人类在等待长任务时能无缝并行思考。
 
 ## 开放底座：想把这套能力搬进自己的系统？
 

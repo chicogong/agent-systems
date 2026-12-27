@@ -14,7 +14,7 @@
 
 工具调用的第一站是 `ExecCommandHandler::handle_call`。在接触任何进程管理器之前，它先对请求载荷做严格的前置体检：解析命令参数、核对当前运行环境是否支持统一执行、检查伪终端（TTY）标志是否合法，并验证工作目录 `workdir` 是否有效；任何一项不合规都会在创建进程前直接折返为模型可读的工具错误（见[接收并检查请求](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs#L170-L245)）。
 
-紧接着是一步很容易被忽略的**权限天花板校验**：模型有时会在工具参数里主动通过 `sandbox_permissions` 伸手讨要更高权限。Handler 会把本次申请的权限与当前回合已获授的权限合并，对照当前会话策略做检查——如果宿主策略压根禁止模型主动讨要额外权限，请求当场就会被驳回，连后面的审批编排器都进不去（见[执行前检查权限](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs#L322-L376)）。
+紧接着是一步很容易被忽略的**权限上限校验**：模型有时会在工具参数里主动通过 `sandbox_permissions` 伸手讨要更高权限。Handler 会把本次申请的权限与当前回合已获授的权限合并，对照当前会话策略做检查——如果宿主策略压根禁止模型主动讨要额外权限，请求当场就会被驳回，连后面的审批编排器都进不去（见[执行前检查权限](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs#L322-L376)）。
 
 这里还有一个专门的分流口：如果模型没有调专门的改文件工具，而是试图在 `exec_command` 的命令行里调用 `apply_patch` 打补丁，处理器会识别出这类请求并直接转交[专用补丁路径](https://github.com/openai/codex/blob/c44deff7b1083e9660ac55d02122481f1cdf139b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs#L378-L405)做细粒度文件变更审查与落盘，提前返回，避免让结构化的代码修改混同于黑盒 shell 脚本。
 

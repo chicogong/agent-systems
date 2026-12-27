@@ -1,4 +1,4 @@
-# 前缀缓存（KV Cache）与上下文经济学：为什么乱改提示词会让账单暴涨十倍
+# 前缀缓存（KV Cache）与上下文经济学：为什么前缀一变费用就成倍上涨
 
 [返回机制目录](README.md) · [上下文与记忆](context-vs-memory.md) · [长会话压缩与记忆](session-compaction-and-memory.md) · [可编辑图源](../../figures/prefix-cache-mechanics/scene.excalidraw) · [PNG 预览](../../figures/prefix-cache-mechanics/preview.png)
 
@@ -9,9 +9,9 @@
 在单轮问答里，这种写法无关痛痒；但在 Agent 循环里，它会直接废掉现代大模型推理底座最重要的一项硬件级红利——**前缀缓存**（Prefix Caching / Prompt Caching）。
 
 > [!TIP] 10 秒心智模型
-> - **一句话直觉**：前缀缓存就像中央厨房的“老汤底料”，只要中间不小心洒进了一滴变质的调料（动态时间戳或乱序工具），整锅底料都得倒掉重熬。
-> - **核心守则**：`Cache Hit Rate ≈ Stable Prefix Tokens / Total Context Tokens`。前缀按“静态系统设定 → 稳定工具 Schema → 只读材料 → 纯追加对话”由冷到热严格单向分层。
-> - **常见误区**：在 System 提示词开头动态插入时间戳，或者每轮滑动窗口丢弃最前一条消息，导致全量 KV 状态雪崩重算，账单暴涨十倍。
+> - **一句话直觉**：前缀缓存按 token 顺序逐字匹配；只要前面插进一个变动字符（比如时间戳或乱序工具定义），后面的缓存都会失效重算。
+> - **核心守则**：缓存命中率取决于稳定前缀占总上下文的比例。上下文应按“静态系统设定 → 固定工具 Schema → 只读材料 → 追加对话”由稳定到易变单向排列。
+> - **常见误区**：在 System 提示词开头写入当前时间，或每轮滑动裁剪最前一条消息，导致整段 KV 缓存反复失效，输入费用成倍放大。
 
 ![前缀缓存命中与雪崩失效对比](../../figures/prefix-cache-mechanics/diagram.svg)
 

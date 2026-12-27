@@ -45,12 +45,12 @@
 
 - **刚接触 Agent，想先建立清晰心智模型**：先读本书第一部分的核心机制图解，结合全书 7 组浏览器状态机实验边看边练；如果还想从多模态、推理模型与 `TinyAgent` 角度补充视觉直觉，可以搭配 Jay Alammar 与 Maarten Grootendorst 的图解书。
 - **正在自研或改造编码助手（类似 Codex / Claude Code / OpenCode）**：先读本书第二部分的 [Pi](../systems/pi/README.md)、[Codex](../systems/codex/README.md) 与 [OpenCode](../systems/opencode/README.md) 源码剖面，理清循环、审批与沙箱边界后，再深入阅读《御舆：解码 Agent Harness》的细粒度实现推演，以及李博杰书中的 Coding Agent 章节。
-- **线上遇到账单暴涨、长对话失忆或超时重复执行**：先读本书的[前缀缓存与上下文经济学](../concepts/cache-and-cost-economics.md)、[长会话压缩与记忆](../concepts/session-compaction-and-memory.md)与[中断、重试与恢复](../concepts/interruption-recovery.md)，再结合 Vasilyev 手册中的上下文腐化与工具治理章节，以及 Anthropic 指南里关于 Workflow 与 Agent 边界的取舍原则做排查。
+- **线上遇到费用激增、长对话遗忘约束或超时重复执行**：先读本书的[前缀缓存与上下文经济学](../concepts/cache-and-cost-economics.md)、[长会话压缩与记忆](../concepts/session-compaction-and-memory.md)与[中断、重试与恢复](../concepts/interruption-recovery.md)，再结合 Vasilyev 手册中的上下文腐化与工具治理章节，以及 Anthropic 指南里关于 Workflow 与 Agent 边界的取舍原则做排查。
 - **需要系统补齐训练、推理与评测全栈知识**：把李博杰的《深入理解 AI Agent》作为主线教材通读，遇到具体开源框架的运行外壳设计时，回到本书按主题检索对应的图解与固定 commit 源码链接。
 
 ## 本书在生态中的位置
 
-写这本书的目的不是替代上面的任何一部作品，而是补上一块具体的拼图：
+写这本书并不打算替代上面的任何一部作品，而是补上一块具体的拼图：
 
 1. **图稿开放可改**：全书 44 组 Excalidraw 矢量图源开放维护，适合拿去讲课、画架构评审稿或按自己团队的系统二次改编。
 2. **源码锚定固定版本**：16 个开源项目的关键链路全部锁定在 40 位 commit 上，方便读者按图索骥核对真实代码，而不是停留在抽象框图。

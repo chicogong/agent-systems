@@ -19,7 +19,7 @@
 
 事实恰恰相反。仅在 2026 年一年，Anthropic 自己就接连推出了托管版 Claude Managed Agents（4 月）、自托管版 Managed Agents、面向 AWS 的 [Claude Managed Agents for Amazon Bedrock 预览版](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/)（12 月 1 日），以及用 Terraform 统一管理 `agents`、`environments`、`vaults` 和 `skills` 的基础设施编排能力（[63 个 Skill 实测复盘](https://medium.com/@reactbd/anthropic-says-stop-building-ai-agents-heres-what-that-actually-means-tested-on-63-skills-920c2ae41089)）。
 
-这句口号真正反对的，不是建设通用 Harness，而是**每来一个业务场景就从零重造一个孤岛式 Agent**。OpenAI 退役 Custom GPTs 的底层逻辑完全一致：
+这句口号反对的是**每来一个业务场景就从零重造一个孤岛式 Agent**，而不是否定通用 Harness。OpenAI 退役 Custom GPTs 的底层逻辑完全一致：
 
 | 维度 | 旧做法：Custom GPT / 专用小 Agent | 新做法：通用 Harness + Agent Skills |
 | :--- | :--- | :--- |
@@ -74,7 +74,7 @@ metadata:
 
 ## 暗面已至：当 Skill 变成“带 Shell 权限的包管理器”
 
-100 万个公开 Skill、2.8 亿次安装带来生态爆发的同时，也把一个极危险的现实推到了台前：**一份能引导 Agent 跑 `scripts/`、读本地文件、调外部 API 的 Skill 目录，本质上就是一个带终端权限的软件包。**
+100 万个公开 Skill、2.8 亿次安装带来生态爆发的同时，也把一个极危险的现实推到了台前：**一份能引导 Agent 跑 `scripts/`、读本地文件、调外部 API 的 Skill 目录，在实际效果上就是一个带终端权限的软件包。**
 
 2026 年的两份实证安全报告已经给出了非常冷峻的数字：
 

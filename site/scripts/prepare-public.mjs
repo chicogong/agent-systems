@@ -302,7 +302,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 ## 按你正在头疼的问题直达
 
-| 常见翻车现场 | 先看这一章 | 配套动手 / 源码 |
+| 常见故障现场 | 先看这一章 | 配套动手 / 源码 |
 | --- | --- | --- |
 | 长对话聊着聊着把开头约束忘了 | [上下文与记忆](/concepts/context-vs-memory) | [上下文预算实验](/labs/context-budget) · [持久与可见漏斗](/comparisons/persisted-vs-visible) |
 | 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](/concepts/cache-and-cost-economics) | [前缀缓存击穿实验](/labs/prefix-cache) |

@@ -35,7 +35,7 @@ SessionProcessor.handleEvent(流事件分发)：
 
 等到完整参数拼装完毕、`tool-call` 事件正式抵达时，`updateToolCall` 把这张零件单推进到 `running` 状态，记下完整输入与开始时间。紧接着这里埋了一处极其实用的工程护栏——**死循环检测**（`doom_loop`，见[记录运行并检查重复调用](https://github.com/anomalyco/opencode/blob/18ef3cc7c5a25b82114c953a80ccc09f4988f74e/packages/opencode/src/session/processor.ts#L331-L382)）：
 
-- 真实编码场景里，模型偶尔会卡进认知死胡同，比如连续三次用完全相同的参数去调同一个搜索或修改工具，放任不管很快就会烧穿额度。
+- 真实编码场景里，模型偶尔会卡进认知死胡同，比如连续三次用完全相同的参数去调同一个搜索或修改工具，放任不管很快就会耗光额度。
 - OpenCode 在刚切入 `running` 的关口回看最近调用历史，一旦抓到连续重复调用，立刻触发专门的 `doom_loop` 许可拦截，把「要不要允许它继续原地打转」的决定权交回权限层，而不是盲目放行。
 
 ## 3. 严格状态守卫对账与双保险中断清扫

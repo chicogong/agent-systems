@@ -12,7 +12,7 @@
 
 ## 按你正在头疼的问题直达
 
-| 常见翻车现场 | 先看这一章 | 配套动手 / 源码 |
+| 常见故障现场 | 先看这一章 | 配套动手 / 源码 |
 | --- | --- | --- |
 | 长对话聊着聊着把开头约束忘了 | [上下文与记忆](docs/concepts/context-vs-memory.md) | [上下文预算实验](docs/labs/context-budget.md) · [持久与可见漏斗](docs/comparisons/persisted-vs-visible.md) |
 | 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](docs/concepts/cache-and-cost-economics.md) | [前缀缓存击穿实验](docs/labs/prefix-cache.md) |
@@ -22,7 +22,7 @@
 
 ## 核心特色与差异化定位
 
-面对市面上已有的 Agent 教材与开源读物，本书不走“拼字数、堆大段理论”的路线，而是紧盯初学者的理解痛点与工业级落地的真实瓶颈：
+面对市面上已有的 Agent 教材与开源读物，本书不走“拼字数、堆大段理论”的路线，而是聚焦初学者的理解难点和工程落地的真实瓶颈：
 
 | 对比维度 | 传统教材 / 其他开源书 | 《图解 Agent 系统》独家定位 |
 | --- | --- | --- |
@@ -55,7 +55,7 @@
 
 - **学生、老师与零基础读者**：从[学习与应用导读](docs/learning-and-practice.md)开始，看几份零散通知怎样变成句句有出处、缺项单列待查的可靠说明，再顺读 [Agent 循环](docs/concepts/agent-loop.md)。学生可用来梳理课程重点，老师可直接改成课堂讨论活动，全程无需写代码。
 - **已经在用 AI、想告别幻觉与返工**：用[学习与应用](docs/learning-and-practice.md#把方法带到你的场景)中的任务卡练习拆解目标、核对证据与划清操作边界；再读[上下文与记忆](docs/concepts/context-vs-memory.md)，看清为什么“存了资料”不等于“模型这轮看见了”。遇到卡点可搭配[AI 陪读](book/frontmatter/reading-guide.md#和-ai-一起读)对练。
-- **想探索 AI 相关产品或技术方向**：先挑一件具体小事（整理多源简报、拆解概念或设计一张工具说明卡），保留从初稿翻车到修正验收的完整记录，再沿[阅读路线](docs/learning-path.md)按阶深入你最感兴趣的环节。
+- **想探索 AI 相关产品或技术方向**：先挑一件具体小事（整理多源简报、拆解概念或设计一张工具说明卡），保留从初稿出错到修正验收的完整记录，再沿[阅读路线](docs/learning-path.md)按阶深入你最感兴趣的环节。
 - **想读懂一个真实开源项目**：从分层清晰的 [Pi 的运行核心与外壳](docs/systems/pi/README.md)或 [Codex 的命令审批与执行](docs/systems/codex/README.md)切入。每篇锚定单一版本的入口函数、核心回路与失败分支，无需从头通读整座仓库。
 - **正在设计或调优自己的系统**：带着具体问题直查[核心机制](docs/concepts/README.md)、[跨系统对照](docs/comparisons/README.md)和[术语表](docs/glossary.md)，横向比较不同项目在循环终止、状态持久化、权限审批与超时恢复上的架构取舍。
 

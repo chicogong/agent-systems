@@ -17,7 +17,7 @@
 
 OpenAI 团队在实验早期踩过一个几乎所有团队都会踩的坑：把所有规范、架构说明和踩坑史全塞进一个巨型 `AGENTS.md`。结果文件越写越长，既吃掉了宝贵的任务上下文，又在几周内迅速腐烂过时。
 
-后来他们立了一条很硬的规矩：**对 Agent 而言，上下文里够不到的知识等于不存在**（藏在 Slack 聊天记录、飞书文档或某人脑子里的约定，Agent 永远看不见）。解决方法不是堆大文件，而是三件套（[OpenAI Harness 梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）：
+后来他们立了一条很硬的规矩：**对 Agent 而言，上下文里够不到的知识等于不存在**（藏在 Slack 聊天记录、飞书文档或某人脑子里的约定，Agent 永远看不见）。解决方式不是把所有规则堆进单个大文件，而是拆成三件套（[OpenAI Harness 梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）：
 
 1. **百行索引地图**：把 `AGENTS.md` 压到约 100 行，只当目录索引，指向仓库内结构化的 `docs/`（设计文档、执行计划、产品规格、参考手册）。
 2. **执行计划进仓库**：把任务的阶段进度与决策日志直接提交到仓库，让新会话能无缝接力。
@@ -35,7 +35,7 @@ OpenAI 团队在实验早期踩过一个几乎所有团队都会踩的坑：把�
 
 当每天合入几十个 AI 生成的 PR，即便每个 PR 都过了单测和 Linter，代码库依然会慢慢变胖：废弃函数没人删、命名风格悄悄漂移、旧文档与新实现脱节。
 
-实验初期，OpenAI 团队每周五要专门抽出 **20% 的工作时间** 人工清理这些所谓的“AI slop”。后来他们发现这根本扩展不了，于是换了一种更彻底的解法（[AIEngg 复盘](https://aiengg.dev/blog/harness-engineering)）：
+实验初期，OpenAI 团队每周五要专门抽出 **20% 的工作时间** 人工清理这些所谓的“AI slop”。后来他们发现这根本扩展不了，于是换了一种从机制上兜底的解法（[AIEngg 复盘](https://aiengg.dev/blog/harness-engineering)）：
 
 - 把团队的代码品味写进仓库里的“黄金原则（golden principles）”；
 - 让后台定时运行的 Codex 清理任务持续扫描全仓，对照这些原则自动发起**极小粒度的重构 PR**；

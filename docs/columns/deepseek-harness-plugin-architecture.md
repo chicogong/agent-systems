@@ -11,7 +11,7 @@
 
 它的热度不只是因为“DeepSeek 也出了自己的 Coding Agent”，更因为它在工程结构上走了一条和 Claude Code、Codex 截然不同的路：**基于 Cordis 框架的 “Everything is a Plugin”（一切皆插件）微内核。**
 
-常规 Coding Agent 往往有一个厚重的“特权核心”：循环、模型调用、工具调度、权限判断、UI 渲染全耦在主程序里，二次开发只能 fork 源码改核心。而在 [DeepSeek Harness 官方架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md) 里，设计原则被写得非常彻底：
+常规 Coding Agent 往往有一个厚重的“特权核心”：循环、模型调用、工具调度、权限判断、UI 渲染全耦在主程序里，二次开发只能 fork 源码改核心。而在 [DeepSeek Harness 官方架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md) 里，设计原则写得很明确：
 
 - **没有特权核心**：模型适配器、工具注册表、会话日志，甚至 **Agent Loop 本身都是一个普通插件**，都可以从配置里直接替换。
 - **注册即可逆副作用（Reversible Effects）**：每个插件向共享上下文贡献服务和强类型事件；一旦插件卸载，它注册过的所有能力和监听器都会自动回收，不留脏状态。

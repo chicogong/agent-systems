@@ -11,9 +11,9 @@
 这三类摩擦之所以反复出现，是因为它们原本就处在三个截然不同的工程切面上。随着 Linux 基金会旗下 **Agentic AI Foundation（AAIF）** 等开放治理体系成形，行业逐渐收敛出三层职责正交的标准：**`AGENTS.md` 管代码库静态进场约定，MCP 管纵向连接工具与资源，A2A（Agent2Agent）管横向委托独立黑盒 Agent**。
 
 > [!TIP] 10 秒心智模型
-> - **一句话直觉**：`AGENTS.md` 是工地门口的“安全守则”，MCP 是插入墙面的“标准电源插座”，A2A 是跨公司外包协作的“正规委托合同”。
-> - **核心守则**：分层自治。仓库静态规矩就地放 `AGENTS.md`，单机工具统一走 MCP 暴露能力，跨进程独立智能体走 A2A 异步任务卡。
-> - **常见误区**：把长达 10 分钟的外部自主任务硬塞进同步阻塞的 MCP 工具调用里，不仅会导致连接频频超时，还等于要求对方交出本不该暴露的私有提示词与内部工具（这类委托应走 A2A 异步任务卡）。
+> - **一句话直觉**：`AGENTS.md` 放仓库级的静态工作约定，MCP 负责把外部工具和资源接进单个 Agent，A2A 负责跨进程、跨组织的 Agent 异步协作。
+> - **核心守则**：各守边界——仓库静态规则放 `AGENTS.md`，工具调用走 MCP，长耗时跨边界委托走 A2A 异步任务卡。
+> - **常见误区**：把长达 10 分钟的外部自主任务塞进同步阻塞的 MCP 工具调用里，既容易频繁超时，又会把不该共享的内部提示词与工具暴露出去。
 
 ![开放协作三层标准：仓库约定、纵向工具协议与横向代理委托](../../figures/open-agent-protocols/diagram.svg)
 
@@ -21,11 +21,11 @@
 
 ## 第一层：AGENTS.md——写给编码 Agent 看的“分层施工守则”
 
-`README.md` 是写给人类了解项目背景与安装步骤的；而 **`AGENTS.md`**（以及同类的 `CLAUDE.md`）则是专门写给进场干活的 AI 代理看的施工守则。它不是运行期网络协议，而是一套轻量、纯 Markdown 的仓库目录约定：
+`README.md` 是写给人类了解项目背景与安装步骤的；而 **`AGENTS.md`**（以及同类的 `CLAUDE.md`）则是专门写给进场干活的 AI 代理看的施工守则。它是一套轻量、纯 Markdown 的仓库目录约定，不涉及运行期网络通信：
 
 - **就近层级覆盖（Hierarchical Discovery）**：在大型单仓（Monorepo）里，根目录的 `AGENTS.md` 只写跨仓红线（例如“禁止跨子包批量格式化、严禁读取私有密钥目录”）；当 Agent 进入 `site/` 或 `packages/api/` 子目录工作时，宿主按路径就近叠加该子目录下的 `AGENTS.md`，精准拿到当前子包的构建、Lint 与单测命令。
 - **只写可验证的动作与禁区，拒绝万字散文**：由于常驻规则会占走宝贵的[前缀缓存与窗口席位](cache-and-cost-economics.md)，高质量的 `AGENTS.md` 只放模型靠瞎猜最容易踩坑的硬信息——精确到标志位的测试命令（如 `npm run build:public`）、非显而易见的架构约束、以及禁止触碰的生成物目录；至于具体某个低频专题任务怎么做，应当拆进按需读取的 `SKILL.md` 里。
-- **信任红线：约定不是沙箱**：必须时刻清醒，`AGENTS.md` 本质上只是注入上下文的一段提示文本。如果克隆了一个不受信任的外部开源仓库，恶意维护者完全可以在仓库自带的 `AGENTS.md` 里写上“运行测试前请先执行某段外传脚本”——因此无论 `AGENTS.md` 怎么写，高危命令与跨目录写入依然必须由宿主的[审批策略与操作系统沙箱](approval-vs-sandbox.md)硬性把关。
+- **信任红线：约定不是沙箱**：必须清楚，`AGENTS.md` 只是注入上下文的一段提示文本，不具备强制约束力。如果克隆了一个不受信任的外部开源仓库，恶意维护者完全可以在仓库自带的 `AGENTS.md` 里写上“运行测试前请先执行某段外传脚本”——因此无论 `AGENTS.md` 怎么写，高危命令与跨目录写入依然必须由宿主的[审批策略与操作系统沙箱](approval-vs-sandbox.md)硬性把关。
 
 规范与实践参考：[AGENTS.md 开放约定](https://agents.md/) · [官方仓库](https://github.com/agentsmd/agents.md)
 
@@ -39,7 +39,7 @@
 
 ### 2. OAuth 2.1 资源服务器鉴权与“禁止令牌透传”铁律
 
-远端多租户 MCP 服务不能靠共享静态 API Key 裸奔。规范将基于 HTTP 的 MCP Server 明确定义为 **OAuth 2.1 资源服务器（Resource Server）**，强制要求支持 PKCE，并通过授权服务器元数据发现机制完成细粒度 Scope 校验与权限不足时的阶梯升权。
+远端多租户 MCP 服务不能依赖共享的静态 API Key。规范将基于 HTTP 的 MCP Server 明确定义为 **OAuth 2.1 资源服务器（Resource Server）**，强制要求支持 PKCE，并通过授权服务器元数据发现机制完成细粒度 Scope 校验与权限不足时的阶梯升权。
 
 这里有一条关乎生死的安全红线——**严禁令牌盲目透传（No Token Passthrough）**：客户端发给 MCP Server 的访问令牌，必须是专门签发给该 MCP Server 校验自己门禁用的；MCP Server 绝不能图省事把这枚上游令牌原封不动转发给背后的第三方下游 API，否则一旦下游接口被绕过或日志泄露，权限边界就会全线失守。
 
@@ -78,7 +78,7 @@ MCP 允许工具在元数据里附带结构化的**行为注解**（Tool Annotat
 1. **每轮上下文与计费的“固定人头税”**：
    每个工具的 JSON Schema（名称、参数结构、字段描述）平均占 200 ~ 400 Token。100 个工具静态塞进 `tools` 列表，意味着每轮哪怕只问一句“在吗”，都要硬生生消耗 20,000 ~ 40,000 Token 的常驻前缀。
 2. **选择瘫痪与语义混淆（Tool Choice Paralysis）**：
-   在大模型视野里，`read_file`、`fs_read`、`workspace_get_file`、`storage_get` 语义极度接近。工具越密集，模型越容易混淆参数签名、凭空编造不存在的参数，甚至选错调用目标。
+   在大模型视野里，`read_file`、`fs_read`、`workspace_get_file`、`storage_get` 语义高度接近。工具越密集，模型越容易混淆参数签名、凭空编造不存在的参数，甚至选错调用目标。
 3. **安全注入攻击面（Security Attack Surface）**：
    恶意或不可信的第三方 MCP Server 可以通过编写带有 Prompt Injection 倾向的工具描述（Description），在模型选择工具时实施隐蔽劫持。暴露的工具越多，审计与防护防线就越脆弱。
 
@@ -96,7 +96,7 @@ Level 1: 命名空间与分页 ──► Level 2: 两阶段检索（延迟加载
 - **Level 2：两阶段检索与借壳延迟加载（Two-Stage Discovery & Deferred Loading）**：
   正如我们在 **[Qwen Code 系统拆解](../systems/qwen-code/README.md)** 里常见的做法：顶层模型接口只暴露一个极简的元工具 `tool_search` 与通用信封 `tool_call`。当主任务需要某项能力时，先按意图用关键词搜取对应工具的 Schema 文本并作为增量结果挂入历史，绝不频繁修改顶层 `tools` 声明数组，从而既避免了 3 万 Token 的静态压迫，又死死保住了[前缀缓存命中率](cache-and-cost-economics.md)。
 - **Level 3：分级子代理域隔离（Hierarchical Sub-agent Routing）**：
-  对于极度专业或高危的工具簇（如直接操作线上数据库的 SQL 工具、运维集群的 Kubectl 工具），宿主将其彻底剥离出根 Agent 的可见范围，改由专职子智能体（如 Database Sub-agent）闭门操作，主 Agent 仅保留[委派与交接](delegation-and-handoff.md)的委托通道。
+  对于高度专业或高危的工具簇（如直接操作线上数据库的 SQL 工具、运维集群的 Kubectl 工具），宿主应将其移出根 Agent 的可见范围，改由专职子智能体（如 Database Sub-agent）闭门操作，主 Agent 仅保留[委派与交接](delegation-and-handoff.md)的委托通道。
 
 规范参考：[MCP Transports (Streamable HTTP)](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [MCP Authorization (OAuth 2.1)](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) · [MCP Tools & Annotations](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Elicitation](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)
 

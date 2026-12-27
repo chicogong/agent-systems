@@ -13,7 +13,7 @@
 ## 两条最高效的读法
 
 - **第一次顺着源码摸清骨架**：先读 [Pi](pi/README.md)，看它怎样把模型接口、纯粹循环核与终端会话外壳拆成三个互不越界的包；接着翻到 [mini-SWE-agent](mini-swe-agent/README.md)，看砍掉一切花哨抽象后，不到两百行代码如何靠一份消息列表跑通完整任务；再去读 [DSH / DeepSeek Harness](dsh/README.md)，对比插件化依赖注入怎样管理并发工具池与按序结果提交。
-- **带着手头的具体故障对号入座**：直接按工程痛点查表——想搞懂「批准执行」与「沙箱限权」为什么必须拆成两道门，看 [Codex](codex/README.md)；想解决流式界面里「单个工具报错或中断」与「会话整体状态」打架的问题，看 [OpenCode](opencode/README.md)；正在被长对话遗忘、中途插话或记忆污染困扰，直接跳去 [MiMo Code](mimo-code/README.md)、[Kimi Code](kimi-code/README.md) 或 [Letta Code](letta/README.md)。
+- **带着手头的具体故障对号入座**：直接按工程问题查表——想搞懂「批准执行」与「沙箱限权」为什么必须拆成两道门，看 [Codex](codex/README.md)；想解决流式界面里「单个工具报错或中断」与「会话整体状态」打架的问题，看 [OpenCode](opencode/README.md)；正在被长对话遗忘、中途插话或记忆污染困扰，直接跳去 [MiMo Code](mimo-code/README.md)、[Kimi Code](kimi-code/README.md) 或 [Letta Code](letta/README.md)。
 
 ## 16 个开源系统与核心看点
 
