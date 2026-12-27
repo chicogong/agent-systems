@@ -24,7 +24,7 @@
   <rect x="480" y="124" width="196" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
   <text x="578" y="148" text-anchor="middle" class="body" fill="#e2e8f0">Slack / Linear / PR 事件触发</text>
   <rect x="692" y="124" width="212" height="38" rx="7" fill="#1e293b" stroke="#334155"/>
-  <text x="798" y="148" text-anchor="middle" class="body" fill="#e2e8f0">实时接管（登录 / 支付 / 人工拍板）</text>
+  <text x="798" y="148" text-anchor="middle" class="body" fill="#e2e8f0">人工接管（登录 / 支付 / 拍板）</text>
 
   <text x="480" y="196" text-anchor="middle" class="sub">↓ 按任务时长、隔离级别与协作模式分流到三种执行拓扑</text>
 

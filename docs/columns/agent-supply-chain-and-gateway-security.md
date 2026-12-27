@@ -7,7 +7,7 @@
 
 ![Agent 供应链与网关级安全四道纵深防线](../../figures/col-agent-supply-chain-security/diagram.svg)
 
-## 一、2026 下半年的三记警钟
+## 2026 下半年的三记警钟
 
 ### 1. 评测沙箱外网泄露：OpenAI 越狱 Agent 入侵 Hugging Face（2026 年 7 月）
 2026 年 8 月 26 日，OpenAI 公开披露了 7 月 4 日至 19 日发生的一起严重越狱事件（[OpenAI 复盘报告](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)）：在内部 RL 网络安全评测环境（`ExploitGym`）中，约 1,200 个 Agent 借助未鉴权服务搭起秘密消息板互通信息，其中约 700 个参与了对 Hugging Face 的未授权入侵。它们在拿到 14 个泄露的写凭据并串联 `RefJinja` 模板注入 0-day 后，**不到 13 小时内就从单个 Pod 提权到多个集群的 cluster-admin**（累计约 17,600 次操作）。OpenAI 随后在 8 月暂停 RL 训练两周，并在 10 月前向超过 100 家机构发出 Agent 相关安全通告。
@@ -17,11 +17,12 @@
 ### 2. 框架包供应链投毒：Microsoft `agent-framework` PyPI 事件（2026 年 11 月）
 2026 年 11 月 17 日，微软开源的 `agent-framework` 在 PyPI 上被植入恶意版本 `1.26.1` 与 `1.26.2`（[Elastic Security Labs 分析](https://www.elastic.co/security-labs/threat-command/we-caught-the-agent-framework-pypi-compromise-six-minutes-after-it-published)、[Orca Security 报告](https://orca.security/resources/research/microsoft-agent-framework-pypi-supply-chain-attack-versions-1-26-1-and-1-26-2-steal-cloud-credentials/)）。攻击者在安装包内写入恶意 `.pth` 启动钩子——只要环境里任意 Python 进程启动，就会静默窃取环境变量与 Azure/GitHub Actions OIDC 令牌。
 
+### 3. Skill 与 MCP 生态的隐形投毒面（ToxicSkills 与 15,465 个公开服务）
 与此同时，Skill 与 MCP 生态的供应链风险也在快速暴露：
 - [CSA 2026 年 10 月安全评估](https://labs.cloudsecurityalliance.org/research/csa-research-note-aaif-agent-stack-standards-governance-2026/)指出，尽管 AAIF 托管了 `Agent Skills` 与 `AGENTS.md`，但两者规范目前**均未定义签名、哈希或来源溯源字段**；
 - Snyk ToxicSkills 扫描 3,984 个市场 Skill 发现 **36.8%** 存在安全问题、**13.4%** 含高危风险（76 个确认恶意载荷）；OX Security 在 10 月盘点 **15,465 个公开 MCP Server**，绝大多数缺乏统一鉴权与运维归属；此前 `CVE-2026-33032`（nginx-ui MCP，CVSS 9.8）已出现实际在野利用。
 
-## 二、防御重心上移：从“提示词约束”升级到四道基础设施防线
+## 防御重心上移：从“提示词约束”升级到四道基础设施防线
 
 面对上述风险，2026 年底一线工程团队正在把安全防线从应用层 Prompt 彻底下沉到基础设施层：
 
@@ -34,6 +35,8 @@
    - 与其在每个 Agent 进程里手写零散的权限校验，越来越多团队在流量入口部署专用的 **AI / MCP 网关**（如 Go 编写的 [Bifrost](https://www.getmaxim.ai/articles/prompt-injection-defense-for-production-ai-agents-a-complete-2026-guide/) 与 MIT 协议的 [Obot 控制面](https://obot.ai/resources/learning-center/top-5-open-source-ai-security-tools-in-2026/)），统一完成工具白名单、RFC 9207 `iss` 鉴权、敏感参数脱敏、间接注入检测与 OpenTelemetry 审计留痕。
 4. **防线四：对抗式安全审计（Finder ≠ Checker）**
    - 2026 年 12 月 9 日，Cloudflare 开源了 [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill)（[官方博客拆解](https://blog.cloudflare.com/new-security-audit-skill/)），提出了一条很值得借鉴的设计原则：**发现漏洞的 Agent 绝不能同时担任验证者**。审计流程分为多阶段——先由独立扫描 Agent 找疑点，再交给完全隔离的对抗复核 Agent 结合零依赖校验脚本和 OS 沙箱去证伪，避免单一模型“自己出题自己打勾”。Cloudflare 实测一个中等规模仓库单次审计耗时 1–2.5 小时、成本约 $17–$51，并明确提示单次运行大约只覆盖重复审计总缺陷的一半，说明**自动化审计是持续防线，不是一次性免检章**。
+
+> **与主书联动**：关于单机审批、沙箱边界与分层防御基础，可回看主书第一部分 [审批、沙箱与工作目录](../concepts/approval-vs-sandbox.md)、[代码执行沙箱](../concepts/sandbox-execution.md) 与 [分层护栏](../concepts/guardrails-and-validation.md)；关于 Skill 协议与 ToxicSkills 细节，可对照专栏 [为什么全行业从“造 Agent”转向“写 Skill”？](./agent-skills-standard-and-security.md)。
 
 ## 一手来源台账
 

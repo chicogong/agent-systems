@@ -37,4 +37,7 @@
 - 第二部分《Codex：把「批不批」与「关在哪个笼子里跑」彻底拆开》 → [Codex 开放协议与后台熵减](./columns/codex-open-harness-and-entropy.md)
 - 第三部分《Letta Code / Hermes / Mem0》 → [Claude Code 离线“做梦”记忆对比](./columns/claude-code-guardrails-and-memory.md)
 - 第四部分《Claude Code 与 Codex》 → [Model + Harness](./columns/model-plus-harness.md)、[Claude Code 深度篇](./columns/claude-code-guardrails-and-memory.md)、[Codex 深度篇](./columns/codex-open-harness-and-entropy.md)
-- 第四部分《Agent 说“完成”时，哪些证据够用？》 → [Antigravity 分层验证与异构复核](./columns/antigravity-artifacts-and-knowledge-work.md)、[开发者 Harness 实战手册](./columns/agentic-dev-harness-playbook.md)
+- 第一部分《分层护栏与安全边界》 → [Agent 供应链与网关级安全](./columns/agent-supply-chain-and-gateway-security.md)
+- 第一部分《委派与交接：切分独立上下文》 → [多 Agent 舰队控制面与异步并发](./columns/agent-fleet-control-planes.md)
+- 第四部分《观察、测试与评测》 → [公榜陷阱与 Trace 驱动的私有 Evals](./columns/benchmarks-and-trace-evals.md)
+- 第四部分《Agent 说“完成”时，哪些证据够用？》 → [Antigravity 分层验证与异构复核](./columns/antigravity-artifacts-and-knowledge-work.md)、[开发者 Harness 实战手册](./columns/agentic-dev-harness-playbook.md)、[自主编码工作流三派之争](./columns/spec-superpowers-ralph-loop.md)

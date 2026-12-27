@@ -505,7 +505,7 @@ const llmsTxt = [
   '## 核心入口',
   '',
   `- [在线阅读首页](${origin}/): 全书导读、学习入口与按书序排列的完整目录`,
-  `- [前沿专栏：架构演进](${origin}/columns): 追踪 2026 年 Model + Harness、Antigravity、Claude Code 与 Codex 架构设计演进`,
+  `- [前沿专栏：架构演进](${origin}/columns): 追踪 2026 年 Model + Harness、自主编码工作流、多 Agent 舰队控制面、供应链安全与私有 Evals 演进`,
   `- [更新雷达（What's New）](${origin}/whats-new): 老读者增量阅读清单与最新架构变化索引`,
   `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
   `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,

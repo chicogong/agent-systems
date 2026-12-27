@@ -29,7 +29,7 @@
 
   <rect x="54" y="218" width="248" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
   <text x="66" y="238" class="h2" fill="#1e40af">偏差收敛关口</text>
-  <text x="66" y="256" class="body">/speckit-converge 核对实现与规格漂移</text>
+  <text x="66" y="256" class="body">/speckit-converge 核对规格漂移</text>
 
   <text x="54" y="290" class="h2" fill="#0f172a">核心收益</text>
   <text x="54" y="309" class="body">• 跨 30+ 工具共享统一需求上下文</text>
@@ -53,14 +53,14 @@
 
   <rect x="356" y="218" width="248" height="48" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
   <text x="368" y="238" class="h2" fill="#065f46">过程纪律锁死</text>
-  <text x="368" y="256" class="body">先写失败测试 → 最小实现 → 独立代码审查</text>
+  <text x="368" y="256" class="body">先写失败测试 → 最小实现 → 独立审查</text>
 
   <text x="356" y="290" class="h2" fill="#0f172a">核心收益</text>
   <text x="356" y="309" class="body">• 直接约束“Agent 怎么干活”，减少跳步</text>
   <text x="356" y="327" class="body">• 天然配合 Git Worktree 与子代理隔离</text>
 
   <text x="356" y="356" class="h2" fill="#b45309">真实代价 / 风险</text>
-  <text x="356" y="375" class="body">• 本质仍是概率指令，长会话仍需硬 Hook 兜底</text>
+  <text x="356" y="375" class="body">• 属概率指令，长会话需硬 Hook 兜底</text>
   <text x="356" y="393" class="body">• 简单修 Bug 也会走完整计划与审查流程</text>
 
   <!-- Column 3: Ralph Loop -->
@@ -77,10 +77,10 @@
 
   <rect x="658" y="218" width="248" height="48" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
   <text x="670" y="238" class="h2" fill="#5b21b6">确定性反压门禁</text>
-  <text x="670" y="256" class="body">单测 / 类型检查 / 契约断言 / 最大轮次上限</text>
+  <text x="670" y="256" class="body">单测 / 类型检查 / 契约断言 / 轮次上限</text>
 
   <text x="658" y="290" class="h2" fill="#0f172a">核心收益</text>
-  <text x="658" y="309" class="body">• 从根源绕开长会话上下文腐化（Context Rot）</text>
+  <text x="658" y="309" class="body">• 绕开长会话上下文腐化（Context Rot）</text>
   <text x="658" y="327" class="body">• 已被吸收进 Stop Hook 与 Codex /goal</text>
 
   <text x="658" y="356" class="h2" fill="#b45309">真实代价 / 风险</text>

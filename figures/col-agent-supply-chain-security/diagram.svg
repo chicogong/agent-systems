@@ -45,19 +45,19 @@
 
   <rect x="376" y="132" width="528" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
   <text x="392" y="154" class="h2" fill="#1d4ed8">防线 1：制品锁版本与准入扫描（Supply Chain Gate）</text>
-  <text x="392" y="176" class="body">锁定包哈希与 commit；入仓前审查 SKILL.md 与 scripts/；禁用未验证的第三方 PyPI/MCP 源</text>
+  <text x="392" y="176" class="body">锁定包哈希与 commit；入仓审查 SKILL.md 与 scripts/；禁用未验证 PyPI/MCP 源</text>
 
   <rect x="376" y="202" width="528" height="60" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
   <text x="392" y="224" class="h2" fill="#047857">防线 2：凭据外置与出网代理（Scoped Secrets / Action Gateway）</text>
-  <text x="392" y="246" class="body">真实密钥留在宿主机/代理侧；沙箱内只持短时句柄，凭据绑定单一 HTTPS 目标域名（DO / OOMOL）</text>
+  <text x="392" y="246" class="body">密钥留在宿主机代理；沙箱仅持短时句柄，绑定单一 HTTPS 域名（DO / OOMOL）</text>
 
   <rect x="376" y="272" width="528" height="60" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
   <text x="392" y="294" class="h2" fill="#6d28d9">防线 3：MCP / Agent 网关统一策略与审计（Bifrost / Obot）</text>
-  <text x="392" y="316" class="body">在基础设施网关层做工具白名单、RFC 9207 鉴权、参数校验、提示注入拦截与全链路 OTel 留痕</text>
+  <text x="392" y="316" class="body">网关层统一做工具白名单、RFC 9207 鉴权、参数校验、注入拦截与 OTel 审计</text>
 
   <rect x="376" y="342" width="528" height="60" rx="8" fill="#fff7ed" stroke="#fdba74"/>
   <text x="392" y="364" class="h2" fill="#c2410c">防线 4：对抗式安全审计（Finder ≠ Checker）</text>
-  <text x="392" y="386" class="body">参考 Cloudflare security-audit-skill：发现漏洞的 Agent 与复核验证的 Agent 隔离，动态验证进 OS 沙箱</text>
+  <text x="392" y="386" class="body">Cloudflare security-audit-skill：发现与复核 Agent 隔离，动态验证进 OS 沙箱</text>
 
   <!-- Bottom Principle -->
   <rect x="36" y="436" width="888" height="78" rx="10" fill="#0f172a"/>

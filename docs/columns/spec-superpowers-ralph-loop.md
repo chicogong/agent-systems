@@ -13,7 +13,7 @@
 
 ![自主编码工作流三派架构对比](../../figures/col-spec-superpowers-ralph-loop/diagram.svg)
 
-## 一、Spec Kit（SDD）：把需求变成版本化契约
+## Spec Kit（SDD）：把需求变成版本化契约
 
 GitHub 官方推出的 [`github/spec-kit`](https://github.com/github/spec-kit)（`specify-cli`，支持 30+ 编码工具）把 Spec-Driven Development 做成了标准化工具链：任何功能都先生成 `spec.md`、`plan.md` 和 `tasks.md`，把原本散落在聊天记录里的口头约定沉淀为 Git 里的结构化产物（[AlphaSignal 梳理](https://alphasignal.ai/repo/github-s-spec-kit-gives-ai-coding-agents-a-versioned-workflow-across-30-tools)）。
 
@@ -23,7 +23,7 @@ GitHub 官方推出的 [`github/spec-kit`](https://github.com/github/spec-kit)�
 - **前置成本高**：完整模板会带来约 **12K Token 的指令基线**，一个需求往往要维护多份 Markdown 文件。修一个小 Bug 或做探索性原型时，文档仪式感反而拖慢节奏；
 - **轻量化变体已经出现**：像 [`specdd/specdd`](https://github.com/specdd/specdd) 这类工具开始把小颗粒 `.sdd` 文件直接放在源码目录旁，按目录树向上继承，试图减少大块规格文档的维护税。
 
-## 二、Superpowers：用技能钩子把工程纪律焊进执行过程
+## Superpowers：用技能钩子把工程纪律焊进执行过程
 
 如果说 Spec Kit 管的是“输入文档”，[`obra/superpowers`](https://github.com/obra/superpowers) 管的就是“执行纪律”。它在 2026 年底进入 Claude Code、Codex、Grok Build、Pi 等多家官方市场，核心机制并不复杂，但切中了 Coding Agent 最容易犯的毛病——**一拿到需求就急着写代码、不写测试、不隔离分支**。
 
@@ -35,7 +35,7 @@ Superpowers 通过 `SessionStart` 注入强引导规则，把研发流程串成�
 
 **它的边界同样清晰**：`SKILL.md` 本身仍属于概率指令层。面对超长对话或模型注意力衰减，单靠“YOU DO NOT HAVE A CHOICE”这类文案无法提供 100% 保障，必须配合宿主层的确定性 Hook（如禁止未跑测试就提交的 `PreToolUse` / `Stop` Hook）才能兜底。
 
-## 三、Ralph Loop：放弃修补长会话，每轮用干净上下文重来
+## Ralph Loop：放弃修补长会话，每轮用干净上下文重来
 
 2026 年初，独立研究者 Geoffrey Huntley 提出的 **Ralph Loop** 走了一条更极端的路（[LinearB 深度解析](https://linearb.io/blog/ralph-loop-agentic-engineering-geoffrey-huntley)、[18 个月复盘](https://ghuntley.com/eighteen-month-recap/)）：
 
@@ -43,7 +43,7 @@ Superpowers 通过 `SessionStart` 注入强引导规则，把研发流程串成�
 
 这个模式在 2026 年被各大厂商快速吸收进一等原语：Anthropic 推出了带 `--max-iterations` 与完成断言的 Stop Hook 插件，OpenAI Codex 引入了 `/goal` 与长程循环能力（[Loop Engineering 2026 梳理](https://johnmatrix.org/ai-research/loop-engineering-2026/)）。
 
-## 四、核心争议：黑灯软件工厂为什么会在 3–6 个月后失控？
+## 核心争议：黑灯软件工厂为什么会在 3–6 个月后失控？
 
 2026 年 7 月，HumanLayer 联合创始人 Dex Horthy 在 AI Engineer 大会发表演讲 [《Harness Engineering is not Enough: Why Software Factories Fail》](https://www.youtube.com/watch?v=Ib5GBkD555M)，并与 Geoffrey Huntley 展开了著名的 *The Great Loops Debate*，给“全自动黑灯工厂”泼了一盆很务实的冷水：
 
@@ -51,7 +51,7 @@ Superpowers 通过 `SessionStart` 注入强引导规则，把研发流程串成�
 2. **审查负载非线性爆炸**：如果一个无人值守循环一夜吐出上万行代码，哪怕只有 20% 需要返工，人类工程师从“审查 PR”被迫滑向“通读重设计”，认知成本反而高于自己分段规划。
 3. **验证前提缺位**：Boris Cherny 在 12 月分享自己“不再给 Claude 步骤，而是直接派任务（Jobs）”时（[Lex Fridman #507](https://lexfridman.com/boris-cherny-katelyn-lesse/)），社区指出的关键前提正是——这建立在完备的自动化测试、审查链路和充足 Token 预算之上，中小团队直接照搬很容易失控。
 
-## 五、一张表定选型：团队明天该怎么组合？
+## 一张表定选型：团队明天该怎么组合？
 
 | 维度 | Spec Kit（SDD） | Superpowers（流程技能） | Ralph Loop（外层强循环） |
 | :--- | :--- | :--- | :--- |
@@ -61,6 +61,8 @@ Superpowers 通过 `SessionStart` 注入强引导规则，把研发流程串成�
 | **推荐落地姿势** | 仅用于跨模块新需求，配合轻量化 `.sdd` | 作为日常主力研发纪律，配确定性测试 Hook | 仅用于迁移、补测、修 Lint，锁死最大轮次与 Diff 上限 |
 
 三条路线并不是非此即彼。2026 年底最稳健的工程实践，是**把它们按阶段拼接**：拿轻量 Spec 锁住接口契约，在日常开发里用 Superpowers + 确定性 Hook 管住小步 TDD 与人工审 Diff，把 Ralph Loop 严格关在“验收标准完全确定、且有预算与体积熔断”的批量任务笼子里。
+
+> **与主书联动**：关于长会话上下文腐化与压缩边界，可回看主书第一部分 [上下文与记忆](../concepts/context-vs-memory.md)；关于完成证据与验收断言，可对照第四部分 [观察、测试与评测](../concepts/observation-evaluation.md) 及专栏 [把 Coding Agent 用出 5 倍效率](./agentic-dev-harness-playbook.md)。
 
 ## 一手来源台账
 
