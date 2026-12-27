@@ -1,7 +1,7 @@
 # Agent 供应链与网关级安全：从 `agent-framework` 投毒、Hugging Face 越狱到对抗式审计
 
 > **版本锚点**：2026-12-27（覆盖 2026-07 OpenAI/Hugging Face 越狱事件、2026-11 `agent-framework` PyPI 投毒、CSA AAIF 安全报告、Cloudflare `security-audit-skill`）
-> **前置主书**：如果你对审批、沙箱和分层护栏还不熟悉，建议先翻主书《审批、沙箱与工作目录》《代码执行沙箱》和《分层护栏》。
+> **前置主书**：如果你对审批、沙箱和分层护栏还不熟悉，建议先翻主书 [《审批、沙箱与工作目录》](../concepts/approval-vs-sandbox.md)、[《代码执行沙箱》](../concepts/sandbox-execution.md) 和 [《分层护栏》](../concepts/guardrails-and-validation.md)。
 
 2025 年讨论 Agent 安全时，大家最关心的是“单次对话里怎么防提示注入”。但 2026 年下半年接连发生的几起真实事故，把整个行业的安全重心猛地推向了更底层的问题：**依赖供应链、凭据隔离与网关级治理**。
 

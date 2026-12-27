@@ -1,7 +1,7 @@
 # Model + Harness：为什么 2026 年 Agent 的胜负手不在循环，而在宿主工程？
 
 > **版本锚点**：2026-12-09（覆盖 Claude Code `v2.1.340`、Google Antigravity `v2.37+`、OpenAI Codex 2026）
-> **前置主书**：如果你对 Agent 循环或前缀缓存还不熟悉，建议先翻主书第一部分《模型、Harness、CLI、Skill 与 MCP》和《前缀缓存与上下文经济学》。
+> **前置主书**：如果你对 Agent 循环或前缀缓存还不熟悉，建议先翻主书第一部分 [《模型、Harness、CLI、Skill 与 MCP》](../concepts/model-harness-cli-mcp-skill.md) 和 [《前缀缓存与上下文经济学》](../concepts/cache-and-cost-economics.md)。
 
 <ColumnAudio src="/audio/columns/model-plus-harness.mp3" title="本篇音频导读" duration="01:05" summary="1 分钟速览 Model + Harness 四层边界与三大系统对比" />
 

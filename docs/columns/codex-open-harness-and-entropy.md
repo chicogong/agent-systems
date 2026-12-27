@@ -1,7 +1,7 @@
 # 拆解 OpenAI Codex Harness：开放 `app-server` 协议、临时可观测栈与后台熵减 Agent
 
 > **版本锚点**：2026-12-09（基于 OpenAI 2026 年 2 月 Harness Engineering 复盘与 8 月 Codex Platform 开放架构文档）
-> **前置主书**：主书第二部分已经带读过 Codex 的审批与沙箱源码，本篇聚焦它在 2026 年升级为完整工程体系与开放平台的四个核心设计。
+> **前置主书**：主书第二部分 [Codex 源码导读](../systems/codex/README.md) 已经带读过它的审批与沙箱源码，本篇聚焦它在 2026 年升级为完整工程体系与开放平台的四个核心设计。
 
 <ColumnAudio src="/audio/columns/codex-open-harness-and-entropy.mp3" title="本篇音频导读" duration="01:13" summary="1 分钟速览百行 AGENTS.md 地图、开放协议与后台熵减 Agent" />
 

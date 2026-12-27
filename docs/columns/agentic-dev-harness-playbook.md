@@ -1,7 +1,7 @@
 # 把 Coding Agent 用出 5 倍效率：给开发者的 Harness 工程实战手册
 
 > **版本锚点**：2026-12-09（提炼自 Anthropic、Google、OpenAI 三家 2026 年官方文档与工程复盘）
-> **前置主书**：如果想先理解底层机制，可回顾 [《Model + Harness 总纲》](./model-plus-harness.md) 与主书第四部分《Agent 说“完成”时，哪些证据够用？》。
+> **前置主书**：如果想先理解底层机制，可回顾 [《Model + Harness 总纲》](./model-plus-harness.md) 与主书第四部分 [《Agent 说“完成”时，哪些证据够用？》](../comparisons/completion-and-evidence.md)。
 
 <ColumnAudio src="/audio/columns/agentic-dev-harness-playbook.mp3" title="本篇音频导读" duration="01:13" summary="1 分钟速览四步 Harness 提效工作法与可以停止做的 5 件事" />
 
