@@ -27,7 +27,10 @@ function artifactCommit(value) {
 const pdfSourceCommit = pdfFile ? artifactCommit(process.env.PUBLIC_PDF_COMMIT) : null
 const markdownSourceCommit = markdownFile ? artifactCommit(process.env.PUBLIC_MARKDOWN_COMMIT) : null
 const markdownName = markdownFile ? `agent-systems-md-${markdownSourceCommit.slice(0, 12)}.zip` : null
-const sourceDirty = Boolean(execFileSync('git', ['-C', repo, 'status', '--porcelain', '--untracked-files=normal'], { encoding: 'utf8' }).trim())
+const sourceStatusLines = execFileSync('git', ['-C', repo, 'status', '--porcelain', '--untracked-files=normal'], { encoding: 'utf8' })
+  .split(/\r?\n/)
+  .filter((line) => line.trim() && !/^\?\? (?:.*\/)?\.vercel(?:\/.*)?$/.test(line))
+const sourceDirty = sourceStatusLines.length > 0
 if (process.env.SITE_RELEASE === '1' && sourceDirty) throw new Error('SITE_RELEASE requires a clean book source worktree')
 const sourceVersion = sourceDirty
   ? `本地未提交稿（基于 ${sourceCommit.slice(0, 12)}，不能仅凭提交号还原）`
