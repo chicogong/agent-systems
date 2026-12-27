@@ -2,6 +2,14 @@
 
 如果你已经读过《图解 Agent 系统》的主体章节，不需要重翻整本目录。这里按时间倒序记录每次实质性更新，方便你按需点读。
 
+## 2026 年 12 月 27 日：新增 4 篇年底前沿专栏与 3 处主书时效性刷新
+
+- **自主编码工作流选型**：[自主编码工作流三派之争：Spec Kit（SDD）、Superpowers 与 Ralph Loop](./columns/spec-superpowers-ralph-loop.md)（对比规约驱动、技能编排与纯循环验收三条路线及落地边界）
+- **多 Agent 舰队控制面**：[从 1:1 聊天到 1:16 舰队调度：Agent 控制台（Orca / T3 Code / dsh-go）与异步并发架构](./columns/agent-fleet-control-planes.md)（工作树隔离、异步状态汇总与人工审批队列）
+- **供应链与网关安全**：[Agent 供应链与网关级安全：从 `agent-framework` 投毒、Hugging Face 越狱到对抗式审计](./columns/agent-supply-chain-and-gateway-security.md)（依赖校验、MCP 网关最小权限与对抗式审计）
+- **私有评测与 Trace 回归**：[为什么公开评测榜单会骗人？从 OSWorld 2.0 到 Trace 驱动的私有 Evals](./columns/benchmarks-and-trace-evals.md)（拆解榜单水分，落地线上 Trace 驱动的私有回归评测）
+- **已有章节 2026 年底刷新**：同步补充 MCP `2026-07-28` 无状态协议与 AAIF 十项目合流、`OSWorld-Verified` vs `OSWorld 2.0` 评测差异，以及 Claude Managed Agents 12 月 Async Tools / Resumable Messages 与 Anthropic LAB 共享表实验结论。
+
 ## 2026 年 12 月 10 日：扩充 4 篇深度专栏（Skills 攻防 / DeepSeek dsh / 云端 MicroVM / A2A vs MCP）
 
 - **Skills 标准与供应链安全**：[为什么全行业从“造 Agent”转向“写 Skill”？开放标准、渐进式披露与供应链攻防](./columns/agent-skills-standard-and-security.md)（结合 12 月 11 日 OpenAI 退役 Custom GPTs、AAIF 捐赠及 TrojanPony 实网攻击链）

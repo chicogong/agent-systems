@@ -81,6 +81,10 @@ for (const source of [
   'docs/columns/deepseek-harness-plugin-architecture.md',
   'docs/columns/cloud-harness-runtime-and-microvm.md',
   'docs/columns/agentic-dev-harness-playbook.md',
+  'docs/columns/spec-superpowers-ralph-loop.md',
+  'docs/columns/agent-fleet-control-planes.md',
+  'docs/columns/agent-supply-chain-and-gateway-security.md',
+  'docs/columns/benchmarks-and-trace-evals.md',
   'docs/whats-new.md'
 ]) if (!bookPosition.has(source)) paths.push({ source, group: columnsGroup })
 const supplements = { text: '阅读索引与来源说明', items: [] }
@@ -284,7 +288,7 @@ const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
 socialTitle: "《图解 Agent 系统》｜从入门到应用的免费中文图解书"
-description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技术产品经理的免费开源中文图解书：用 54 组原创架构图、16 套固定 commit 开源源码与 7 组交互实验，讲清 Agent 循环、上下文与前缀缓存经济学、分层护栏与故障恢复。"
+description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技术产品经理的免费开源中文图解书：用 58 组原创架构图、16 套固定 commit 开源源码与 7 组交互实验，讲清 Agent 循环、上下文与前缀缓存经济学、分层护栏与故障恢复。"
 ---
 
 <div class="reader-hero">
@@ -292,13 +296,13 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
     <p class="reader-eyebrow">免费开源 AI Agent 图解书 · ${figures.size} 张矢量图 · 16 套源码 · 7 组交互实验</p>
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
-    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 54 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 10 篇前沿专栏，把 Agent 的工程边界讲清楚。</p>
-    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（10 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
+    <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 58 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 14 篇前沿专栏，把 Agent 的工程边界讲清楚。</p>
+    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
   </div>
   <img src="/assets/share/cover.png" width="160" height="240" alt="图解 Agent 系统封面" fetchpriority="high">
 </div>
 
-全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组原创架构图**（含 44 组可二次编辑的 Excalidraw 矢量图与 10 组前沿专栏图，CC BY 4.0 署名即可免费进 PPT）与 **7 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
+全书共 **${chapterCount} 篇书稿单元**、**${figures.size} 组原创架构图**（含 44 组可二次编辑的 Excalidraw 矢量图与 14 组前沿专栏图，CC BY 4.0 署名即可免费进 PPT）与 **7 组浏览器内单步回放实验**，无需先安装框架或购买 API。源码导读均配「30 秒停靠点」，按需深入即可。
 
 ## 按你正在头疼的问题直达
 
@@ -314,7 +318,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 <div class="topic-grid">
   <a class="topic-card" href="/concepts/agent-loop"><img src="/assets/figures/agent-loop/diagram.svg" width="200" height="125" alt="从资料到带出处回答的运行循环" loading="lazy"><strong>先用图解吃透核心机制</strong><span>拆清循环、上下文预算、前缀缓存、护栏与故障恢复。</span></a>
-  <a class="topic-card" href="/columns"><img src="/assets/figures/context-vs-memory/diagram.svg" width="200" height="125" alt="2026 前沿专栏与架构演进" loading="lazy"><strong>追踪 2026 前沿 Harness 演进</strong><span>10 篇深度专栏：Claude Code、Antigravity、Codex 与 Skills 攻防。</span></a>
+  <a class="topic-card" href="/columns"><img src="/assets/figures/context-vs-memory/diagram.svg" width="200" height="125" alt="2026 前沿专栏与架构演进" loading="lazy"><strong>追踪 2026 前沿 Harness 演进</strong><span>14 篇深度专栏：Harness 演进、多 Agent 舰队、供应链安全与私有 Evals。</span></a>
   <a class="topic-card" href="/learning-path"><img src="/assets/figures/pi-architecture/diagram.svg" width="200" height="125" alt="可选深入：Pi 的运行核心与会话外壳" loading="lazy"><strong>按需深入 16 套开源源码</strong><span>固定 commit 定位核心路径，侧边栏源码导读默认折叠按需展开。</span></a>
 </div>
 
@@ -327,7 +331,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 ## 22 秒视频速览本书
 
-<ChapterVideo slug="agent-systems" version="v2" title="为什么 Agent 写 Demo 很惊艳，一上线就失控？" duration="00:22" summary="22 秒看懂《图解 Agent 系统》的 44 组主书手绘矢量图 + 10 组前沿专栏图、16 套开源源码锚点与 7 组交互实验。" />
+<ChapterVideo slug="agent-systems" version="v2" title="为什么 Agent 写 Demo 很惊艳，一上线就失控？" duration="00:22" summary="22 秒看懂《图解 Agent 系统》的 44 组主书手绘矢量图 + 14 组前沿专栏图、16 套开源源码锚点与 7 组交互实验。" />
 
 ## 先用一张图建立全局认识
 
