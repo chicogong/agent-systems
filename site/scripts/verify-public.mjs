@@ -1,4 +1,5 @@
 import { readerRoutes } from './reader-routes.mjs'
+import { getSourceStatus } from './source-status.mjs'
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -14,7 +15,7 @@ const pdfPath = 'book/agent-systems-public-preview.pdf'
 if (!origin) throw new Error('SITE_URL is required')
 const version = JSON.parse(await readFile(path.join(dist, 'version.json'), 'utf8'))
 const currentCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: path.join(site, '..'), encoding: 'utf8' }).trim()
-const currentClean = !execFileSync('git', ['status', '--porcelain', '--untracked-files=normal'], { cwd: path.join(site, '..'), encoding: 'utf8' }).trim()
+const currentClean = getSourceStatus(path.join(site, '..')).clean
 if (version.status !== 'preview' || version.sourceCommit !== currentCommit || version.sourceClean !== currentClean) {
   throw new Error('Public version metadata does not match this source checkout')
 }
