@@ -298,7 +298,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
     <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 58 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 14 篇前沿专栏，把 Agent 的工程边界讲清楚。</p>
-    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">下载 PDF / 离线包</a></div>
+    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">${pdfFile || markdownFile ? '下载 PDF / 离线包' : '源码与离线阅读'}</a></div>
   </div>
   <picture><source srcset="/assets/share/cover-home.webp" type="image/webp"><img src="/assets/share/cover.png" width="160" height="226" alt="图解 Agent 系统封面" fetchpriority="high" decoding="async"></picture>
 </div>
@@ -313,7 +313,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 | 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](/concepts/cache-and-cost-economics) | [前缀缓存击穿实验](/labs/prefix-cache) |
 | 怕模型乱改文件、越权跑危险命令 | [审批与沙箱](/concepts/approval-vs-sandbox) | [Codex 执行审批](/systems/codex) · [沙箱隔离](/concepts/sandbox-execution) |
 | 外部请求超时，重发怕重复提交 | [中断与恢复](/concepts/interruption-recovery) | [回执丢失实验](/labs/remote-effect) · [本地 HTTP 幂等实验](/labs/http-receipt) |
-| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](/concepts/agent-loop) | [Pi 源码导读](/systems/pi) · [下载离线包与脚手架](/downloads) |
+| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](/concepts/agent-loop) | [Pi 源码导读](/systems/pi) · [${pdfFile || markdownFile ? '下载离线包与脚手架' : '开源源码与离线构建'}](/downloads) |
 
 ## 从你想做的事情开始
 
@@ -433,7 +433,7 @@ if (markdownFile) {
   await cp(expected, path.join(output, 'public', 'book', markdownName))
 }
 await writeFile(path.join(output, 'downloads.md'), `---
-description: "下载图解 Agent 系统 PDF 与 Markdown 阅读包，在浏览器、Obsidian 或本地 Markdown 阅读器中阅读。"
+description: "${pdfFile || markdownFile ? '下载图解 Agent 系统 PDF 与 Markdown 阅读包，在浏览器、Obsidian 或本地 Markdown 阅读器中阅读。' : '获取《图解 Agent 系统》GitHub 开源 Markdown 书稿、Excalidraw 图源、纯 Python 脚手架与 /llms.txt 全书索引。'}"
 ---
 
 # 下载与离线阅读
