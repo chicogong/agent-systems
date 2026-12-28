@@ -7,7 +7,7 @@ for (const pdf of [true, false]) {
     const config = readerRoutes(pdf)
     assert.equal(config.cleanUrls, true)
     const destinations = Object.fromEntries(config.redirects.map(r => [r.source, r.destination]))
-    assert.equal(destinations['/favicon.ico'], '/favicon.svg')
+    assert.equal(destinations['/favicon.ico'], undefined)
     assert.equal(destinations['/pdf'], pdf ? undefined : '/downloads')
     assert.ok(config.redirects.every(r => r.permanent === false))
   })
