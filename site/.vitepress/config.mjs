@@ -95,7 +95,10 @@ export default defineConfig({
       ['meta', { property: 'og:image:height', content: '630' }],
       ['meta', { property: 'og:image:alt', content: '图解 Agent 系统：学懂 Agent，把方法用起来' }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:site', content: '@chicogong' }],
+      ['meta', { name: 'twitter:creator', content: '@chicogong' }],
       ['meta', { name: 'twitter:title', content: socialTitle }],
+      ['meta', { name: 'twitter:description', content: description }],
       ['meta', { name: 'twitter:image', content: `${siteUrl}/assets/share/book.png` }]
     )
     const identity = {
@@ -223,8 +226,12 @@ export default defineConfig({
   },
   head: [
     ['script', {}, "(() => { try { var k='agent-systems-theme', s=localStorage.getItem(k), m=s||((matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'paper'), h=document.documentElement; h.dataset.readerTheme=m; if(m==='dark'){h.classList.add('dark');h.style.colorScheme='dark';}else{h.classList.remove('dark');h.style.colorScheme='light';} } catch(e){} })()"],
+    ['meta', { name: 'theme-color', content: '#fbf9f5', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#111618', media: '(prefers-color-scheme: dark)' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ...(publicMode
       ? [
           ['meta', { name: 'msvalidate.01', content: 'B543FF67D291AA27F8D470ADEA45F876' }],
