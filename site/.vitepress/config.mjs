@@ -110,9 +110,13 @@ export default defineConfig({
       url: 'https://chico.aimake.cc',
       sameAs: [
         'https://github.com/chicogong',
+        'https://chico.aimake.cc',
         'https://blog.aimake.cc',
         'https://products.aimake.cc',
         'https://aimake.cc',
+        'https://aidone.cc',
+        'https://realtime-ai.chat',
+        'https://tools.realtime-ai.chat',
         'https://x.com/chicogong',
         'https://www.linkedin.com/in/chicogong/'
       ]
