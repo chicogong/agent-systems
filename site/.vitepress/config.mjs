@@ -70,7 +70,7 @@ export default defineConfig({
       }
     }
   },
-  sitemap: publicMode ? { hostname: siteUrl } : undefined,
+  sitemap: publicMode ? { hostname: siteUrl, transformItems: (items) => { const lastmod = new Date().toISOString().slice(0, 10); return items.map((item) => ({ ...item, lastmod: item.lastmod || lastmod })) } } : undefined,
   transformPageData(pageData) {
     if (!publicMode) return
     const pathname = pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')

@@ -4,7 +4,7 @@
 
 <img src="book/assets/cover-preview.png" alt="《图解 Agent 系统》封面预览" width="220">
 
-[在线阅读](https://books.aimake.cc/) · [前沿专栏（14 篇）](docs/columns/README.md) · [选择阅读路线](docs/learning-path.md) · [按书序阅读](book/CONTENTS.md) · [PDF 电子校样](https://books.aimake.cc/pdf)
+[在线阅读](https://books.aimake.cc/) · [前沿专栏（14 篇）](docs/columns/README.md) · [选择阅读路线](docs/learning-path.md) · [按书序阅读](book/CONTENTS.md) · [离线阅读与自建](https://books.aimake.cc/downloads)
 
 聊到第 30 轮突然忘掉最开始定下的硬约束；资料明明存进了知识库，回答时却漏掉截止时间；让 AI 改一行超时配置，测试跑绿了，重试次数却被顺手改成了 `0`；外部请求超时未响应，贸然重试又怕把同一笔操作执行两遍——无论日常用 AI 整理材料，还是亲手搭建自动化系统，几乎每个人都会撞上这些棘手时刻。
 
@@ -85,7 +85,7 @@
 | [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、可编辑 `.excalidraw` 图源与修订记录（CC BY 4.0，署名即可免费改图用于技术分享与 PPT）。 |
 | [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附全量图稿、7 组实验与生产脚手架，也支持[自行构建](book/README.md#markdown-阅读包)。 |
 | [EPUB 3 电子书](book/README.md#epub-3-电子书移动端与墨水屏) | 零依赖构建，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
-| [PDF 电子校样](https://books.aimake.cc/pdf) | 适合平板连续翻阅与划线批注的电子校样版。 |
+| [PDF 电子校样（本地自建）](book/README.md) | 可按构建说明从唯一 Markdown 源稿导出适合平板翻阅的 PDF 电子校样版；线上版本与可用包见 [downloads](https://books.aimake.cc/downloads)。 |
 
 全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包与 PDF 的章节顺序；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
 
