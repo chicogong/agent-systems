@@ -31,7 +31,7 @@ OpenAI 团队在实验早期踩过一个几乎所有团队都会踩的坑：把�
 - **把报错信息写给 Agent 读**：团队用 Codex 自己写了一批自定义 Linter 和架构结构测试，最妙的细节在于**每条报错 stderr 里都直接写明“正确改法是什么”**。一旦 Agent 写错 import，构建立刻失败，而报错信息本身就成了下一轮最精准的修复上下文，无需人类介入（[OpenAI Harness 梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。
 - **每条 Worktree 配临时可观测栈**：为了让 Agent 能自己复现和验证 Bug，团队给每个 Git worktree 挂载了一套用完即毁的可观测栈，让 Codex 能直接用 LogQL 和 PromQL 查日志与指标，并通过 Chrome DevTools Protocol（CDP）抓 DOM 快照和页面截图完成端到端验收。
 
-## 设计三：用后台“熵减 Agent”替代“每周五清理 20% AI 垃圾代码”
+## 设计三：用后台“熵减 Agent”替代“每周五花 20% 工作时间清理 AI 垃圾代码”
 
 当每天合入几十个 AI 生成的 PR，即便每个 PR 都过了单测和 Linter，代码库依然会慢慢变胖：废弃函数没人删、命名风格悄悄漂移、旧文档与新实现脱节。
 

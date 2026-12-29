@@ -34,7 +34,7 @@ Hamel Husain 逐一复盘了 DeepSWE、OSWorld、RTEB、NVIDIA Open-SWE 和 GDPx
 
 ## 2026 年底的新硬约束：单次正确结果成本与合规审计
 
-2026 年 8 月 2 日，**EU AI Act** 高风险系统条款正式生效（[企业 Agent 治理框架梳理](https://everythingcloud.com/insights/ai-agent-governance-framework/)），推动两件事从“最佳工程实践”变成硬要求：
+按最初时间表，**EU AI Act** 高风险系统条款原定 2026 年 8 月 2 日生效；2026 年 7 月生效的 Digital Omnibus（Regulation (EU) 2026/1744）已将附件 III 独立高风险系统的义务推迟到 2027 年 12 月 2 日，附件 I 产品内嵌高风险系统推迟到 2028 年 8 月 2 日（[企业 Agent 治理框架梳理](https://everythingcloud.com/insights/ai-agent-governance-framework/)），推动两件事从“最佳工程实践”变成硬要求：
 
 - **可追溯 Trace 留痕**：每一次工具调用、审批放行、上下文检索来源和最终交付物都必须可回放审计；
 - **用“单次正确结果成本（Cost per Correct Outcome）”替代“每百万 Token 单价”**：便宜的小模型如果因为反复试错、重跑和人工返工导致成功率只有 40%，它的真实业务单价往往远高于一次做对的强模型。把私有 Evals 的真实通过率除进总成本，才能算出不骗自己的 FinOps 账。

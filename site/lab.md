@@ -12,7 +12,7 @@
 | 4 | `remote-effect` | 远端副作用与丢失回执：重试还是先查账？ | `/comparisons/permission-and-recovery` | `python3 examples/remote-effect/demo.py` |
 | 5 | `http-receipt` | HTTP 幂等回执与状态落盘：区分「操作已生效」与「收到成功响应」 | `/comparisons/completion-and-evidence` | `python3 examples/http-receipt/demo.py` |
 | 6 | `prefix-cache` | KV 前缀缓存与缓存失效对比 (Prefix Cache Hit vs Bust) | `/concepts/cache-and-cost-economics` | `python3 examples/prefix-cache/demo.py` |
-| 7 | `eval-pass-k` | 用确定性轨迹对比 `pass@1` 与 `pass^k` 一致性 | `/concepts/eval-and-trace` | `python3 examples/eval-pass-k/demo.py` |
+| 7 | `eval-pass-k` | 用确定性轨迹对比 `pass@1` 与 `pass^k` 一致性 | `/concepts/observation-evaluation` | `python3 examples/eval-pass-k/demo.py` |
 
 ## 架构与数据流
 
