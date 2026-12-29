@@ -83,7 +83,7 @@
 | --- | --- |
 | [在线阅读站](https://books.aimake.cc/) | 手机与桌面端沉浸阅读、毫秒级分词检索、**零安装状态机单步回放器**、大图读图步进指南与一键复制 AI 苏格拉底陪读包（同时提供 `/llms.txt` 全书索引供 Cursor / Claude / AI 搜索直读）。 |
 | [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、可编辑 `.excalidraw` 图源与修订记录（CC BY 4.0，署名即可免费改图用于技术分享与 PPT）。 |
-| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 打包下载固定版本 ZIP，离线导入 Obsidian 或任意阅读器，附全量图稿、7 组实验与生产脚手架，也支持[自行构建](book/README.md#markdown-阅读包)。 |
+| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 下载页目前是在线预览稿，已审阅读包的固定版本下载尚未在本站提供；现在可以先从[源码仓](https://github.com/chicogong/agent-systems)获取 Markdown，或按说明[自行构建](book/README.md#markdown-阅读包)阅读包，内含全量图稿、7 组实验与生产脚手架，解压后可离线导入 Obsidian 或任意阅读器。 |
 | [EPUB 3 电子书](book/README.md#epub-3-电子书移动端与墨水屏) | 零依赖构建，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
 | [PDF 电子校样（本地自建）](book/README.md) | 可按构建说明从唯一 Markdown 源稿导出适合平板翻阅的 PDF 电子校样版；线上版本与可用包见 [downloads](https://books.aimake.cc/downloads)。 |
 

@@ -69,7 +69,7 @@
 - 为什么 [Codex](../../docs/systems/codex/README.md) 要把“审批管意图许可”和“沙箱管爆炸半径”拆成两套物理防线？
 - 为什么不能让模型自己汇报“我做完了”，而必须依赖外层宿主的[独立验收门](../../docs/concepts/agent-loop.md)？
 
-全书通过 **40 组原创手绘 Excalidraw 图稿**、**109 条带 40 位 Commit 锁死的源码深链**，以及 **6 大零依赖本地确定性实验**，把 Agent 真正还原为确定性的系统工程。
+全书通过 **58 组原创手绘 Excalidraw 图稿**、**109 条带 40 位 Commit 锁死的源码深链**，以及 **7 大零依赖本地确定性实验**，把 Agent 真正还原为确定性的系统工程。
 
 - 🌐 在线阅读与浏览器单步状态机：[books.aimake.cc](https://books.aimake.cc/)
 - 💻 零依赖机制复现源码：[GitHub chicogong/agent-systems](https://github.com/chicogong/agent-systems)
@@ -81,7 +81,7 @@
 ### Tweet 1 (Hook / 痛点)
 > 为什么你的 Agent 跑完 30 步任务，月末账单会暴涨 10 倍？为什么模型每吐一个字都要让你干等几秒？
 > 罪魁祸首往往只是一行看似无害的习惯写法：在 System Prompt 首行拼了句当前秒级时间戳。
-> 我们画了 40 张图，解剖现代 Agent 系统背后的物理机制 🧵👇
+> 我们画了 58 张图，解剖现代 Agent 系统背后的物理机制 🧵👇
 > [配图：figures/prefix-cache-mechanics/diagram.svg]
 
 ### Tweet 2 (KV 缓存物理原理)
@@ -118,7 +118,7 @@
 > 每次推送与 PR 均由 CI 审计固定提交路径，确保源码锚点可核对。
 
 ### Tweet 7 (零依赖确定性实验台)
-> 6/10 “眼睛懂了手不会”？我们用纯 Python 标准库编写了 6 个确定性本地实验：
+> 6/10 “眼睛懂了手不会”？我们用纯 Python 标准库编写了 7 个确定性本地实验：
 > 运行 `python3 examples/prefix-cache/demo.py --mode layered_hit`，3 分钟即可亲眼观察 96.1% 缓存命中 vs 0% 击穿的真实 Token 账单流转。零 API Key、零 GPU 门槛。
 
 ### Tweet 8 (交互式浏览器 TracePlayer)
@@ -156,7 +156,7 @@
 >
 > 真正的 Agent 不是单轮问答的玩具，而是一个围绕工具反馈运转的**确定性分布式状态机**。
 >
-> 我们花了几个月时间，用 40 张手绘图解、深度拆解 16 个开源框架（Pi、Codex、Letta、Qwen-Code 等），整理出了这本完全开源的《图解 Agent 系统》：
+> 我们花了几个月时间，用 58 张手绘图解、深度拆解 16 个开源框架（Pi、Codex、Letta、Qwen-Code 等），整理出了这本完全开源的《图解 Agent 系统》：
 > - 讲透为什么不能让模型自己汇报完成；
 > - 讲透动态时间戳如何让前缀缓存全盘击穿；
 > - 零依赖本地代码，3 分钟亲眼看见数据流转。
@@ -170,7 +170,7 @@
 
 ### Show HN Post Draft
 
-**Title**: Show HN: Illustrated Agent Systems – Visual architecture guide with 40 diagrams and in-browser lab traces
+**Title**: Show HN: Illustrated Agent Systems – Visual architecture guide with 58 diagrams and in-browser lab traces
 
 **URL**: https://books.aimake.cc/ (or GitHub repo: https://github.com/chicogong/agent-systems)
 
@@ -187,13 +187,13 @@
 >
 > We wrote **Illustrated Agent Systems** (*图解 Agent 系统*), an open-source visual guide designed with a Grokking Algorithms philosophy:
 >
-> 1. **40 Hand-drawn Architectural Figures**: Native `.excalidraw` diagrams detailing loop mechanics, prefix caching, memory tiers, and sandboxing.
+> 1. **58 Hand-drawn Architectural Figures**: Native `.excalidraw` diagrams detailing loop mechanics, prefix caching, memory tiers, and sandboxing.
 > 2. **Static Cut-Planes of 16 Open-Source Frameworks**: Concrete source dissections anchored to pinned 40-character commit hashes (Pi, Codex, Letta, Hermes, Browser-Use, Qwen-Code, etc.) with automated drift auditing.
-> 3. **Interactive Zero-Dependency Labs**: 6 deterministic Python labs (pure standard library, no API key, no GPU required) paired with a step-by-step in-browser TracePlayer.
+> 3. **Interactive Zero-Dependency Labs**: 7 deterministic Python labs (pure standard library, no API key, no GPU required) paired with a step-by-step in-browser TracePlayer.
 >
 > The full book is live and free to read at https://books.aimake.cc/, and the complete source code, figures, and lab scripts are open-sourced under CC BY 4.0 / MIT.
 >
-> While the prose is currently in Chinese, all 40 SVG architecture diagrams include English event names and clean visual dataflows, and our lab CLI scripts are completely bilingual and self-contained.
+> While the prose is currently in Chinese, all 58 SVG architecture diagrams include English event names and clean visual dataflows, and our lab CLI scripts are completely bilingual and self-contained.
 >
 > We would love your feedback on the architecture models and trace player!
 
