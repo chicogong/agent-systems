@@ -7,13 +7,13 @@
 
 ## 一个让很多团队意外的对照实验
 
-2026 年初，LangChain 做过一次很干净的实验：锁定底层模型为 `gpt-5.2-codex` 一行权重不动，只改外围的上下文组织、工具和验证回路，Coding Agent 在 Terminal Bench 2.0 上的通过率就从 **52.8% 涨到了 66.5%**，排名从 30 名开外直接跳进前 5（[NxCode 实验梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。
+2026 年 2 月，LangChain 做过一次很干净的实验：锁定底层模型为 `gpt-5.2-codex` 一行权重不动，只改外围的上下文组织、工具和验证回路，Coding Agent 在 Terminal Bench 2.0 上的通过率就从 **52.8% 涨到了 66.5%**，排名从 30 名开外直接跳进前 5（[NxCode 实验梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。
 
-几个月后，OpenAI 在 [Codex as a platform](https://developers.openai.com/blog/codex-as-a-platform) 里又公开了另一组数据：仅靠在宿主层改进推理状态保留和上下文压缩，GPT-5.6 Sol 在 ARC-AGI-3 上的得分就从 **13.3% 升到 38.3%**，同时输出 Token 反而减少了 6 倍。
+2026 年 8 月 19 日，OpenAI 在 [Codex as a platform](https://developers.openai.com/blog/codex-as-a-platform) 里又公开了另一组数据：仅靠在宿主层改进推理状态保留和上下文压缩，GPT-5.6 Sol 在 ARC-AGI-3 上的得分就从 **13.3% 升到 38.3%**，同时输出 Token 反而减少了 6 倍。
 
 这些结果把 2026 年整个 Agent 工程界推向了一个共识：**Agent = Model + Harness**。模型是你向 Anthropic、Google 或 OpenAI 租来的通用大脑；真正决定它能不能在复杂仓库里持续工作、不改坏线上环境、又不让调用费用失控的，是外围那套宿主系统，也就是业内所说的 **Harness（马具/宿主工程）**（[Agentastic 综述](https://www.agentastic.dev/harness-engineering)）。
 
-“Harness Engineering”这个说法在 2026 年 2 月 5 日由 Mitchell Hashimoto 命名，六天后 OpenAI 的 Ryan Lopopolo 发表 [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)，披露团队用 5 个月、0 行手写代码交付了约 100 万行生产代码和 1,500 个 PR，这个概念随之成为全年最核心的工程话题（[Opsera 梳理](https://opsera.ai/blog/harness-engineering)）。
+“Harness Engineering”这个说法在 2026 年 2 月 5 日由 Mitchell Hashimoto 命名，2026 年 2 月 11 日 OpenAI 的 Ryan Lopopolo 发表 [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)，披露团队用 5 个月、0 行手写代码交付了约 100 万行生产代码和 1,500 个 PR，这个概念随之成为 2026 年最核心的工程话题（[Opsera 梳理](https://opsera.ai/blog/harness-engineering)）。
 
 ## 先把四个经常混用的概念拆干净
 
@@ -36,7 +36,7 @@
 
 ### 哪些设计正在过时，甚至沦为“牢笼”？
 
-Anthropic 在 [Scaling Managed Agents](https://www.anthropic.com/research/managed-agents) 里点破过一个本质：很多 Harness 逻辑其实是在**编码“模型当下还做不到的假设”**。比如早期模型有“上下文焦虑（context anxiety）”，感觉窗口快满就会草草收尾，所以宿主不得不写一堆强制续跑的兜底。
+Anthropic 在 2026 年 4 月 8 日发表的 [Scaling Managed Agents](https://www.anthropic.com/research/managed-agents) 里点破过一个本质：很多 Harness 逻辑其实是在**编码“当时模型还做不到的假设”**。比如早期模型有“上下文焦虑（context anxiety）”，感觉窗口快满就会草草收尾，所以宿主不得不写一堆强制续跑的兜底。
 
 等下一代模型原生解决了这些问题，旧兜底如果没拆掉，就会变成**牢笼（cage）**，强迫强模型走它根本不需要的弯路。社区里反复验证过的反例包括：
 
@@ -54,9 +54,31 @@ Anthropic 在 [Scaling Managed Agents](https://www.anthropic.com/research/manage
 4. **成本与缓存纪律**：保持系统提示前缀和工具表稳定才能命中 KV Cache；什么时候用共享缓存的 Fork，什么时候切独立 Subagent 隔噪音，直接决定账单差一个数量级。
 5. **长周期的熵减维护**：持续数月迭代的仓库必然堆出过期文档和死代码，需要宿主层的状态快照与后台清理机制兜底。
 
+下面这段零依赖 Python 脚本演示了“概率提案”与“确定性宿主门禁”的最小分离（直接保存为 `harness_gate.py` 并运行 `python3 harness_gate.py` 即可验证）：
+
+```python
+# harness_gate.py — 最小确定性 Harness 门禁（Python 3 标准库即可运行）
+PROTECTED_PREFIXES = (".env", "generated/")
+
+def run_harness_step(proposal: dict, verify_fn) -> tuple[bool, str]:
+    path = proposal.get("path", "")
+    # 1. 确定性边界：不靠 Prompt 祈祷，宿主代码硬拦截
+    if path.startswith(PROTECTED_PREFIXES):
+        return False, f"BLOCKED: {path} is protected; edit source files instead."
+    # 2. 确定性验收：外部校验器给出真假，而非听信模型自评
+    ok, detail = verify_fn(proposal)
+    return (True, "ACCEPTED") if ok else (False, f"RETRY: {detail}")
+
+if __name__ == "__main__":
+    ok1, msg1 = run_harness_step({"path": ".env.prod"}, lambda _: (True, "ok"))
+    ok2, msg2 = run_harness_step({"path": "src/app.py", "tests": 0}, lambda p: (p["tests"] > 0, "missing unit test"))
+    print("case1:", ok1, msg1)  # False BLOCKED: .env.prod ...
+    print("case2:", ok2, msg2)  # False RETRY: missing unit test
+```
+
 ## 2026 三大顶级 Harness 的设计哲学对照
 
-把 Anthropic、Google 和 OpenAI 三家在 2026 年底的工程路线摊开来看，各自押注的重点非常鲜明：
+把 Anthropic、Google 和 OpenAI 三家截至 2026 年 12 月的工程路线摊开来看，各自押注的重点非常鲜明：
 
 | 维度 | Claude Code & Managed Agents | Google Antigravity (`v2.37+`) | OpenAI Codex Harness |
 | :--- | :--- | :--- | :--- |
