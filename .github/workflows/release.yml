@@ -30,7 +30,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Resolve release parameters
+      - name: Resolve release parameters and checkout target tag
         id: params
         shell: bash
         run: |
@@ -45,7 +45,14 @@ jobs:
             echo "Invalid release tag: $TAG" >&2
             exit 1
           fi
-          COMMIT="$(git rev-parse HEAD)"
+          git fetch origin --tags --force
+          if ! COMMIT="$(git rev-parse --verify "refs/tags/${TAG}^{commit}" 2>/dev/null)"; then
+            echo "Tag refs/tags/${TAG} does not exist. Create and push the tag before running workflow_dispatch." >&2
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git checkout --detach "$COMMIT"
+          fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "commit=${COMMIT}" >> "$GITHUB_OUTPUT"
           echo "include_pdf=${INCLUDE_PDF}" >> "$GITHUB_OUTPUT"
@@ -56,10 +63,12 @@ jobs:
           cache: pip
           cache-dependency-path: book/requirements.txt
 
-      - name: Install PDF dependencies
+      - name: Install Python dependencies
+        run: python3 -m pip install -r book/requirements.txt
+
+      - name: Install Poppler for PDF checks
         if: steps.params.outputs.include_pdf == 'true'
         run: |
-          python3 -m pip install -r book/requirements.txt
           if ! command -v pdftoppm >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y poppler-utils
