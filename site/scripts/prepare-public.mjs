@@ -457,10 +457,10 @@ ${sourceVersionMarkdown} PDF、EPUB 3 与 Markdown 阅读包有各自的导出�
 目前没有站内账户或评论区。${analyticsEnabled ? '本站启用了 Vercel Web Analytics 的无 Cookie 汇总访问统计，用于了解哪些页面和来源更有帮助；不记录站内搜索词、邮件内容、URL 查询参数或片段，不使用跨站广告追踪。[Vercel 的数据与隐私说明](https://vercel.com/docs/analytics/privacy-policy)列明服务商处理的数据。统计不能证明读者已读完或学会。' : '本站没有启用阅读行为统计。'} 可公开复现的勘误也可提交到[GitHub Issues](https://github.com/chicogong/agent-systems/issues)；涉及个人信息的反馈请使用邮件。重要勘误会在后续版本中修正，并在公开更新说明中标明；收到反馈不代表每项建议都会被采纳。
 `)
 
-function renderDownloadCard(item, { summary, extraNote = '', pdfPreviewLink = false }) {
+function renderDownloadCard(item, { summary, extraNote = '', pdfPreviewLink = false, pendingHint = '' }) {
   const versionBadge = item.available
     ? (item.releaseTag ? `Release ${item.releaseTag}` : `站点固定版 ${item.sourceCommit.slice(0, 12)}`)
-    : (item.status === 'local-only' ? '本版仅本地自建' : '待里程碑 Release 发布')
+    : (item.status === 'local-only' ? '本版仅本地自建' : '待新版本发布')
   if (item.available) {
     const commitLink = `https://github.com/chicogong/agent-systems/commit/${item.sourceCommit}`
     const targetAttr = item.source === 'github-release' ? ' target="_blank" rel="noopener"' : ''
@@ -468,7 +468,7 @@ function renderDownloadCard(item, { summary, extraNote = '', pdfPreviewLink = fa
     const extraPreview = pdfPreviewLink ? ' · <a href="/pdf">打开在线 PDF 预览页</a>' : ''
     return `<div class="download-card">
   <div class="download-card-head">
-    <strong>${item.label}</strong>
+    <code>${item.filename}</code>
     <span class="downloads-badge">${versionBadge}</span>
   </div>
   <p>${summary}</p>
@@ -482,26 +482,26 @@ function renderDownloadCard(item, { summary, extraNote = '', pdfPreviewLink = fa
 </div>`
   }
   const unavailableHint = item.status === 'local-only'
-    ? '当前 Release 未附带该格式二进制资产，请使用下方「Git Clone 与本地自建」命令生成。'
-    : '首个包含离线阅读资产的里程碑 Tag（<code>v*</code>）发布后，此处将自动展示 GitHub Releases 直链、文件大小与 SHA-256；现在可先按下方命令在本地零依赖/一键构建。'
+    ? '当前 Release 未附带该格式资产，请使用下方本地自建命令生成。'
+    : pendingHint
   return `<div class="download-card">
   <div class="download-card-head">
-    <strong>${item.label}</strong>
+    <code>${item.filename}</code>
     <span class="download-status-pill">${versionBadge}</span>
   </div>
   <p>${summary}</p>
-  <p>${unavailableHint}</p>
+  <p>${unavailableHint} <a href="#local-build">查看本地自建命令 →</a></p>
   ${extraNote ? `<p class="downloads-scope">${extraNote}</p>` : ''}
 </div>`
 }
 
 const releaseBannerLine = downloadCatalog.releaseTag
-  ? `<span>当前离线 Release：<a href="${downloadCatalog.releaseUrl}" target="_blank" rel="noopener"><strong>${downloadCatalog.releaseTag}</strong></a></span><span>Release 书稿提交：<a href="https://github.com/chicogong/agent-systems/commit/${downloadCatalog.sourceCommit}" target="_blank" rel="noopener"><code>${downloadCatalog.sourceCommit.slice(0, 12)}</code></a></span>${downloadCatalog.releasedAt ? `<span>发布时间：<code>${downloadCatalog.releasedAt}</code></span>` : ''}`
-  : `<span>当前离线 Release：<span class="download-status-pill">待首个里程碑 Tag 发布</span></span><span>站点当前提交：<a href="https://github.com/chicogong/agent-systems/commit/${sourceCommit}" target="_blank" rel="noopener"><code>${sourceCommit.slice(0, 12)}</code></a></span>`
+  ? `<span>当前离线 Release：<a href="${downloadCatalog.releaseUrl}" target="_blank" rel="noopener"><strong>${downloadCatalog.releaseTag}</strong></a></span><span>Release 提交：<a href="https://github.com/chicogong/agent-systems/commit/${downloadCatalog.sourceCommit}" target="_blank" rel="noopener"><code>${downloadCatalog.sourceCommit.slice(0, 12)}</code></a></span><span>站点提交：<a href="https://github.com/chicogong/agent-systems/commit/${sourceCommit}" target="_blank" rel="noopener"><code>${sourceCommit.slice(0, 12)}</code></a></span>${downloadCatalog.releasedAt ? `<span>发布时间：<code>${downloadCatalog.releasedAt}</code></span>` : ''}`
+  : `<span>离线包状态：<span class="download-status-pill">待新版本发布</span></span><span>站点书稿提交：<a href="https://github.com/chicogong/agent-systems/commit/${sourceCommit}" target="_blank" rel="noopener"><code>${sourceCommit.slice(0, 12)}</code></a></span>`
 
 const cloneCommand = 'git clone https://github.com/chicogong/agent-systems.git && cd agent-systems'
 const mdEpubCommand = 'python3 scripts/build_markdown.py\npython3 scripts/build_epub.py'
-const pdfBuildCommand = 'python3 -m pip install -r book/requirements.txt\npython3 scripts/fetch_book_font.py\npython3 scripts/build_book.py --public-links --output output/pdf/agent-systems-public-preview.pdf'
+const pdfBuildCommand = 'python3 -m pip install -r book/requirements.txt\npython3 scripts/fetch_book_font.py\npython3 scripts/build_book.py \\\n  --public-links \\\n  --output output/pdf/agent-systems-public-preview.pdf'
 
 await writeFile(path.join(output, 'downloads.md'), `---
 description: "${downloadCatalog.hasAnyDownload ? '下载《图解 Agent 系统》Markdown/Obsidian 阅读包、EPUB 3 电子书与 PDF 电子预览校样（附 SHA-256 校验），或按命令本地自建与复制 /llms.txt。' : '获取《图解 Agent 系统》Markdown/Obsidian 阅读包、EPUB 3 与 PDF 电子预览校样的版本状态、本地自建命令及 /llms.txt 全书索引。'}"
@@ -514,39 +514,39 @@ description: "${downloadCatalog.hasAnyDownload ? '下载《图解 Agent 系统�
 <div class="downloads-banner">
   <div class="downloads-banner-row">
     ${releaseBannerLine}
-    <span>站点清单：<a href="/version.json"><code>/version.json</code></a></span>
+    <span>版本清单：<a href="/version.json"><code>/version.json</code></a></span>
   </div>
-  <p class="downloads-scope">${downloadCatalog.scopeNote}</p>
+  <p class="downloads-scope">${downloadCatalog.scopeNote}${sourceDirty ? ' 当前预览基于本地未提交稿。' : ''}</p>
 </div>
-
-${sourceVersionMarkdown}
 
 ## 一、直接下载（固定版本）
 
 ### Markdown / Obsidian 阅读包（ZIP） {#markdown}
 
 ${renderDownloadCard(downloadCatalog.formats.markdown, {
-  summary: '包含完整章节 Markdown、图稿文字说明、SVG/PNG、可编辑 <code>.excalidraw</code> 图源，以及 7 组可运行实验与 <code>examples/production-starter/</code>。使用标准相对路径，无需安装 Obsidian 专用插件。',
-  extraNote: '解压后直接打开包内 README.md，或在 Obsidian 中选择“打开文件夹作为仓库”指向解压后的 agent-systems-md 目录。'
+  summary: '含全书 Markdown、图稿 SVG/PNG 与 <code>.excalidraw</code> 源稿、7 组实验及 <code>examples/production-starter/</code>，标准相对链接可直接作为 Obsidian 仓库打开。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方命令零依赖本地构建。'
 })}
 
 ### EPUB 3 电子书 {#epub}
 
 ${renderDownloadCard(downloadCatalog.formats.epub, {
-  summary: '纯 Python 标准库零依赖构建，内置封面、EPUB 3 / EPUB 2 双目录、内嵌图稿预览与代码/表格样式，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。'
+  summary: '内置封面、EPUB 3 / EPUB 2 双目录与内嵌图稿预览，适合 Apple Books、Kindle、微信读书与 Calibre 重排阅读。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方命令零依赖本地构建。'
 })}
 
 ### PDF 电子预览校样（非印刷母版） {#pdf}
 
 ${renderDownloadCard(downloadCatalog.formats.pdf, {
-  summary: '随 <code>v*</code> 里程碑 Tag 自动构建并附带的公开电子预览校样（<code>--public-links</code>），适合平板离线通读。',
-  extraNote: '声明：该 PDF 为电子预览校样，非 300 PPI 印刷母版，也尚未制作无障碍语义标签；检索单篇或使用屏幕阅读器请优先使用网页正文。',
+  summary: '随 <code>v*</code> 里程碑 Tag 附带的公开电子预览校样（<code>--public-links</code>），适合平板离线通读。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方 PDF 构建命令本地生成。',
+  extraNote: '声明：该 PDF 为电子预览校样，非 300 PPI 印刷母版，也尚未制作无障碍语义标签；检索或辅助阅读请优先使用网页正文。',
   pdfPreviewLink: Boolean(pdfFile)
 })}
 
 完整机器可读版本清单、SHA-256 与资产状态见 [\`/version.json\`](/version.json)；历史发版记录见 [GitHub Releases](https://github.com/chicogong/agent-systems/releases)。
 
-## 二、Git Clone 与本地自建
+## 二、Git Clone 与本地自建 {#local-build}
 
 不想等待里程碑 Release，或需要针对最新 \`main\` 提交自行打包？克隆仓库后即可直接构建（离线包同样覆盖 73 个主书单元 + 7 组可运行实验，14 篇前沿专栏见网页端）：
 

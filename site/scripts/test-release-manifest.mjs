@@ -94,6 +94,7 @@ test('pending manifest avoids promising direct downloads in home copy', () => {
   const copy = describeHomeOfflineEntry(catalog)
   assert.equal(copy.heroCta, '离线阅读与本地自建')
   assert.match(copy.homeSentence, /本地自建命令/)
+  assert.match(copy.homeSentence, /新版本发布并同步到本站后提供下载/)
 })
 
 test('invalid published entry without sha256 is rejected', () => {

@@ -155,7 +155,7 @@ export function describeHomeOfflineEntry(catalog) {
     return {
       heroCta: '离线阅读与本地自建',
       scaffoldCta: '离线阅读与本地构建',
-      homeSentence: '[离线阅读与下载页](/downloads)提供 Markdown / Obsidian 阅读包、EPUB 3 与 PDF 电子预览校样的版本状态、本地自建命令及 `/llms.txt` 索引（里程碑 Release 发布后将自动提供直链下载）。',
+      homeSentence: '[离线阅读与下载页](/downloads)提供 Markdown / Obsidian 阅读包、EPUB 3 与 PDF 电子预览校样的版本状态、本地自建命令及 `/llms.txt` 索引（新版本发布并同步到本站后提供下载）。',
       llmsDescription: '离线阅读说明、Markdown/Obsidian ZIP 与 EPUB 3 / PDF 本地自建命令及 /llms.txt 入口'
     }
   }

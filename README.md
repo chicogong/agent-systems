@@ -89,8 +89,6 @@
 
 全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包、EPUB 3 与 PDF 的章节顺序（离线包覆盖 73 个主书单元 + 7 组可运行实验，14 篇前沿专栏见网页端）；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
 
-全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包、EPUB 3 与 PDF 的章节顺序（离线包覆盖 73 个主书单元 + 7 组可运行实验，14 篇前沿专栏见网页端）；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
-
 ## 关于作者
 
 本书由 **Chico Gong**（`chicogong`）撰写并持续维护，专注 AI Agent 系统机制、上下文与缓存经济学、分层护栏与评测回归，并维护 [excalidraw-agent](https://github.com/chicogong/excalidraw-agent) 与 [Aimake](https://aimake.cc/) 生态项目。
