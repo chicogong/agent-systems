@@ -7,7 +7,7 @@
 
 ## 两个标准进了同一个基金会，为什么团队还是经常用反？
 
-到 2026 年底，Agent 互操作领域最关键的两个开放标准已经汇合在同一个中立屋檐下——Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**：
+截至 2026 年 12 月，Agent 互操作领域最关键的两个开放标准已经汇合在同一个中立屋檐下——Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**：
 - **MCP（Model Context Protocol）**：已转入正式的**六个月发版周期**，原定 2026 年 12 月的规范版本调整为瞄准 **2027 年 3 月 30 日**，并设立提前 2.5 个月的 SEP 软冻结窗口（[MCP 官方路线图](https://modelcontextprotocol.io/development/roadmap)）。
 - **A2A（Agent2Agent Protocol）**：由 Google 于 2025 年 4 月提出、6 月捐赠给 Linux 基金会，**2026 年 3 月 12 日发布 v1.0.0**，**5 月 26 日发布 v1.0.1 维护版**，并于 2026 年 8 月正式加入 AAIF 成长阶段（[A2A 官方仓库](https://github.com/a2aproject/A2A)、[A2A v1.0 变更说明](https://a2a-protocol.org/latest/whats-new-v1/)）。
 

@@ -11,11 +11,11 @@
 
 就在七周前（2026 年 10 月 22 日），Anthropic 正式把 **Agent Skills** 开放标准连同名称、GitHub 组织和 `agentskills.io` 域名，一起捐赠给了 Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**——也就是此前承接 MCP 的同一个中立基金会。按 Anthropic 公布的数据，从 2025 年 12 月开放标准到 2026 年 10 月，已有 **超过 70 个 Agent 平台**（包括 ChatGPT、Cursor、GitHub Copilot、VS Code、Codex、OpenCode）接入 Agent Skills，社区累计发布 **100 万个 Skill**、安装量接近 **2.8 亿次**（[Anthropic 捐赠公告](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)）。
 
-把这两件事放在同一条时间线上看，2026 年底 Agent 架构最清晰的一次收敛已经完成了：**可复用的最小单位，不再是“一个独立聊天机器人”，而是“可移植的领域技能包（Skill）”。**
+把这两件事放在同一条时间线上看，截至 2026 年 12 月 Agent 架构最清晰的一次收敛已经完成了：**可复用的最小单位，不再是“一个独立聊天机器人”，而是“可移植的领域技能包（Skill）”。**
 
 ## 先拆穿一个流行误读：“别造 Agent”到底是什么意思？
 
-2025 年底 Anthropic 工程师 Barry Zhang 和 Mahesh Murag 做过一场广为流传的演讲《Don't Build Agents, Build Skills Instead》。流传开后，不少人把它理解成“以后不用再写 Agent 系统了”。
+2025 年 12 月 Anthropic 工程师 Barry Zhang 和 Mahesh Murag 做过一场广为流传的演讲《Don't Build Agents, Build Skills Instead》。流传开后，不少人把它理解成“以后不用再写 Agent 系统了”。
 
 事实恰恰相反。仅在 2026 年一年，Anthropic 自己就接连推出了托管版 Claude Managed Agents（4 月）、自托管版 Managed Agents、面向 AWS 的 [Claude Managed Agents for Amazon Bedrock 预览版](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/)（12 月 1 日），以及用 Terraform 统一管理 `agents`、`environments`、`vaults` 和 `skills` 的基础设施编排能力（[63 个 Skill 实测复盘](https://medium.com/@reactbd/anthropic-says-stop-building-ai-agents-heres-what-that-actually-means-tested-on-63-skills-920c2ae41089)）。
 

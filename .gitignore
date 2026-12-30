@@ -11,3 +11,4 @@ output/book-design-review/
 output/review/
 book/.cache/
 .vercel/
+site/assets/audio/columns/*.mp3
