@@ -524,7 +524,7 @@ description: "${downloadCatalog.hasAnyDownload ? '下载《图解 Agent 系统�
 ### Markdown / Obsidian 阅读包（ZIP） {#markdown}
 
 ${renderDownloadCard(downloadCatalog.formats.markdown, {
-  summary: '含全书 Markdown、图稿 SVG/PNG 与 <code>.excalidraw</code> 源稿、7 组实验及 <code>examples/production-starter/</code>，标准相对链接可直接作为 Obsidian 仓库打开。',
+  summary: '含全书 Markdown、图稿 SVG/PNG 与 <code>.excalidraw</code> 源稿、7 组实验及 <code>examples/production-starter/</code>，标准相对链接可在 Obsidian 中选择「打开文件夹作为仓库」直接阅读。',
   pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方命令零依赖本地构建。'
 })}
 
