@@ -7,7 +7,7 @@
 
 ## 为什么 DeepSeek 没有写另一个“大单体 CLI”，而是押注微内核？
 
-2026 年 8 月 10 日，DeepSeek 在 npm 发布 `@deepseek-ai/dsh`，2026 年 8 月 13 日开源 GitHub 仓库 `deepseek-ai/deepseek-harness`（MIT 协议）。截至 2026 年 12 月 10 日，这个仍标着 Developer Preview（`0.2.2-rc.5`）的仓库已经拿到约 **289,700 个 Star 和 36,300 个 Fork**（[Simular 实测梳理](https://www.simular.ai/articles/deepseek-harness)、[DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness)）。
+2026 年 8 月 10 日，DeepSeek 在 npm 发布 `@deepseek-ai/dsh`，2026 年 8 月 13 日开源 GitHub 仓库 `deepseek-ai/deepseek-harness`（MIT 协议）。截至 2026 年 12 月 1 日，这个仍标着 Developer Preview（`0.2.2-rc.5`）的仓库已经拿到约 **289,700 个 Star 和 36,300 个 Fork**（[Simular 实测梳理](https://www.simular.ai/articles/deepseek-harness)、[DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness)）。
 
 它的热度不只是因为“DeepSeek 也出了自己的 Coding Agent”，更因为它在工程结构上走了一条和 Claude Code、Codex 截然不同的路：**基于 Cordis 框架的 “Everything is a Plugin”（一切皆插件）微内核。**
 
@@ -34,13 +34,15 @@
 
 ```yaml
 # ~/.dsh/cordis.patch.yml（不改核心源码，按插件 id 列表覆写或禁用）
-- id: dsh-subagent
+- id: subagent
   config:
     maxActiveSubagents: 4
-    defaultTimeoutMs: 180000
-- id: dsh-telemetry
+    maxDepth: 1
+- id: session-telemetry-otel
   disabled: true
 ```
+
+这里填写的 `id` 必须与上游配置中的插件实例 `id` 相同，写错的条目会被警告并跳过。在 `dsh-v0.2.2-rc.5` 中，`subagent` 支持 `maxActiveSubagents`（活跃子代理数量上限）和 `maxDepth`（委派深度上限）。上面关闭的 `session-telemetry-otel` 来自公共基座；`dsh-web-app` 还单独声明了产品遥测插件 `desktop-product-telemetry`，默认只在桌面端启用，需要关闭它时请另行禁用这一项。
 
 **为什么 `dsh-sdk-minimal` 值得单独提一笔？** 做过 Agent 二次开发的人都有痛感：想把一个开源 Agent 当 SDK 嵌进自己产品，结果默认基座硬带了一整套本地凭据管理、遥测和文件系统默认工具，甩都甩不掉。`dsh` 刻意留出一个不加载 `dsh-base` 的极简 Profile，让嵌入式场景可以显式声明每一行依赖树，这种“可减法”设计在开源 Harness 里非常少见。
 
