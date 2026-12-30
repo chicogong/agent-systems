@@ -74,7 +74,7 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
         "hooks": [
           {
             "type": "command",
-            "command": "pnpm typecheck && pnpm test:unit"
+            "command": "(pnpm typecheck && pnpm test:unit) 1>&2 || { echo '类型检查或单元测试失败，请修复后再结束。' >&2; exit 2; }"
           }
         ]
       }
@@ -82,6 +82,9 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
   }
 }
 ```
+
+`Stop` 钩子只有返回退出码 2 才会阻止 Claude Code 结束本轮回复。类型检查或测试失败时通常返回退出码 1，因此这里把失败统一转换成退出码 2，并将失败原因写到标准错误，让 Claude Code 继续修复；两项检查都通过时返回退出码 0。
+
 3. **前端与交互类任务强制过真实浏览器**：单测全绿不证明页面没白屏。在任务指令里明确要求“启动本地服务，用 `/browser` 或 Playwright 跑完主路径，检查控制台零报错并核对桌面与移动端截图”（[Antigravity 验证文档](https://antigravity.google/docs/learn/verification-and-guardrails/)）。
 
 ## 第三步：按任务复杂度选对隔离与上下文策略

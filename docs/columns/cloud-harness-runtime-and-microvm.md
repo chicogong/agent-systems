@@ -5,7 +5,7 @@
 
 <ColumnAudio src="/audio/columns/cloud-harness-runtime-and-microvm.mp3" title="本篇音频导读" duration="00:57" summary="1 分钟速览 Firecracker MicroVM 检查点、10 秒并行 Fork 与 Bedrock 托管路线" />
 
-## 为什么截至 2026 年 12 月，云厂商开始直接卖 “Harness Runtime”？
+## 2026 年 12 月，云厂商为什么开始直接出售“Harness Runtime”？
 
 过去两年，团队想把 Coding Agent 搬到云端跑后台任务，做法大多是自己拼一台容器机：起一个 Docker，把代码拉进去，塞进 API Key，任务跑完就销毁。
 

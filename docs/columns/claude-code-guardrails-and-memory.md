@@ -33,12 +33,15 @@ Anthropic 在 2026 年 12 月 8 日更新的 [Best practices for Claude Code](ht
 
 ```python
 # .claude/hooks/block_prod.py — 本地验证：
-# echo '{"tool_input":{"file_path":".env.production"}}' | python3 .claude/hooks/block_prod.py
+# echo '{"tool_input":{"file_path":"/home/user/project/.env.production"}}' | python3 .claude/hooks/block_prod.py
 import json, sys
+from pathlib import Path
 
 payload = json.load(sys.stdin)
 path = payload.get("tool_input", {}).get("file_path", "")
-if path.startswith(".env") or "/prod/" in path:
+# Claude Code 传入的是绝对路径，因此按文件名判断是否为环境变量文件
+name = Path(path).name
+if name == ".env" or name.startswith(".env.") or "/prod/" in path:
     print(f"Blocked write to protected path: {path}", file=sys.stderr)
     sys.exit(2)
 ```
