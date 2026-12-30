@@ -28,10 +28,30 @@ OpenAI 团队在实验早期踩过一个几乎所有团队都会踩的坑：把�
 怎么防止 Agent 在高速产码时把架构改乱？OpenAI 没有指望在提示词里反复叮嘱“请注意代码分层”，而是用机械约束把红线焊死：
 
 - **严格的单向依赖分层**：每个业务域内强制 `Types → Config → Repo → Service → Runtime → UI` 单向依赖，所有横切关注点（鉴权、埋点、特性开关等）只能通过统一的 `Providers` 接口进入。
-- **把报错信息写给 Agent 读**：团队用 Codex 自己写了一批自定义 Linter 和架构结构测试，最妙的细节在于**每条报错 stderr 里都直接写明“正确改法是什么”**。一旦 Agent 写错 import，构建立刻失败，而报错信息本身就成了下一轮最精准的修复上下文，无需人类介入（[OpenAI Harness 梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。
+- **把报错信息写给 Agent 读**：团队用 Codex 自己写了一批自定义 Linter 和架构结构测试，最妙的细节在于**每条报错 stderr 里都直接写明“正确改法是什么”**。一旦 Agent 写错 import，构建立刻失败，而报错信息本身就成了下一轮最精准的修复上下文，无需人类介入（[OpenAI Harness 梳理](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。下面这段最小 Python 脚本演示了“自带修复指引的架构 Linter”（直接 `python3 check_layers.py` 即可验证）：
+
+```python
+# check_layers.py — 单向依赖 Linter（报错 stderr 直接给出修复指令）
+import sys
+
+LAYERS = ["types", "config", "repo", "service", "runtime", "ui"]
+
+def check_import(src_layer: str, dst_layer: str) -> int:
+    if LAYERS.index(dst_layer) > LAYERS.index(src_layer):
+        print(
+            f"[ARCH-001] {src_layer} cannot import {dst_layer}. "
+            f"Fix: move shared types to '{LAYERS[0]}/' or inject via 'providers/'.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(check_import("repo", "ui"))
+```
 - **每条 Worktree 配临时可观测栈**：为了让 Agent 能自己复现和验证 Bug，团队给每个 Git worktree 挂载了一套用完即毁的可观测栈，让 Codex 能直接用 LogQL 和 PromQL 查日志与指标，并通过 Chrome DevTools Protocol（CDP）抓 DOM 快照和页面截图完成端到端验收。
 
-## 设计三：用后台“熵减 Agent”替代“每周五清理 20% AI 垃圾代码”
+## 设计三：用后台“熵减 Agent”替代“每周五花 20% 工作时间清理 AI 垃圾代码”
 
 当每天合入几十个 AI 生成的 PR，即便每个 PR 都过了单测和 Linter，代码库依然会慢慢变胖：废弃函数没人删、命名风格悄悄漂移、旧文档与新实现脱节。
 
@@ -49,10 +69,10 @@ OpenAI 团队在实验早期踩过一个几乎所有团队都会踩的坑：把�
 - **Codex SDK**：面向应用代码，提供启动、恢复和流式订阅任务的标准编程接口。
 - **`Codex app-server`**：面向要把 Agent 深度嵌进自家产品的团队。宿主应用通过公开客户端协议连接本地 Codex 进程，自由保留自己的看板、编辑器、队列和审批界面，同时把会话线程、工具调用、沙箱与审批请求交给开源 Harness 托管。
 
-这和 Anthropic 的 Managed Agents、Google 的 Antigravity SDK 形成了清晰呼应：**2026 年底，顶级 Agent 正在集体从“聊天软件”下沉为“可嵌入、可审计、可替换模型与外壳的标准化执行底座”。**
+这和 Anthropic 的 Managed Agents、Google 的 Antigravity SDK 形成了清晰呼应：**截至 2026 年 12 月，顶级 Agent 正在集体从“聊天软件”下沉为“可嵌入、可审计、可替换模型与外壳的标准化执行底座”。**
 
 ## 一手来源台账
 
 - OpenAI Engineering, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) (2026-02-11)
-- OpenAI Developers, [Codex as a platform: build on the open agent harness](https://developers.openai.com/blog/codex-as-a-platform) (2026-08-19)
+- OpenAI Developers, [Codex as a platform: build on the open agent harness](https://developers.openai.com/blog/codex-as-a-platform) (2026-08-19) & [openai/codex GitHub 仓库](https://github.com/openai/codex)
 - 工程拆解与社区讨论：[OpenAI 百万行实验架构复盘](https://medium.com/jin-system-architect/harness-engineering-an-architects-deep-dive-into-agent-first-software-development-ba5a39e1a7a6) (2026-06-05)、[AIEngg 熵减机制梳理](https://aiengg.dev/blog/harness-engineering) (2026-10-23)、[NxCode Harness 完整指南](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)、[Hacker News 讨论串](https://news.ycombinator.com/item?id=48416264)

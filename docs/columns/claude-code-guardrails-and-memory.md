@@ -7,17 +7,17 @@
 
 ## 一句话看懂 Anthropic 2026 年的 Agent 产品栈
 
-很多人把“Claude Agent”当成单个产品，但到了 2026 年底，Anthropic 已经把同一套核心能力拆成了三条职责非常清楚的执行路径（[Claude Agent 产品栈解析](https://dymesty.com/blogs/articles/claude-agent)、[Scaling Managed Agents](https://www.anthropic.com/research/managed-agents)）：
+很多人把“Claude Agent”当成单个产品，但截至 2026 年 12 月，Anthropic 已经把同一套核心能力拆成了三条职责非常清楚的执行路径（[Claude Agent 产品栈解析](https://dymesty.com/blogs/articles/claude-agent)、[Scaling Managed Agents](https://www.anthropic.com/research/managed-agents)）：
 
 - **Claude Code**：本地交互式终端/IDE 代理，主打直接操作代码库、跑测试、出 Diff。
 - **Claude Agent SDK**：把 Claude Code 背后的同一套循环、工具与权限模型封装成 Python / TypeScript SDK，让开发者嵌进自己的应用。
 - **Claude Managed Agents**：把 Session（状态管理）与 Sandbox（计算执行）拆成稳定接口并托管到云端，专攻长周期、无人值守的生产级任务。
 
-把这三层放在一起看，就能理解 Anthropic 过去一年做过的四项最值得学习的架构设计。
+把这三层放在一起看，就能理解 Anthropic 在 2026 年落地的四项最值得学习的架构设计。
 
 ## 设计一：把“非确定性建议”和“确定性护栏”拆开
 
-Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) 里，把给 Agent 的一切指令划成两条不可混用的轨道：
+Anthropic 在 2026 年 12 月 8 日更新的 [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) 里，把给 Agent 的一切指令划成两条不可混用的轨道：
 
 - **非确定性指令（模型读完自己判断）**：对话 Prompt、`CLAUDE.md`、`SKILL.md`（已发布为跨工具开放标准 `agentskills.io`）。模型大多数时候会照做，但仍是概率行为，无法保证零例外。
 - **确定性指令（宿主运行时强制执行）**：Hooks（`PreToolUse`、`PostToolUse`、`Stop`）、沙箱策略和企业权限配置（例如 `v2.1.314` 引入的 `permissions.blockWritesOutsideWorkingDirectories`，以及 `v2.1.340` 的 `lockedEffortLevel` 与 `managed.require_loaded_settings`，[Claude Code 更新日志](https://code.claude.com/docs/en/changelog)、[11 月版本汇总](https://claude-world.com/articles/claude-code-november-2026-whats-new/)）。
@@ -29,11 +29,26 @@ Anthropic 在 2026 年 12 月 8 日刚更新的 [Best practices for Claude Code]
 - **Subagent**：切分独立上下文窗口去干脏活累活；
 - **MCP**：连接外部系统的数据与工具。
 
-**为什么这么设计？** 过去很多团队把安全红线全写进 `CLAUDE.md`（比如“千万别改生产配置文件”），结果会话一长模型就忘了。把确定性约束沉到 Hook 和沙箱之后，规则不再消耗模型注意力，也不会随着上下文拉长而衰减。
+**为什么这么设计？** 过去很多团队把安全红线全写进 `CLAUDE.md`（比如“千万别改生产配置文件”），结果会话一长模型就忘了。把确定性约束沉到 Hook 和沙箱之后，规则不再消耗模型注意力，也不会随着上下文拉长而衰减。下面是一段可直接用 `python3` 本地验证的最小 `PreToolUse` 护栏脚本（依据 [Claude Code Hooks 官方文档](https://code.claude.com/docs/en/hooks)，返回退出码 `2` 即向模型阻断并回传 stderr 原因）：
+
+```python
+# .claude/hooks/block_prod.py — 本地验证：
+# echo '{"tool_input":{"file_path":"/home/user/project/.env.production"}}' | python3 .claude/hooks/block_prod.py
+import json, sys
+from pathlib import Path
+
+payload = json.load(sys.stdin)
+path = payload.get("tool_input", {}).get("file_path", "")
+# Claude Code 传入的是绝对路径，因此按文件名判断是否为环境变量文件
+name = Path(path).name
+if name == ".env" or name.startswith(".env.") or "/prod/" in path:
+    print(f"Blocked write to protected path: {path}", file=sys.stderr)
+    sys.exit(2)
+```
 
 ## 设计二：新鲜 Subagent、Fork 与 Agent Teams 的经济学账本
 
-多 Agent 听起来很酷，但真实工程里第一笔要算的账是**上下文污染和 Token 费用**。Claude Code 目前提供了三种派发模式，背后的设计权衡非常微妙（[Claude Code Subagents 拆解](https://www.joinleland.com/library/a/claude-subagents)、[Subagents vs Agent Teams 成本分析](https://medium.com/@automation.labs/claude-code-subagents-vs-agent-teams-vs-workflows-one-costs-7x-912f547d8bb7)）：
+多 Agent 听起来很酷，但真实工程里第一笔要算的账是**上下文污染和 Token 费用**。截至 2026 年 12 月，Claude Code 提供了三种派发模式，背后的设计权衡非常微妙（[Claude Code Subagents 拆解](https://www.joinleland.com/library/a/claude-subagents)、[Subagents vs Agent Teams 成本分析](https://medium.com/@automation.labs/claude-code-subagents-vs-agent-teams-vs-workflows-one-costs-7x-912f547d8bb7)）：
 
 ![Claude Code 三种派发模式的上下文与成本对比图](../../figures/col-claude-dispatch-cost/diagram.svg)
 
@@ -86,5 +101,5 @@ Anthropic 给出的解法是借鉴 Letta 与 UC Berkeley 的 sleep-time compute 
 
 - Anthropic Engineering, [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) (2026-12-08) & [Scaling Managed Agents](https://www.anthropic.com/research/managed-agents) (2026-04-08)
 - Anthropic Engineering, [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06)
-- Claude Code 官方发布记录：[Claude Code Changelog](https://code.claude.com/docs/en/changelog) (`v2.1.340`, 2026-12-08) & [GitHub Releases](https://github.com/anthropics/claude-code/releases)
+- Claude Code 官方文档与发布记录：[Claude Code Hooks](https://code.claude.com/docs/en/hooks)、[Claude Code Changelog](https://code.claude.com/docs/en/changelog) (`v2.1.340`, 2026-12-08)、[Claude Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) & [GitHub Releases](https://github.com/anthropics/claude-code/releases)
 - 社区深度拆解与定量解读：[Subagents vs Agent Teams 7x 成本分析](https://medium.com/@automation.labs/claude-code-subagents-vs-agent-teams-vs-workflows-one-costs-7x-912f547d8bb7) (2026-11-01)、[Claude Code Skills vs Hooks](https://www.totalum.app/blog/claude-code-skills-totalum) (2026-08-05)、[Agent Memory 实验数据笔记](https://www.beri.net/learning/anthropic-components-of-agent-memory) (2026-11-07)

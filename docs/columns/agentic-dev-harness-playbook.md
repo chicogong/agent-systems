@@ -42,7 +42,7 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
 只要你发现自己在聊天框里第二次提醒 Agent 同一个问题（比如“别忘了格式化”“不要跨层 import”“改完前端去浏览器看一眼”），立刻停下来，把它升级成宿主层的机械动作：
 
 1. **写一条报错自带修复指引的 Linter**：这是 OpenAI 团队极聪明的一招——自定义结构检查报错时，**直接把正确改法写进 stderr 错误信息里**。错误信息本身就变成了下一轮给 Agent 的精准上下文，它自己看一眼就能修对（[OpenAI Harness 拆解](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)）。
-2. **用 Hook 兜住不可妥协的底线**：`PreToolUse` 拦住越界写文件或高危命令，`PostToolUse` 自动跑 Formatter，`Stop` 之前强跑快速单测（[Claude Code Hooks 指南](https://www.totalum.app/blog/claude-code-skills-totalum)）。一个可直接改造的最小确定性护栏配置思路如下：
+2. **用 Hook 兜住不可妥协的底线**：`PreToolUse` 拦住越界写文件或高危命令，`PostToolUse` 自动跑 Formatter，`Stop` 之前强跑快速单测（[Claude Code Hooks 官方文档](https://code.claude.com/docs/en/hooks)）。按官方 `.claude/settings.json` schema（事件下嵌套 `hooks` 数组、指定 `"type": "command"`，并通过 stdin JSON 读取 `tool_input.file_path`），可直接运行的最小确定性护栏配置如下：
 
 ```json
 {
@@ -50,23 +50,41 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
     "PreToolUse": [
       {
         "matcher": "Write|Edit",
-        "command": "node scripts/block-protected-paths.mjs"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const d=JSON.parse(require('fs').readFileSync(0,'utf8'));const p=d.tool_input?.file_path||'';if(/(^|\\/)(\\.env|generated\\/)/.test(p)){console.error('Blocked protected path: '+p);process.exit(2);}\""
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit",
-        "command": "pnpm prettier --write $CLAUDE_FILE_PATHS"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const d=JSON.parse(require('fs').readFileSync(0,'utf8'));const p=d.tool_input?.file_path||'';if(p)require('child_process').execFileSync('npx',['prettier','--write',p],{stdio:'inherit'});\""
+          }
+        ]
       }
     ],
     "Stop": [
       {
-        "command": "pnpm typecheck && pnpm test:unit"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "(pnpm typecheck && pnpm test:unit) 1>&2 || { echo '类型检查或单元测试失败，请修复后再结束。' >&2; exit 2; }"
+          }
+        ]
       }
     ]
   }
 }
 ```
+
+`Stop` 钩子只有返回退出码 2 才会阻止 Claude Code 结束本轮回复。类型检查或测试失败时通常返回退出码 1，因此这里把失败统一转换成退出码 2，并将失败原因写到标准错误，让 Claude Code 继续修复；两项检查都通过时返回退出码 0。
+
 3. **前端与交互类任务强制过真实浏览器**：单测全绿不证明页面没白屏。在任务指令里明确要求“启动本地服务，用 `/browser` 或 Playwright 跑完主路径，检查控制台零报错并核对桌面与移动端截图”（[Antigravity 验证文档](https://antigravity.google/docs/learn/verification-and-guardrails/)）。
 
 ## 第三步：按任务复杂度选对隔离与上下文策略
@@ -85,7 +103,7 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
 
 当写代码变得几乎免费，代码库最大的敌人会从“写得慢”变成“**熵增（AI slop 堆积、文档过期、命名漂移）**”。OpenAI 团队早期每周五要花 20% 的时间人工清理 AI 产生的垃圾代码，后来把品味写成几条“黄金原则”，交给定时跑的后台重构 Agent 持续提小 PR 清理（每个 PR 人工不到一分钟就能审完，[AIEngg 复盘](https://aiengg.dev/blog/harness-engineering)）。
 
-最后，呼应 [Claude Code 官方文档](https://www.anthropic.com/engineering/claude-code-best-practices) 里“What you can stop doing”的精神，面对 2026 年底的新一代前沿模型，有 **5 个旧习惯现在就可以放心扔掉**：
+最后，呼应 [Claude Code 官方文档](https://www.anthropic.com/engineering/claude-code-best-practices) 里“What you can stop doing”的精神，面对 2026 年 12 月的新一代前沿模型，有 **5 个旧习惯可以放心扔掉**：
 
 1. **停止写上千行的巨型规则文件**：超过百行且没人维护的 `AGENTS.md` 只会稀释注意力，改成短地图 + 按需 `SKILL.md`。
 2. **停止手把手教强模型每一步怎么思考**：不要把本来模型两步就能想明白的逻辑拆成十步死板提示词，把精力转向**写清楚目标 Spec 和验收标准**。
@@ -97,7 +115,7 @@ Anthropic 在 [Claude Code 最佳实践](https://www.anthropic.com/engineering/c
 
 ## 一手来源台账
 
-- Anthropic Engineering, [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) (2026-12-08) & [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf) (2026-01-21)
+- Anthropic Engineering, [Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) (2026-12-08)、[Claude Code Hooks](https://code.claude.com/docs/en/hooks) & [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf) (2026-01-21)
 - OpenAI Engineering, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) (2026-02-11)
 - Google Developers, [Practical Harness Engineering with Google Antigravity](https://codelabs.developers.google.com/harness-engineering-antigravity) (2026-11-07) & [Verification and guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/)
 - 工程复盘与方法论梳理：[AIEngg Harness Engineering](https://aiengg.dev/blog/harness-engineering) (2026-10-23)、[NxCode Harness Guide](https://www.nxcode.io/resources/news/harness-engineering-complete-guide-ai-agent-codex-2026)

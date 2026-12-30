@@ -11,7 +11,7 @@
 
 具体会出三类事故：文件互相覆盖导致 Git 状态一团糟；一个 `npm install` 或测试命令卡住十几分钟，整条对话就冻住了；你想顺手问个小问题，又怕插话打断正在跑的长任务或污染当前上下文。
 
-Google Antigravity 在 2026 年的演进（从 5 月 I/O 2.0 独立桌面端、`agy` CLI、SDK，到 11–12 月连续发布的 Project 模型、动态多模型编排和并行新界面），正是围绕这三个瓶颈重新设计了一套 **多 Agent 调度台架构**（[Google Antigravity 文档](https://antigravity.google/docs/overview/)、[Antigravity 12 月更新](https://releasebot.io/updates/google/antigravity)）。
+Google Antigravity 在 2026 年的演进（从 2026 年 5 月 19 日 I/O 2.0 独立桌面端、`agy` CLI、SDK，到 2026 年 11–12 月连续发布的 Project 模型、动态多模型编排和并行新界面），正是围绕这三个瓶颈重新设计了一套 **多 Agent 调度台架构**（[Google Antigravity 文档](https://antigravity.google/docs/overview/)、[Antigravity 12 月更新](https://releasebot.io/updates/google/antigravity)）。
 
 ![Google Antigravity 多 Agent 并行编排与 Worktree 隔离架构图](../../figures/col-antigravity-worktree/diagram.svg)
 
@@ -33,7 +33,23 @@ Antigravity 把底层组织单元从单目录 Workspace 升级成了 **Project**
 - **Local mode**：直接在当前工作目录改文件，适合几分钟能收尾的交互式小改动。
 - **New worktree mode**：立刻为这条任务拉出一条独立的 Git worktree（独立检出目录 + 独立分支），或者直接丢给云端 Agent 跑。
 
-**为什么不用简单的“应用内文件锁”或“内存虚拟文件系统”？** 因为 Coding Agent 不是只调 `write_file`，它还要跑真实的 `git status`、编译缓存、单测进程和本地开发服务器。只有操作系统层面的独立目录（Git worktree），才能在不复制整个 `.git` 历史的前提下，让多个 Agent 和你本人同时在同一份代码库上各自编译、各自跑测试，互不踩踏。
+**为什么不用简单的“应用内文件锁”或“内存虚拟文件系统”？** 因为 Coding Agent 不是只调 `write_file`，它还要跑真实的 `git status`、编译缓存、单测进程和本地开发服务器。只有操作系统层面的独立目录（Git worktree），才能在不复制整个 `.git` 历史的前提下，让多个 Agent 和你本人同时在同一份代码库上各自编译、各自跑测试，互不踩踏。在任意已有提交的 Git 仓库中，你可以用下面这组命令立即复现这套并行隔离流程。创建工作树时，优先使用 `origin/main`，没有它就使用本地 `main`，两者都没有则使用当前提交 `HEAD`：
+
+```bash
+# 为并行 Agent 创建独立的目录与分支（不改动当前工作区）
+if git show-ref --verify --quiet refs/remotes/origin/main; then
+  base=origin/main
+elif git show-ref --verify --quiet refs/heads/main; then
+  base=main
+else
+  base=HEAD
+fi
+git worktree add -b feat/login-fix /tmp/wt-login-fix "$base"
+# 查看独立工作树的当前分支和文件状态
+git -C /tmp/wt-login-fix status -sb
+# 合并 feat/login-fix 后，在原仓库中删除临时工作树和已合并的本地分支
+git worktree remove /tmp/wt-login-fix && git worktree prune && git branch -d feat/login-fix
+```
 
 ## 设计三：异步后台任务 + 动态 Subagents，怎么做到不卡死主循环？
 
