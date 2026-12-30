@@ -1,6 +1,6 @@
-# 同一书稿，两种导出
+# 同一书稿，三种导出
 
-[`manifest.txt`](manifest.txt) 是 GitHub [书序目录](CONTENTS.md)、阅读网站、PDF 与可携带 Markdown 阅读包共用的**唯一章节顺序**。`@front` 指卷首，`@part` 指分部，`@back` 指卷末；其余行是相对于仓库根目录的正文路径。正文只在 `book/frontmatter/`、`docs/`、`book/backmatter/` 中维护一份，不在导出目录手改副本。未完成的专题不会凭空加入清单；进入清单也只表示进入预览稿，不代表通过正式出版验收。
+[`manifest.txt`](manifest.txt) 是 GitHub [书序目录](CONTENTS.md)、阅读网站、可携带 Markdown 阅读包、EPUB 3 与 PDF 共用的**唯一章节顺序**（覆盖 73 个主书单元 + 7 组可运行实验；14 篇前沿专栏见网页端）。`@front` 指卷首，`@part` 指分部，`@back` 指卷末；其余行是相对于仓库根目录的正文路径。正文只在 `book/frontmatter/`、`docs/`、`book/backmatter/` 中维护一份，不在导出目录手改副本。未完成的专题不会凭空加入清单；进入清单也只表示进入预览稿，不代表通过正式出版验收。
 
 ## Markdown 阅读包
 
@@ -45,11 +45,11 @@ python3 scripts/check_book_pdf.py output/pdf/agent-systems-public-preview.pdf --
 shasum -a 256 output/pdf/agent-systems-public-preview.pdf
 ```
 
-公共版将可用的内部参考链接改到在线章节或原尺寸 SVG，不把尚未发布的可编辑图源伪装成可点击链接。公共门禁检查已知私有仓与非 HTTPS 注释链接；它不代替权益、外链可访问性、无障碍和整书审稿。电子版仍应以 HTML 为检索与辅助技术阅读的首选；PDF 尚未制作语义标签，也不代表 300 PPI 印刷母版。[当前人工发布的电子校样](https://books.aimake.cc/pdf)与每周 CI 的私有审稿 Artifact 分开维护；定时构建不会自动覆盖网站。
+公共版将可用的内部参考链接改到在线章节或原尺寸 SVG，不把尚未发布的可编辑图源伪装成可点击链接。公共门禁检查已知私有仓与非 HTTPS 注释链接；它不代替权益、外链可访问性、无障碍和整书审稿。电子版仍应以 HTML 为检索与辅助技术阅读的首选；PDF 尚未制作语义标签，也不代表 300 PPI 印刷母版。[在线下载与离线阅读页的 PDF 入口](https://books.aimake.cc/downloads#pdf)由 [`release-manifest.json`](release-manifest.json) 驱动，与每周 CI 的私有审稿 Artifact 分开维护；定时构建不会自动覆盖网站。
 
 PDF 构建只读书稿与图稿，写入指定输出路径；不会顺手重写仓库中的封面 SVG。封面设计变更时单独运行 `python3 scripts/book_cover.py` 更新该图，并检查 PDF 与 SVG 一致。默认输出不提交 Git，适合完成校稿后作为 Release 附件。没有在 PDF 中内嵌第三方上游代码或仓库文件。文字与原创图采用 [CC BY 4.0](../LICENSE-CONTENT.md)，构建脚本采用 [MIT](../LICENSE-CODE)。正文使用固定 SHA-256 校验的 [Noto Sans SC](https://github.com/google/fonts/tree/e44c4b011a820c2cbe2fd2cfa8052037d7edb571/ofl/notosanssc)；代码拉丁字母使用 [JetBrains Mono](https://github.com/google/fonts/tree/e44c4b011a820c2cbe2fd2cfa8052037d7edb571/ofl/jetbrainsmono)，中文仍由 Noto Sans SC 承载。两者均遵循 [SIL OFL 1.1](https://github.com/google/fonts/blob/e44c4b011a820c2cbe2fd2cfa8052037d7edb571/ofl/jetbrainsmono/OFL.txt)，独立于本仓库内容许可。构建前下载一次，以后可离线重建。发布前仍需确认外链、图片和打印实样；构建成功本身不替代编辑审稿。
 
-[GitHub Actions](../.github/workflows/book.yml) 在书稿、来源、许可、正文或图稿变更、每周一 03:17 UTC（新加坡时间 11:17）和手动触发时重建；先运行图稿最小字号预检与单测，再上传 Markdown ZIP、私有校样、公共链接版和审稿 PNG，保留 30 天。每周还检查 Markdown 外链并上传待复核报告；网络错误不自动改正文。定时任务只给校稿者下载，不自动提交生成文件或发布 Release；正式版本由人工审稿后另行打 tag 并发布。GitHub 定时任务可能延迟或因仓库长期无活动而停用，因此不能把它当作永久存档。
+[GitHub Actions](../.github/workflows/book.yml) 在书稿、来源、许可、正文或图稿变更、每周一 03:17 UTC（新加坡时间 11:17）和手动触发时重建；先运行图稿最小字号预检与单测，再上传 Markdown ZIP、EPUB 3、私有校样、公共链接版和审稿 PNG，保留 30 天。每周还检查 Markdown 外链并上传待复核报告；网络错误不自动改正文。定时任务只给校稿者下载，不自动提交生成文件或发布 Release；人工打 `v*` 里程碑 Tag 时由 [Release Workflow](../.github/workflows/release.yml) 构建并发布 GitHub Release（附 Markdown ZIP、EPUB 3、公开电子预览版 PDF 及 `SHA256SUMS.txt`），并自动发起 PR 回写 [`release-manifest.json`](release-manifest.json) 以同步网站 `/downloads` 与 `/version.json`。GitHub 定时任务可能延迟或因仓库长期无活动而停用，因此不能把它当作永久存档。
 
 图稿 PNG 在 PDF 中通常有数百 DPI；若 A4 上仍难读，优先检查原图节点文字、注释密度与图在页面中的实际尺寸，单纯提高像素数不会放大印刷字体。正文图与图源同源，校稿时以含图页审稿 PNG 检查节点、箭头及图注，不能只看独立的高分辨率 `preview.png`。
 

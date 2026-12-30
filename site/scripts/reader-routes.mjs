@@ -1,7 +1,7 @@
 // Keep old entry points usable without advertising unavailable downloads.
 export function readerRoutes(pdfPublished) {
   const redirects = []
-  if (!pdfPublished) redirects.push({ source: '/pdf', destination: '/downloads', permanent: false })
+  if (!pdfPublished) redirects.push({ source: '/pdf', destination: '/downloads#pdf', permanent: false })
   const headers = [
     {
       source: '/(.*)',
