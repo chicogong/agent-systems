@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "repository": "chicogong/agent-systems",
-  "releaseTag": null,
-  "releaseUrl": null,
-  "releasedAt": null,
-  "sourceCommit": null,
+  "releaseTag": "v1.1.0",
+  "releaseUrl": "https://github.com/chicogong/agent-systems/releases/tag/v1.1.0",
+  "releasedAt": "2026-12-31T02:18:19Z",
+  "sourceCommit": "134d73313ff33cac6e393330cc6444ac7ff0a07a",
   "scopeNote": "离线包覆盖 73 个主书单元 + 7 组可运行实验（14 篇前沿专栏见网页端）。",
   "formats": {
     "markdown": {
-      "status": "pending",
+      "status": "published",
       "label": "Markdown / Obsidian 阅读包（ZIP）",
       "filename": "agent-systems-md.zip",
-      "url": null,
-      "bytes": null,
-      "sha256": null,
-      "sourceCommit": null
+      "url": "https://github.com/chicogong/agent-systems/releases/download/v1.1.0/agent-systems-md.zip",
+      "bytes": 30452580,
+      "sha256": "283cb61ff89c9c5b2b414f6755ea1f81d152f056141734f6f17c79cc753cbb33",
+      "sourceCommit": "134d73313ff33cac6e393330cc6444ac7ff0a07a"
     },
     "epub": {
-      "status": "pending",
+      "status": "published",
       "label": "EPUB 3 电子书",
       "filename": "agent-systems.epub",
-      "url": null,
-      "bytes": null,
-      "sha256": null,
-      "sourceCommit": null
+      "url": "https://github.com/chicogong/agent-systems/releases/download/v1.1.0/agent-systems.epub",
+      "bytes": 29708207,
+      "sha256": "6ccbfe87428542de74a33804836254955c4339b56c03b86ed4777a8f3bed85db",
+      "sourceCommit": "134d73313ff33cac6e393330cc6444ac7ff0a07a"
     },
     "pdf": {
-      "status": "pending",
+      "status": "published",
       "label": "PDF 电子预览校样（非印刷母版）",
       "filename": "agent-systems-public-preview.pdf",
-      "url": null,
-      "bytes": null,
-      "sha256": null,
-      "sourceCommit": null
+      "url": "https://github.com/chicogong/agent-systems/releases/download/v1.1.0/agent-systems-public-preview.pdf",
+      "bytes": 35310066,
+      "sha256": "b5a16b477596a62d0f1db6cb7b55285248959cdb7b411139969f49e4f68c380d",
+      "sourceCommit": "134d73313ff33cac6e393330cc6444ac7ff0a07a"
     }
   }
 }
