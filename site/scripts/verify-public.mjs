@@ -1,5 +1,6 @@
 import { readerRoutes } from './reader-routes.mjs'
 import { getSourceStatus } from './source-status.mjs'
+import { loadReleaseManifest, resolveDownloadCatalog, FORMAT_KEYS } from './release-manifest.mjs'
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -20,18 +21,57 @@ if (version.status !== 'preview' || version.sourceCommit !== currentCommit || ve
   throw new Error('Public version metadata does not match this source checkout')
 }
 if (process.env.SITE_RELEASE === '1' && !version.sourceClean) throw new Error('Release candidate contains uncommitted source changes')
-if (version.pdfSha256 !== (pdfPublished ? process.env.PUBLIC_PDF_SHA256 : null)) throw new Error('Public PDF version metadata mismatch')
-if (version.markdownSha256 !== (markdownPublished ? process.env.PUBLIC_MARKDOWN_SHA256 : null)) throw new Error('Public Markdown version metadata mismatch')
-if (version.pdfSourceCommit !== (pdfPublished ? process.env.PUBLIC_PDF_COMMIT || currentCommit : null)) throw new Error('PDF source commit mismatch')
-if (version.markdownSourceCommit !== (markdownPublished ? process.env.PUBLIC_MARKDOWN_COMMIT || currentCommit : null)) throw new Error('Markdown source commit mismatch')
+const repoRoot = path.join(site, '..')
+const releaseManifest = await loadReleaseManifest(repoRoot)
+const localArtifacts = {}
+if (pdfPublished) {
+  localArtifacts.pdf = {
+    filename: 'agent-systems-public-preview.pdf',
+    url: '/' + pdfPath,
+    bytes: (await stat(path.join(dist, pdfPath))).size,
+    sha256: process.env.PUBLIC_PDF_SHA256,
+    sourceCommit: process.env.PUBLIC_PDF_COMMIT || currentCommit
+  }
+}
+if (markdownPublished) {
+  const localMdCommit = process.env.PUBLIC_MARKDOWN_COMMIT || currentCommit
+  const localMdPath = `book/agent-systems-md-${localMdCommit.slice(0, 12)}.zip`
+  localArtifacts.markdown = {
+    filename: path.basename(localMdPath),
+    url: '/' + localMdPath,
+    bytes: (await stat(path.join(dist, localMdPath))).size,
+    sha256: process.env.PUBLIC_MARKDOWN_SHA256,
+    sourceCommit: localMdCommit
+  }
+}
+const expectedCatalog = resolveDownloadCatalog(releaseManifest, localArtifacts)
+if (version.releaseTag !== expectedCatalog.releaseTag) throw new Error('Release tag metadata mismatch')
+if (version.pdfSha256 !== expectedCatalog.formats.pdf.sha256) throw new Error('Public PDF version metadata mismatch')
+if (version.markdownSha256 !== expectedCatalog.formats.markdown.sha256) throw new Error('Public Markdown version metadata mismatch')
+if (version.epubSha256 !== expectedCatalog.formats.epub.sha256) throw new Error('Public EPUB version metadata mismatch')
+if (version.pdfSourceCommit !== expectedCatalog.formats.pdf.sourceCommit) throw new Error('PDF source commit mismatch')
+if (version.markdownSourceCommit !== expectedCatalog.formats.markdown.sourceCommit) throw new Error('Markdown source commit mismatch')
+if (version.epubSourceCommit !== expectedCatalog.formats.epub.sourceCommit) throw new Error('EPUB source commit mismatch')
+for (const key of FORMAT_KEYS) {
+  const actualEntry = version.downloads?.[key]
+  const expectedEntry = expectedCatalog.formats[key]
+  if (!actualEntry || actualEntry.status !== expectedEntry.status || actualEntry.url !== expectedEntry.url || actualEntry.sha256 !== expectedEntry.sha256 || actualEntry.bytes !== expectedEntry.bytes) {
+    throw new Error(`version.json downloads.${key} does not match release-manifest`)
+  }
+}
 if (version.analytics !== (process.env.VITE_READER_ANALYTICS === '1' ? 'vercel-aggregate-pageviews' : 'disabled')) throw new Error('Analytics disclosure does not match this build')
 const markdownPath = markdownPublished ? `book/agent-systems-md-${version.markdownSourceCommit.slice(0, 12)}.zip` : null
 
 if (process.env.DEPLOY_TARGET === 'vercel') {
   const config = readerRoutes(pdfPublished)
   for (const { destination } of config.redirects) {
-    const target = destination === '/downloads' ? 'downloads.html' : destination.slice(1)
+    const [rawDest, fragment] = destination.split('#')
+    const target = rawDest === '/downloads' ? 'downloads.html' : rawDest.slice(1)
     if (!(await stat(path.join(dist, target))).isFile()) throw new Error('Missing redirect target: ' + target)
+    if (fragment) {
+      const targetHtml = await readFile(path.join(dist, target), 'utf8')
+      if (!targetHtml.includes(`id="${fragment}"`)) throw new Error(`Missing redirect fragment #${fragment} in ${target}`)
+    }
   }
   if (pdfPublished) {
     config.headers ??= []
@@ -105,6 +145,21 @@ for (const forbidden of ['href="/assets/figures/scene.excalidraw"', '下载可�
 
 const pages = new Map(await Promise.all(expected.map(async (file) => [file, await readFile(path.join(dist, file), 'utf8')])))
 if (!pages.get('index.html').includes('id="全书目录"')) throw new Error('Home page has no book-order contents anchor')
+const downloadsHtml = pages.get('downloads.html')
+for (const requiredId of ['id="markdown"', 'id="epub"', 'id="pdf"']) {
+  if (!downloadsHtml.includes(requiredId)) throw new Error(`downloads.html missing section anchor ${requiredId}`)
+}
+for (const requiredPhrase of ['73 个主书单元', '电子预览校样', '/llms.txt']) {
+  if (!downloadsHtml.includes(requiredPhrase)) throw new Error(`downloads.html missing expected text: ${requiredPhrase}`)
+}
+for (const key of FORMAT_KEYS) {
+  const item = expectedCatalog.formats[key]
+  if (item.available) {
+    if (!downloadsHtml.includes(item.url) || !downloadsHtml.includes(item.sha256)) {
+      throw new Error(`downloads.html missing published ${key} download link or sha256`)
+    }
+  }
+}
 if (!pages.get('index.html').includes('name="msvalidate.01" content="B543FF67D291AA27F8D470ADEA45F876"')) {
   throw new Error('Bing site verification meta tag is missing from the home page')
 }

@@ -5,6 +5,7 @@ import ReaderActions from './ReaderActions.vue'
 import TracePlayer from './TracePlayer.vue'
 import ColumnAudio from './ColumnAudio.vue'
 import ChapterVideo from './ChapterVideo.vue'
+import CopySnippet from './CopySnippet.vue'
 import ThemePalettePicker from './ThemePalettePicker.vue'
 import { inject, pageview } from '@vercel/analytics'
 import { installReaderAnalytics } from '../../scripts/reader-analytics.mjs'
@@ -365,6 +366,7 @@ export default {
     DefaultTheme.enhanceApp?.(context)
     context.app.component('ColumnAudio', ColumnAudio)
     context.app.component('ChapterVideo', ChapterVideo)
+    context.app.component('CopySnippet', CopySnippet)
     if (typeof window !== 'undefined') {
       if (publicMode && import.meta.env.VITE_READER_ANALYTICS === '1' && window.location.hostname === 'books.aimake.cc') {
         installReaderAnalytics({

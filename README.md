@@ -83,11 +83,11 @@
 | --- | --- |
 | [在线阅读站](https://books.aimake.cc/) | 手机与桌面端沉浸阅读、毫秒级分词检索、**零安装状态机单步回放器**、大图读图步进指南与一键复制 AI 苏格拉底陪读包（同时提供 `/llms.txt` 全书索引供 Cursor / Claude / AI 搜索直读）。 |
 | [GitHub 书序目录](book/CONTENTS.md) | 直接浏览唯一 Markdown 源稿、源码行号链接、可编辑 `.excalidraw` 图源与修订记录（CC BY 4.0，署名即可免费改图用于技术分享与 PPT）。 |
-| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads) | 下载页目前是在线预览稿，已审阅读包的固定版本下载尚未在本站提供；现在可以先从[源码仓](https://github.com/chicogong/agent-systems)获取 Markdown，或按说明[自行构建](book/README.md#markdown-阅读包)阅读包，内含全量图稿、7 组实验与生产脚手架，解压后可离线导入 Obsidian 或任意阅读器。 |
-| [EPUB 3 电子书](book/README.md#epub-3-电子书移动端与墨水屏) | 零依赖构建，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
-| [PDF 电子校样（本地自建）](book/README.md) | 可按构建说明从唯一 Markdown 源稿导出适合平板翻阅的 PDF 电子校样版；线上版本与可用包见 [downloads](https://books.aimake.cc/downloads)。 |
+| [可携带 Markdown 阅读包](https://books.aimake.cc/downloads#markdown) | 随 GitHub Releases 发布固定版本 ZIP（含文件大小与 SHA-256），离线导入 Obsidian 或任意阅读器，附全量图稿、7 组实验与生产脚手架，也支持[零依赖本地构建](book/README.md#markdown-阅读包)。 |
+| [EPUB 3 电子书](https://books.aimake.cc/downloads#epub) | 随 GitHub Releases 发布，纯 Python 标准库[零依赖本地构建](book/README.md#epub-3-电子书移动端与墨水屏)，适合在 Apple Books、Kindle、微信读书与 Calibre 中重排阅读。 |
+| [PDF 电子预览校样（非印刷母版）](https://books.aimake.cc/downloads#pdf) | 随 `v*` 里程碑 Tag 自动附带公开电子预览版（非 300 PPI 印刷母版），也可随时按[构建说明](book/README.md#pdf-预览)本地自建。 |
 
-全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包与 PDF 的章节顺序；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
+全书只维护一份 Markdown 源稿，由 `book/manifest.txt` 统一驱动网站、目录、阅读包、EPUB 3 与 PDF 的章节顺序（离线包覆盖 73 个主书单元 + 7 组可运行实验，14 篇前沿专栏见网页端）；最新完稿进度与待补事项以[当前状态](docs/roadmap.md)为准。
 
 ## 关于作者
 

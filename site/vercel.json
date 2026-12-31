@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/pdf",
-      "destination": "/downloads",
+      "destination": "/downloads#pdf",
       "permanent": false
     }
   ],

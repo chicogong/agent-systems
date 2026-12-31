@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "repository": "chicogong/agent-systems",
+  "releaseTag": null,
+  "releaseUrl": null,
+  "releasedAt": null,
+  "sourceCommit": null,
+  "scopeNote": "离线包覆盖 73 个主书单元 + 7 组可运行实验（14 篇前沿专栏见网页端）。",
+  "formats": {
+    "markdown": {
+      "status": "pending",
+      "label": "Markdown / Obsidian 阅读包（ZIP）",
+      "filename": "agent-systems-md.zip",
+      "url": null,
+      "bytes": null,
+      "sha256": null,
+      "sourceCommit": null
+    },
+    "epub": {
+      "status": "pending",
+      "label": "EPUB 3 电子书",
+      "filename": "agent-systems.epub",
+      "url": null,
+      "bytes": null,
+      "sha256": null,
+      "sourceCommit": null
+    },
+    "pdf": {
+      "status": "pending",
+      "label": "PDF 电子预览校样（非印刷母版）",
+      "filename": "agent-systems-public-preview.pdf",
+      "url": null,
+      "bytes": null,
+      "sha256": null,
+      "sourceCommit": null
+    }
+  }
+}

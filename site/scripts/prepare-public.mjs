@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { plainLabel, sidebarLabel, renderChapterNavigation, figureTitle, renderFigureDetails, figureExplanation } from './page-metadata.mjs'
 import { getSourceStatus } from './source-status.mjs'
+import { loadReleaseManifest, resolveDownloadCatalog, describeHomeOfflineEntry } from './release-manifest.mjs'
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const repo = path.resolve(process.env.BOOK_CONTENT_ROOT || path.join(site, '..'))
@@ -287,6 +288,71 @@ for (const assetName of ['apple-touch-icon.png', 'favicon.ico', 'icon-192.png', 
     await cp(path.join(site, 'assets', assetName), path.join(output, 'public', assetName))
   }
 }
+const releaseManifest = await loadReleaseManifest(repo)
+const localArtifacts = {}
+if (pdfFile) {
+  const expected = path.join(repo, 'output', 'pdf', pdfName)
+  if (path.resolve(pdfFile) !== expected) throw new Error('PUBLIC_PDF_FILE must point to this book build: ' + expected)
+  const sha = process.env.PUBLIC_PDF_SHA256
+  if (!/^[a-f0-9]{64}$/.test(sha || '')) throw new Error('PUBLIC_PDF_SHA256 must be the reviewed artifact digest')
+  const bytes = await readFile(expected)
+  const actual = createHash('sha256').update(bytes).digest('hex')
+  if (actual !== sha) throw new Error('Reviewed PDF digest does not match PUBLIC_PDF_FILE')
+  try {
+    execFileSync(process.env.PDF_CHECK_PYTHON || 'python3', [path.join(repo, 'scripts/check_book_pdf.py'), expected, '--public-readiness', '--expected-commit', pdfSourceCommit], { cwd: repo, encoding: 'utf8' })
+  } catch (error) {
+    throw new Error('PDF public-readiness check failed: ' + (error.stdout || error.stderr || error.message))
+  }
+  await mkdir(path.join(output, 'public', 'book'), { recursive: true })
+  await cp(expected, path.join(output, 'public', 'book', pdfName))
+  localArtifacts.pdf = {
+    filename: pdfName,
+    url: '/book/' + pdfName,
+    bytes: bytes.length,
+    sha256: actual,
+    sourceCommit: pdfSourceCommit
+  }
+  await writeFile(path.join(output, 'pdf.md'), `---
+description: "《图解 Agent 系统》PDF 电子校样的在线预览、下载及版本校验。"
+---
+
+# 阅读 PDF 电子校样
+
+**在线预览稿。** 这是与本网站正文同源构建的电子阅读版，仍在校稿，并非 300 PPI 印刷母版。需要检索和引用单篇内容时，建议优先使用[在线章节目录](/)；PDF 适合离线通读。图像可放大查看，但 PDF 尚未制作语义标签，使用辅助技术阅读时请用 HTML 正文。
+
+PDF 书稿版本：[${pdfSourceCommit.slice(0, 12)}](https://github.com/chicogong/agent-systems/commit/${pdfSourceCommit})。站点 ${sourceVersionMarkdown} 两者可以独立更新；PDF 的“关于本版”页、下方 SHA-256 与[发布版本清单（\`version.json\`）](/version.json)是文件版本依据。
+
+[打开或下载 PDF 电子校样](/book/${pdfName}) · [返回在线目录](/) · [提交阅读反馈](/feedback)
+
+<object class="book-pdf-preview" data="/book/${pdfName}" type="application/pdf" aria-label="图解 Agent 系统 PDF 电子校样">
+  浏览器无法直接显示 PDF。请使用上方下载链接。
+</object>
+
+文件 SHA-256：\`${actual}\`。本电子校样已将内部可用链接改为在线阅读站链接，未包含可编辑图源。源码仓与网站分别发布。\n`)
+}
+if (markdownFile) {
+  const expected = path.join(repo, 'output', 'markdown', 'agent-systems-md.zip')
+  if (path.resolve(markdownFile) !== expected) throw new Error('PUBLIC_MARKDOWN_FILE must point to this book build')
+  const sha = process.env.PUBLIC_MARKDOWN_SHA256
+  if (!/^[a-f0-9]{64}$/.test(sha || '')) throw new Error('PUBLIC_MARKDOWN_SHA256 must be the reviewed archive digest')
+  const mdBytes = await readFile(expected)
+  const actual = createHash('sha256').update(mdBytes).digest('hex')
+  if (actual !== sha) throw new Error('Reviewed Markdown archive digest mismatch')
+  execFileSync(process.env.PDF_CHECK_PYTHON || 'python3', [path.join(repo, 'scripts/check_markdown_archive.py'), expected, '--expected-commit', markdownSourceCommit], { cwd: repo })
+  await mkdir(path.join(output, 'public', 'book'), { recursive: true })
+  await cp(expected, path.join(output, 'public', 'book', markdownName))
+  localArtifacts.markdown = {
+    filename: markdownName,
+    url: '/book/' + markdownName,
+    bytes: mdBytes.length,
+    sha256: actual,
+    sourceCommit: markdownSourceCommit
+  }
+}
+
+const downloadCatalog = resolveDownloadCatalog(releaseManifest, localArtifacts)
+const homeOfflineCopy = describeHomeOfflineEntry(downloadCatalog)
+
 const home = `---
 title: "AI Agent 入门教程｜图解 Agent 系统：从运行机制到开源实现"
 titleTemplate: false
@@ -300,7 +366,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
     <h1>图解 Agent 系统</h1>
     <p class="reader-lead">拆开循环、上下文、工具边界与故障恢复，看清 Agent 怎样把事做成。</p>
     <p>聊到第 30 轮突然失忆、改开头让缓存账单翻十倍、超时不敢重试——用 58 组原创架构图、16 套固定 commit 开源源码、7 组零依赖交互实验与 14 篇前沿专栏，把 Agent 的工程边界讲清楚。</p>
-    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">${pdfFile || markdownFile ? '下载 PDF / 离线包' : '源码与离线阅读'}</a></div>
+    <div class="reader-entry-links"><a class="reader-start" href="/concepts/agent-loop">从一张图开始读 →</a><a href="/columns">前沿专栏（14 篇）</a><a href="/downloads">${homeOfflineCopy.heroCta}</a></div>
   </div>
   <picture><source srcset="/assets/share/cover-home.webp" type="image/webp"><img src="/assets/share/cover.png" width="160" height="226" alt="图解 Agent 系统封面" fetchpriority="high" decoding="async"></picture>
 </div>
@@ -315,7 +381,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 | 多步 Agent 账单太贵、首字延迟高 | [前缀缓存与上下文经济学](/concepts/cache-and-cost-economics) | [前缀缓存击穿实验](/labs/prefix-cache) |
 | 怕模型乱改文件、越权跑危险命令 | [审批与沙箱](/concepts/approval-vs-sandbox) | [Codex 执行审批](/systems/codex) · [沙箱隔离](/concepts/sandbox-execution) |
 | 外部请求超时，重发怕重复提交 | [中断与恢复](/concepts/interruption-recovery) | [回执丢失实验](/labs/remote-effect) · [本地 HTTP 幂等实验](/labs/http-receipt) |
-| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](/concepts/agent-loop) | [Pi 源码导读](/systems/pi) · [${pdfFile || markdownFile ? '下载离线包与脚手架' : '开源源码与离线构建'}](/downloads) |
+| 想直接参考一套能落地的纯 Python 骨架 | [Agent loop](/concepts/agent-loop) | [Pi 源码导读](/systems/pi) · [${homeOfflineCopy.scaffoldCta}](/downloads) |
 
 ## 从你想做的事情开始
 
@@ -354,7 +420,7 @@ description: "《图解 Agent 系统》是面向 AI 工程师、架构师与技�
 
 ## 版本与阅读方式
 
-**在线预览稿。** 系统剖面以篇内固定源码版本为准，不是实时产品排名或运行评测。网页可直接搜索、分享章节；[离线阅读说明](/downloads)提供 PDF、Markdown 与 Obsidian 的入口。可编辑图源与脚本在[公开源码仓](https://github.com/chicogong/agent-systems)。
+**在线预览稿。** 系统剖面以篇内固定源码版本为准，不是实时产品排名或运行评测。网页可直接搜索、分享章节；${homeOfflineCopy.homeSentence} 可编辑图源与脚本在[公开源码仓](https://github.com/chicogong/agent-systems)。
 
 ${sourceVersionMarkdown} 网页与下载文件可能来自不同批次，各自标明来源版本。
 
@@ -376,7 +442,7 @@ description: "《图解 Agent 系统》的勘误、图稿与阅读体验反馈�
 
 这本书正在校稿。事实、代码路径、图稿、引用、排版与阅读体验方面的反馈都欢迎；请尽可能指出具体章节或页面，以及你核对过的依据。
 
-${sourceVersionMarkdown} PDF 与 Markdown 阅读包有各自的导出版本；请报告你实际阅读的版本或日期。
+${sourceVersionMarkdown} PDF、EPUB 3 与 Markdown 阅读包有各自的导出版本；请报告你实际阅读的版本或日期。
 
 ## 反馈方式
 
@@ -390,90 +456,152 @@ ${sourceVersionMarkdown} PDF 与 Markdown 阅读包有各自的导出版本；�
 
 目前没有站内账户或评论区。${analyticsEnabled ? '本站启用了 Vercel Web Analytics 的无 Cookie 汇总访问统计，用于了解哪些页面和来源更有帮助；不记录站内搜索词、邮件内容、URL 查询参数或片段，不使用跨站广告追踪。[Vercel 的数据与隐私说明](https://vercel.com/docs/analytics/privacy-policy)列明服务商处理的数据。统计不能证明读者已读完或学会。' : '本站没有启用阅读行为统计。'} 可公开复现的勘误也可提交到[GitHub Issues](https://github.com/chicogong/agent-systems/issues)；涉及个人信息的反馈请使用邮件。重要勘误会在后续版本中修正，并在公开更新说明中标明；收到反馈不代表每项建议都会被采纳。
 `)
-if (pdfFile) {
-  const expected = path.join(repo, 'output', 'pdf', pdfName)
-  if (path.resolve(pdfFile) !== expected) throw new Error('PUBLIC_PDF_FILE must point to this book build: ' + expected)
-  const sha = process.env.PUBLIC_PDF_SHA256
-  if (!/^[a-f0-9]{64}$/.test(sha || '')) throw new Error('PUBLIC_PDF_SHA256 must be the reviewed artifact digest')
-  const bytes = await readFile(expected)
-  const actual = createHash('sha256').update(bytes).digest('hex')
-  if (actual !== sha) throw new Error('Reviewed PDF digest does not match PUBLIC_PDF_FILE')
-  try {
-    execFileSync(process.env.PDF_CHECK_PYTHON || 'python3', [path.join(repo, 'scripts/check_book_pdf.py'), expected, '--public-readiness', '--expected-commit', pdfSourceCommit], { cwd: repo, encoding: 'utf8' })
-  } catch (error) {
-    throw new Error('PDF public-readiness check failed: ' + (error.stdout || error.stderr || error.message))
+
+function renderDownloadCard(item, { summary, extraNote = '', pdfPreviewLink = false, pendingHint = '' }) {
+  const versionBadge = item.available
+    ? (item.releaseTag ? `Release ${item.releaseTag}` : `站点固定版 ${item.sourceCommit.slice(0, 12)}`)
+    : (item.status === 'local-only' ? '本版仅本地自建' : '待新版本发布')
+  if (item.available) {
+    const commitLink = `https://github.com/chicogong/agent-systems/commit/${item.sourceCommit}`
+    const targetAttr = item.source === 'github-release' ? ' target="_blank" rel="noopener"' : ''
+    const actionLink = `<a class="download-cta" href="${item.url}"${targetAttr}>下载 ${item.filename}</a>`
+    const extraPreview = pdfPreviewLink ? ' · <a href="/pdf">打开在线 PDF 预览页</a>' : ''
+    return `<div class="download-card">
+  <div class="download-card-head">
+    <code>${item.filename}</code>
+    <span class="downloads-badge">${versionBadge}</span>
+  </div>
+  <p>${summary}</p>
+  <div class="download-card-meta">
+    <span>文件大小：<strong>${item.sizeText}</strong>（${item.bytes.toLocaleString('en-US')} B）</span>
+    <span>来源提交：<a href="${commitLink}" target="_blank" rel="noopener"><code>${item.sourceCommit.slice(0, 12)}</code></a></span>
+  </div>
+  <p>${actionLink}${extraPreview}</p>
+  <CopySnippet value="${item.sha256}" display="SHA-256: ${item.sha256}" button-label="复制 SHA-256" copied-label="已复制 SHA-256" />
+  ${extraNote ? `<p class="downloads-scope">${extraNote}</p>` : ''}
+</div>`
   }
-  await mkdir(path.join(output, 'public', 'book'), { recursive: true })
-  await cp(expected, path.join(output, 'public', 'book', pdfName))
-  await writeFile(path.join(output, 'pdf.md'), `---
-description: "《图解 Agent 系统》PDF 电子校样的在线预览、下载及版本校验。"
----
-
-# 阅读 PDF 电子校样
-
-**在线预览稿。** 这是与本网站正文同源构建的电子阅读版，仍在校稿，并非 300 PPI 印刷母版。需要检索和引用单篇内容时，建议优先使用[在线章节目录](/)；PDF 适合离线通读。图像可放大查看，但 PDF 尚未制作语义标签，使用辅助技术阅读时请用 HTML 正文。
-
-PDF 书稿版本：[${pdfSourceCommit.slice(0, 12)}](https://github.com/chicogong/agent-systems/commit/${pdfSourceCommit})。站点 ${sourceVersionMarkdown} 两者可以独立更新；PDF 的“关于本版”页、下方 SHA-256 与[发布版本清单（\`version.json\`）](/version.json)是文件版本依据。
-
-[打开或下载 PDF 电子校样](/book/${pdfName}) · [返回在线目录](/) · [提交阅读反馈](/feedback)
-
-<object class="book-pdf-preview" data="/book/${pdfName}" type="application/pdf" aria-label="图解 Agent 系统 PDF 电子校样">
-  浏览器无法直接显示 PDF。请使用上方下载链接。
-</object>
-
-文件 SHA-256：\`${actual}\`。本电子校样已将内部可用链接改为在线阅读站链接，未包含可编辑图源。源码仓与网站分别发布。\n`)
+  const unavailableHint = item.status === 'local-only'
+    ? '当前 Release 未附带该格式资产，请使用下方本地自建命令生成。'
+    : pendingHint
+  return `<div class="download-card">
+  <div class="download-card-head">
+    <code>${item.filename}</code>
+    <span class="download-status-pill">${versionBadge}</span>
+  </div>
+  <p>${summary}</p>
+  <p>${unavailableHint} <a href="#local-build">查看本地自建命令 →</a></p>
+  ${extraNote ? `<p class="downloads-scope">${extraNote}</p>` : ''}
+</div>`
 }
-if (markdownFile) {
-  const expected = path.join(repo, 'output', 'markdown', 'agent-systems-md.zip')
-  if (path.resolve(markdownFile) !== expected) throw new Error('PUBLIC_MARKDOWN_FILE must point to this book build')
-  const sha = process.env.PUBLIC_MARKDOWN_SHA256
-  if (!/^[a-f0-9]{64}$/.test(sha || '')) throw new Error('PUBLIC_MARKDOWN_SHA256 must be the reviewed archive digest')
-  const actual = createHash('sha256').update(await readFile(expected)).digest('hex')
-  if (actual !== sha) throw new Error('Reviewed Markdown archive digest mismatch')
-  execFileSync(process.env.PDF_CHECK_PYTHON || 'python3', [path.join(repo, 'scripts/check_markdown_archive.py'), expected, '--expected-commit', markdownSourceCommit], { cwd: repo })
-  await mkdir(path.join(output, 'public', 'book'), { recursive: true })
-  await cp(expected, path.join(output, 'public', 'book', markdownName))
-}
+
+const releaseBannerLine = downloadCatalog.releaseTag
+  ? `<span>当前离线 Release：<a href="${downloadCatalog.releaseUrl}" target="_blank" rel="noopener"><strong>${downloadCatalog.releaseTag}</strong></a></span><span>Release 提交：<a href="https://github.com/chicogong/agent-systems/commit/${downloadCatalog.sourceCommit}" target="_blank" rel="noopener"><code>${downloadCatalog.sourceCommit.slice(0, 12)}</code></a></span><span>站点提交：<a href="https://github.com/chicogong/agent-systems/commit/${sourceCommit}" target="_blank" rel="noopener"><code>${sourceCommit.slice(0, 12)}</code></a></span>${downloadCatalog.releasedAt ? `<span>发布时间：<code>${downloadCatalog.releasedAt}</code></span>` : ''}`
+  : `<span>离线包状态：<span class="download-status-pill">待新版本发布</span></span><span>站点书稿提交：<a href="https://github.com/chicogong/agent-systems/commit/${sourceCommit}" target="_blank" rel="noopener"><code>${sourceCommit.slice(0, 12)}</code></a></span>`
+
+const cloneCommand = 'git clone https://github.com/chicogong/agent-systems.git && cd agent-systems'
+const mdEpubCommand = 'python3 scripts/build_markdown.py\npython3 scripts/build_epub.py'
+const pdfBuildCommand = 'python3 -m pip install -r book/requirements.txt\npython3 scripts/fetch_book_font.py\npython3 scripts/build_book.py \\\n  --public-links \\\n  --output output/pdf/agent-systems-public-preview.pdf'
+
 await writeFile(path.join(output, 'downloads.md'), `---
-description: "${pdfFile || markdownFile ? '下载图解 Agent 系统 PDF 与 Markdown 阅读包，在浏览器、Obsidian 或本地 Markdown 阅读器中阅读。' : '获取《图解 Agent 系统》GitHub 开源 Markdown 书稿、Excalidraw 图源、纯 Python 脚手架与 /llms.txt 全书索引。'}"
+description: "${downloadCatalog.hasAnyDownload ? '下载《图解 Agent 系统》Markdown/Obsidian 阅读包、EPUB 3 电子书与 PDF 电子预览校样（附 SHA-256 校验），或按命令本地自建与复制 /llms.txt。' : '获取《图解 Agent 系统》Markdown/Obsidian 阅读包、EPUB 3 与 PDF 电子预览校样的版本状态、本地自建命令及 /llms.txt 全书索引。'}"
 ---
 
 # 下载与离线阅读
 
-**在线预览稿。** 一份 Markdown 书稿生成网页、PDF 和离线包；文件各有来源版本，网站更新不一定同时重导 PDF。打开文件前请看下面的提交号，不把电子校样当作印刷母版。
+**在线预览稿。** 本书完全开源免费，不设订阅墙或留资表单；同一份 Markdown 书稿生成网页、Markdown/Obsidian 阅读包、EPUB 3 电子书与 PDF 电子预览校样。
 
-${sourceVersionMarkdown}
+<div class="downloads-banner">
+  <div class="downloads-banner-row">
+    ${releaseBannerLine}
+    <span>版本清单：<a href="/version.json"><code>/version.json</code></a></span>
+  </div>
+  <p class="downloads-scope">${downloadCatalog.scopeNote}${sourceDirty ? ' 当前预览基于本地未提交稿。' : ''}</p>
+</div>
 
-## PDF：离线通读
+## 一、直接下载（固定版本）
 
-${pdfFile ? '[打开 PDF 阅读页](/pdf)，或[直接下载电子校样](/book/' + pdfName + ')。PDF 版本：[' + pdfSourceCommit.slice(0, 12) + '](https://github.com/chicogong/agent-systems/commit/' + pdfSourceCommit + ')。\n\nSHA-256：\`' + process.env.PUBLIC_PDF_SHA256 + '\`；完整发布版本清单见 [\`/version.json\`](/version.json)。' : '本站暂未附带 PDF 文件。可直接阅读[网页章节](/#全书目录)；当前站点版本清单见 [\`/version.json\`](/version.json)。'}
+### Markdown / Obsidian 阅读包（ZIP） {#markdown}
 
-## Markdown：在 Obsidian 中做笔记
+${renderDownloadCard(downloadCatalog.formats.markdown, {
+  summary: '含全书 Markdown、图稿 SVG/PNG 与 <code>.excalidraw</code> 源稿、7 组实验及 <code>examples/production-starter/</code>，标准相对链接可在 Obsidian 中选择「打开文件夹作为仓库」直接阅读。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方命令零依赖本地构建。'
+})}
 
-${markdownFile ? '[下载 Markdown 阅读包（ZIP）](/book/' + markdownName + ')。阅读包版本：[' + markdownSourceCommit.slice(0, 12) + '](https://github.com/chicogong/agent-systems/commit/' + markdownSourceCommit + ')。\n\nSHA-256：\`' + process.env.PUBLIC_MARKDOWN_SHA256 + '\`。' : '可从[源码仓](https://github.com/chicogong/agent-systems)获取 Markdown；已审阅读包将在本站提供固定版本下载。'}
+### EPUB 3 电子书 {#epub}
 
-1. 解压阅读包，保留全部目录和图片。
-2. 用 Markdown 阅读器打开包内的 \`README.md\`；使用 Obsidian 时，选择“打开文件夹作为仓库”，选中解压后的 \`agent-systems-md\`。
-3. 从包内目录开始读。章节、图的文字说明、SVG、PNG 和可编辑图源保持相对链接；可选练习放在 \`examples/\`。
+${renderDownloadCard(downloadCatalog.formats.epub, {
+  summary: '内置封面、EPUB 3 / EPUB 2 双目录与内嵌图稿预览，适合 Apple Books、Kindle、微信读书与 Calibre 重排阅读。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方命令零依赖本地构建。'
+})}
 
-不需要安装本书专用插件。阅读包是版本快照，不会覆盖你的笔记，也不会自动更新。新版解压到另一个文件夹，先对照变化，再迁移自己的笔记。解压和看 Markdown 不会运行附带的脚本；可选练习请先阅读说明再执行。
+### PDF 电子预览校样（非印刷母版） {#pdf}
 
-## 给 AI 助手与编程工具：\`/llms.txt\` 全书索引
+${renderDownloadCard(downloadCatalog.formats.pdf, {
+  summary: '随 <code>v*</code> 里程碑 Tag 附带的公开电子预览校样（<code>--public-links</code>），适合平板离线通读。',
+  pendingHint: '新版本发布并同步到本站后将提供直链与 SHA-256；现在可按下方 PDF 构建命令本地生成。',
+  extraNote: '声明：该 PDF 为电子预览校样，非 300 PPI 印刷母版，也尚未制作无障碍语义标签；检索或辅助阅读请优先使用网页正文。',
+  pdfPreviewLink: Boolean(pdfFile)
+})}
 
-如果想让 Cursor、Claude Code、ChatGPT 或 Perplexity 直接检索本书架构与章节，可以提供标准索引 [\`/llms.txt\`](/llms.txt)（包含全书 ${chapterCount} 篇书稿单元的标题、摘要与直达链接）。
+完整机器可读版本清单、SHA-256 与资产状态见 [\`/version.json\`](/version.json)；历史发版记录见 [GitHub Releases](https://github.com/chicogong/agent-systems/releases)。
+
+## 二、Git Clone 与本地自建 {#local-build}
+
+不想等待里程碑 Release，或需要针对最新 \`main\` 提交自行打包？克隆仓库后即可直接构建（离线包同样覆盖 73 个主书单元 + 7 组可运行实验，14 篇前沿专栏见网页端）：
+
+1. 克隆公开源码仓：
+
+<CopySnippet value="${cloneCommand}" button-label="复制克隆命令" copied-label="已复制命令" />
+
+2. 零依赖构建 Markdown / Obsidian 阅读包（\`output/markdown/agent-systems-md.zip\`）与 EPUB 3 电子书（\`output/epub/agent-systems.epub\`），仅需 Python 3 标准库：
+
+<CopySnippet :value='${JSON.stringify(mdEpubCommand)}' multiline button-label="复制构建命令" copied-label="已复制命令" />
+
+3. 本地自建公开版 PDF 电子预览校样（需安装 \`book/requirements.txt\` 并下载固定校验的 OFL 字体；电子预览校样，非印刷母版）：
+
+<CopySnippet :value='${JSON.stringify(pdfBuildCommand)}' multiline button-label="复制 PDF 构建命令" copied-label="已复制命令" />
+
+更多打包参数（如 \`--ref <tag|commit>\` 锁定外链版本与校验脚本说明）见仓库内 [\`book/README.md\`](https://github.com/chicogong/agent-systems/blob/main/book/README.md)。
+
+## 三、给 AI 工具的 \`/llms.txt\` 全书索引
+
+想让 Cursor、Claude Code、ChatGPT 或 Perplexity 直接检索全书架构与章节？一键复制下方标准索引地址喂给你的 AI 工具（包含全书 ${chapterCount} 篇书稿单元及前沿专栏的标题、摘要与直达链接）：
+
+<CopySnippet value="${origin}/llms.txt" button-label="一键复制 /llms.txt" copied-label="已复制 /llms.txt" />
+
+也可以直接查看原文：[\`/llms.txt\`](/llms.txt)。
 
 ## 在线阅读与反馈
 
-手机阅读、检索和逐章分享优先使用[在线目录](/#全书目录)。发现表述不清、图稿难读或代码问题，请提交[阅读反馈](/feedback)，带上实际阅读的版本。
+手机阅读、全文检索、单步回放实验与逐章分享优先使用[在线目录](/#全书目录)。发现事实错误、图稿难读或打包问题，请提交[阅读反馈](/feedback)并注明所用版本或提交号。
 `)
 await writeFile(path.join(output, 'public', 'version.json'), JSON.stringify({
   status: 'preview',
   sourceCommit,
   sourceClean: !sourceDirty,
-  pdfSha256: pdfFile ? process.env.PUBLIC_PDF_SHA256 : null,
-  pdfSourceCommit,
-  markdownSha256: markdownFile ? process.env.PUBLIC_MARKDOWN_SHA256 : null,
-  markdownSourceCommit,
+  releaseTag: downloadCatalog.releaseTag,
+  releaseUrl: downloadCatalog.releaseUrl,
+  releasedAt: downloadCatalog.releasedAt,
+  pdfSha256: downloadCatalog.formats.pdf.sha256,
+  pdfSourceCommit: downloadCatalog.formats.pdf.sourceCommit,
+  markdownSha256: downloadCatalog.formats.markdown.sha256,
+  markdownSourceCommit: downloadCatalog.formats.markdown.sourceCommit,
+  epubSha256: downloadCatalog.formats.epub.sha256,
+  epubSourceCommit: downloadCatalog.formats.epub.sourceCommit,
+  downloads: Object.fromEntries(
+    Object.entries(downloadCatalog.formats).map(([key, item]) => [
+      key,
+      {
+        status: item.status,
+        filename: item.filename,
+        url: item.url,
+        bytes: item.bytes,
+        sha256: item.sha256,
+        sourceCommit: item.sourceCommit
+      }
+    ])
+  ),
   analytics: analyticsEnabled ? 'vercel-aggregate-pageviews' : 'disabled'
 }, null, 2) + '\n')
 const sidebarGroups = ordered.map((part) => {
@@ -510,7 +638,7 @@ const llmsTxt = [
   `- [在线阅读首页](${origin}/): 全书导读、学习入口与按书序排列的完整目录`,
   `- [前沿专栏：架构演进](${origin}/columns): 追踪 2026 年 Model + Harness、自主编码工作流、多 Agent 舰队控制面、供应链安全与私有 Evals 演进`,
   `- [更新雷达（What's New）](${origin}/whats-new): 老读者增量阅读清单与最新架构变化索引`,
-  `- [下载与离线阅读](${origin}/downloads): 公开版 PDF 电子校样与离线 Markdown/Obsidian 阅读包`,
+  `- [下载与离线阅读](${origin}/downloads): ${homeOfflineCopy.llmsDescription}`,
   `- [三篇图解试读](${origin}/trial): 上下文、MCP 权限与完成证据三道无代码理解自测题`,
   `- [关于作者](${origin}/back/about-author): 作者 Chico Gong（宫浩然，chicogong，实时语音与 AI 系统工程师）简介、个人主页、技术博客与联系方式`,
   `- [版本与校验清单](${origin}/version.json): 当前站点提交号与下载文件 SHA-256`,

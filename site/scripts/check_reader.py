@@ -106,9 +106,15 @@ def check_reader(origin: str, output: Path, live: bool, channel: str | None) -> 
             page.goto(origin.rstrip('/') + '/downloads', wait_until="networkidle")
             expect(page.get_by_role("heading", level=1)).to_contain_text("下载与离线阅读")
             expect(page.get_by_text('打开文件夹作为仓库', exact=False)).to_be_visible()
+            expect(page.get_by_role("heading", level=3, name="EPUB 3 电子书")).to_be_visible()
+            expect(page.get_by_role("heading", level=3).filter(has_text="PDF 电子预览校样")).to_be_visible()
+            expect(page.get_by_role("heading", level=2, name="二、Git Clone 与本地自建")).to_be_visible()
+            expect(page.get_by_role("button", name="一键复制 /llms.txt")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"Downloads overflow at {width}px"
             page.screenshot(path=str(output / f"reader-downloads-{width}.png"), full_page=False)
-            if page.get_by_role('link', name='下载 Markdown 阅读包（ZIP）').count():
-                href = page.get_by_role('link', name='下载 Markdown 阅读包（ZIP）').get_attribute('href')
+            local_download = page.locator('a.download-cta[href^="/"]').first
+            if local_download.count():
+                href = local_download.get_attribute('href')
                 assert context.request.get(origin.rstrip('/') + href).status == 200
             context.close()
         browser.close()

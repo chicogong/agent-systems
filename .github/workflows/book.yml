@@ -71,6 +71,8 @@ jobs:
           python scripts/check_figure_legibility.py --strict
       - name: Build portable Markdown reading archive
         run: python scripts/build_markdown.py --ref "${{ github.sha }}"
+      - name: Build zero-dependency EPUB 3 edition
+        run: python scripts/build_epub.py --ref "${{ github.sha }}"
       - name: Fetch pinned OFL font
         run: python scripts/fetch_book_font.py
       - name: Build PDF
@@ -98,6 +100,7 @@ jobs:
           name: agent-systems-book-${{ github.sha }}
           path: |
             output/markdown/agent-systems-md.zip
+            output/epub/agent-systems.epub
             output/pdf/agent-systems-preview.pdf
             output/pdf/agent-systems-public-preview.pdf
             tmp/pdfs/review-*.png
