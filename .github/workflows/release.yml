@@ -151,8 +151,8 @@ jobs:
 
       - name: Open PR to sync book/release-manifest.json
         id: sync_pr
-        continue-on-error: true
         run: |
+          set -euo pipefail
           TAG="${{ steps.params.outputs.tag }}"
           COMMIT="${{ steps.params.outputs.commit }}"
           BRANCH="chore/release-manifest-${TAG}"
@@ -168,20 +168,39 @@ jobs:
           git add book/release-manifest.json
           git commit -m "chore(release): sync release-manifest.json for ${TAG}"
           git push --force-with-lease origin "$BRANCH"
-          if gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length' | grep -q '^0$'; then
-            gh pr create \
+          OPEN_COUNT="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length')"
+          if ! [[ "$OPEN_COUNT" =~ ^[0-9]+$ ]]; then
+            echo "Unexpected gh pr list result: ${OPEN_COUNT}" >&2
+            exit 1
+          fi
+          if [ "$OPEN_COUNT" -eq 0 ]; then
+            if CREATE_LOG="$(gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "chore(release): sync release-manifest.json for ${TAG}" \
-              --body "Auto-generated after publishing GitHub Release \`${TAG}\` (\`${COMMIT:0:12}\`). Merging this PR updates \`/downloads\` and \`/version.json\` on books.aimake.cc."
+              --body "Auto-generated after publishing GitHub Release \`${TAG}\` (\`${COMMIT:0:12}\`). Merging this PR updates \`/downloads\` and \`/version.json\` on books.aimake.cc." 2>&1)"; then
+              printf '%s\n' "$CREATE_LOG"
+            else
+              CREATE_STATUS=$?
+              printf '%s\n' "$CREATE_LOG" >&2
+              if printf '%s\n' "$CREATE_LOG" | grep -qiE 'already exists|a pull request for branch'; then
+                echo "Open PR already exists for ${BRANCH}; treating as success."
+              else
+                exit "$CREATE_STATUS"
+              fi
+            fi
+          else
+            echo "Open PR already exists for ${BRANCH}; branch updated."
           fi
 
       - name: Write job summary
         if: always()
         run: |
           echo "### Release ${GITHUB_REF_NAME:-${{ steps.params.outputs.tag }}} Manifest" >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ steps.sync_pr.outcome }}" != "success" ]; then
-            echo "> Note: Automatic PR creation did not succeed (check repository setting: Allow GitHub Actions to create and approve pull requests). Copy \`release-manifest.json\` from the Release assets into \`book/release-manifest.json\`." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.sync_pr.outcome }}" = "failure" ]; then
+            echo "> **Error:** Failed to sync \`book/release-manifest.json\` via pull request. The GitHub Release may already be published, but \`/downloads\` and \`/version.json\` on books.aimake.cc stay stale until the manifest is merged into \`main\`. Copy \`release-manifest.json\` from the Release assets into \`book/release-manifest.json\` and open a PR if needed. Confirm the repository setting: Allow GitHub Actions to create and approve pull requests." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.sync_pr.outcome }}" != "success" ] && [ "${{ steps.sync_pr.outcome }}" != "skipped" ]; then
+            echo "> **Error:** Release manifest sync did not complete (outcome: ${{ steps.sync_pr.outcome }})." >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ -f output/release/release-manifest.json ]; then
             echo '```json' >> "$GITHUB_STEP_SUMMARY"
